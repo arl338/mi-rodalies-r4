@@ -1,9 +1,9 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-11-30T16:34:53.545985+01:00  
-**Lote:** \`371ca9bd7760130dfb77\`  
-**Días publicados:** 15; 2026-11-29 a 2026-12-13  
-**Instancias de tren:** 18308
+**Generado:** 2026-12-01T01:07:25.732971+01:00  
+**Lote:** \`833080138389212d92b5\`  
+**Días publicados:** 15; 2026-11-30 a 2026-12-14  
+**Instancias de tren:** 19295
 
 La presencia de una parada no acredita servicio comercial ni cobertura íntegra.
 Las horas son programadas; no se usan feeds de terceros en este informe.
@@ -14,8 +14,8 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 | R2 | 14 | 14 | 0 | 0 |
 | R2N | 22 | 22 | 0 | 0 |
 | R2S | 17 | 17 | 0 | 0 |
-| R3 | 35 | 28 | 7 | 3032 |
-| R4 | 40 | 40 | 0 | 22 |
+| R3 | 35 | 28 | 7 | 3248 |
+| R4 | 40 | 40 | 0 | 26 |
 | R7 | 7 | 5 | 2 | 0 |
 | R8 | 9 | 9 | 0 | 0 |
 | RG1 | 44 | 18 | 26 | 0 |
