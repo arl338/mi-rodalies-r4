@@ -1,230 +1,71 @@
 {
   "schema": 1,
   "source": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
-  "gtfs_sha256": "bc8a6179bdbee209f5bd38676e55340c1653c3be21e53387c3d0819b998845a5",
-  "generated_at": "2026-12-05T14:26:07.326108+01:00",
-  "date_start": "2026-12-04",
-  "date_end": "2026-12-18",
+  "gtfs_sha256": "b30f774d927ecc4e0801b69d83d1fa7816b7d7e9693371cf39bc6bfc5c8a01d5",
+  "generated_at": "2026-12-06T20:18:32.650322+01:00",
+  "date_start": "2026-12-05",
+  "date_end": "2026-12-19",
   "discarded_stop_times": {
-    "outside_catalonia": 170
+    "outside_catalonia": 147
   },
   "calendar_audit": {
-    "2026-12-04": {
-      "by_line": {
-        "R1": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R2N": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R2S": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R2": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R3": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R4": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R8": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R7": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "RL4": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R11": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R15": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "RL3": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R14": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R16": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R17": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "RT2": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "RG1": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "RT1": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "R13": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        }
-      },
-      "independent_only_service_ids": [],
-      "generator_only_service_ids": [],
-      "conflicting_exception_service_ids": []
-    },
     "2026-12-05": {
       "by_line": {
         "R1": {
-          "within_date_range": 130,
-          "weekly_enabled": 130,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 130,
-          "generator_active": 130
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R2N": {
-          "within_date_range": 27,
-          "weekly_enabled": 27,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 27,
-          "generator_active": 27
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R2S": {
-          "within_date_range": 135,
-          "weekly_enabled": 135,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 135,
-          "generator_active": 135
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R2": {
-          "within_date_range": 76,
-          "weekly_enabled": 76,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 76,
-          "generator_active": 76
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R3": {
-          "within_date_range": 477,
-          "weekly_enabled": 477,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 477,
-          "generator_active": 477
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R4": {
-          "within_date_range": 132,
-          "weekly_enabled": 132,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 132,
-          "generator_active": 132
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R8": {
-          "within_date_range": 32,
-          "weekly_enabled": 32,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 32,
-          "generator_active": 32
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R7": {
           "within_date_range": 0,
@@ -235,68 +76,68 @@
           "generator_active": 0
         },
         "RL4": {
-          "within_date_range": 8,
-          "weekly_enabled": 8,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 8,
-          "generator_active": 8
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R11": {
-          "within_date_range": 78,
-          "weekly_enabled": 78,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 78,
-          "generator_active": 78
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R15": {
-          "within_date_range": 33,
-          "weekly_enabled": 33,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 33,
-          "generator_active": 33
+          "independent_active": 0,
+          "generator_active": 0
         },
         "RL3": {
-          "within_date_range": 4,
-          "weekly_enabled": 4,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 4,
-          "generator_active": 4
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R14": {
-          "within_date_range": 4,
-          "weekly_enabled": 4,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 4,
-          "generator_active": 4
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R16": {
-          "within_date_range": 26,
-          "weekly_enabled": 26,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 26,
-          "generator_active": 26
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R17": {
-          "within_date_range": 6,
-          "weekly_enabled": 6,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 6,
-          "generator_active": 6
+          "independent_active": 0,
+          "generator_active": 0
         },
         "RT2": {
-          "within_date_range": 16,
-          "weekly_enabled": 16,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 16,
-          "generator_active": 16
+          "independent_active": 0,
+          "generator_active": 0
         },
         "RG1": {
           "within_date_range": 0,
@@ -307,20 +148,20 @@
           "generator_active": 0
         },
         "RT1": {
-          "within_date_range": 8,
-          "weekly_enabled": 8,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 8,
-          "generator_active": 8
+          "independent_active": 0,
+          "generator_active": 0
         },
         "R13": {
-          "within_date_range": 42,
-          "weekly_enabled": 42,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 42,
-          "generator_active": 42
+          "independent_active": 0,
+          "generator_active": 0
         }
       },
       "independent_only_service_ids": [],
@@ -966,20 +807,20 @@
     "2026-12-10": {
       "by_line": {
         "R1": {
-          "within_date_range": 191,
-          "weekly_enabled": 191,
+          "within_date_range": 190,
+          "weekly_enabled": 190,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 191,
-          "generator_active": 191
+          "independent_active": 190,
+          "generator_active": 190
         },
         "R2N": {
-          "within_date_range": 72,
-          "weekly_enabled": 72,
+          "within_date_range": 24,
+          "weekly_enabled": 24,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 72,
-          "generator_active": 72
+          "independent_active": 24,
+          "generator_active": 24
         },
         "R2S": {
           "within_date_range": 141,
@@ -990,44 +831,44 @@
           "generator_active": 141
         },
         "R2": {
-          "within_date_range": 54,
-          "weekly_enabled": 54,
+          "within_date_range": 163,
+          "weekly_enabled": 163,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 54,
-          "generator_active": 54
+          "independent_active": 163,
+          "generator_active": 163
         },
         "R3": {
-          "within_date_range": 541,
-          "weekly_enabled": 541,
+          "within_date_range": 477,
+          "weekly_enabled": 477,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 541,
-          "generator_active": 541
+          "independent_active": 477,
+          "generator_active": 477
         },
         "R4": {
-          "within_date_range": 168,
-          "weekly_enabled": 168,
+          "within_date_range": 162,
+          "weekly_enabled": 162,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 168,
-          "generator_active": 168
+          "independent_active": 162,
+          "generator_active": 162
         },
         "R8": {
-          "within_date_range": 33,
-          "weekly_enabled": 33,
+          "within_date_range": 32,
+          "weekly_enabled": 32,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 33,
-          "generator_active": 33
+          "independent_active": 32,
+          "generator_active": 32
         },
         "R7": {
-          "within_date_range": 65,
-          "weekly_enabled": 65,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 65,
-          "generator_active": 65
+          "independent_active": 0,
+          "generator_active": 0
         },
         "RL4": {
           "within_date_range": 10,
@@ -1038,12 +879,12 @@
           "generator_active": 10
         },
         "R11": {
-          "within_date_range": 48,
-          "weekly_enabled": 48,
+          "within_date_range": 96,
+          "weekly_enabled": 96,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 48,
-          "generator_active": 48
+          "independent_active": 96,
+          "generator_active": 96
         },
         "R15": {
           "within_date_range": 38,
@@ -1125,20 +966,20 @@
     "2026-12-11": {
       "by_line": {
         "R1": {
-          "within_date_range": 191,
-          "weekly_enabled": 191,
+          "within_date_range": 190,
+          "weekly_enabled": 190,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 191,
-          "generator_active": 191
+          "independent_active": 190,
+          "generator_active": 190
         },
         "R2N": {
-          "within_date_range": 72,
-          "weekly_enabled": 72,
+          "within_date_range": 24,
+          "weekly_enabled": 24,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 72,
-          "generator_active": 72
+          "independent_active": 24,
+          "generator_active": 24
         },
         "R2S": {
           "within_date_range": 141,
@@ -1149,44 +990,44 @@
           "generator_active": 141
         },
         "R2": {
-          "within_date_range": 54,
-          "weekly_enabled": 54,
+          "within_date_range": 163,
+          "weekly_enabled": 163,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 54,
-          "generator_active": 54
+          "independent_active": 163,
+          "generator_active": 163
         },
         "R3": {
-          "within_date_range": 541,
-          "weekly_enabled": 541,
+          "within_date_range": 477,
+          "weekly_enabled": 477,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 541,
-          "generator_active": 541
+          "independent_active": 477,
+          "generator_active": 477
         },
         "R4": {
-          "within_date_range": 168,
-          "weekly_enabled": 168,
+          "within_date_range": 165,
+          "weekly_enabled": 165,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 168,
-          "generator_active": 168
+          "independent_active": 165,
+          "generator_active": 165
         },
         "R8": {
-          "within_date_range": 33,
-          "weekly_enabled": 33,
+          "within_date_range": 32,
+          "weekly_enabled": 32,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 33,
-          "generator_active": 33
+          "independent_active": 32,
+          "generator_active": 32
         },
         "R7": {
-          "within_date_range": 65,
-          "weekly_enabled": 65,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 65,
-          "generator_active": 65
+          "independent_active": 0,
+          "generator_active": 0
         },
         "RL4": {
           "within_date_range": 10,
@@ -1197,12 +1038,12 @@
           "generator_active": 10
         },
         "R11": {
-          "within_date_range": 50,
-          "weekly_enabled": 50,
+          "within_date_range": 96,
+          "weekly_enabled": 96,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 50,
-          "generator_active": 50
+          "independent_active": 96,
+          "generator_active": 96
         },
         "R15": {
           "within_date_range": 38,
@@ -1292,12 +1133,12 @@
           "generator_active": 130
         },
         "R2N": {
-          "within_date_range": 72,
-          "weekly_enabled": 72,
+          "within_date_range": 25,
+          "weekly_enabled": 25,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 72,
-          "generator_active": 72
+          "independent_active": 25,
+          "generator_active": 25
         },
         "R2S": {
           "within_date_range": 134,
@@ -1308,28 +1149,28 @@
           "generator_active": 134
         },
         "R2": {
-          "within_date_range": 3,
-          "weekly_enabled": 3,
+          "within_date_range": 77,
+          "weekly_enabled": 77,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 3,
-          "generator_active": 3
+          "independent_active": 77,
+          "generator_active": 77
         },
         "R3": {
-          "within_date_range": 540,
-          "weekly_enabled": 540,
+          "within_date_range": 477,
+          "weekly_enabled": 477,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 540,
-          "generator_active": 540
+          "independent_active": 477,
+          "generator_active": 477
         },
         "R4": {
-          "within_date_range": 143,
-          "weekly_enabled": 143,
+          "within_date_range": 131,
+          "weekly_enabled": 131,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 143,
-          "generator_active": 143
+          "independent_active": 131,
+          "generator_active": 131
         },
         "R8": {
           "within_date_range": 32,
@@ -1340,12 +1181,12 @@
           "generator_active": 32
         },
         "R7": {
-          "within_date_range": 33,
-          "weekly_enabled": 33,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 33,
-          "generator_active": 33
+          "independent_active": 0,
+          "generator_active": 0
         },
         "RL4": {
           "within_date_range": 8,
@@ -1356,12 +1197,12 @@
           "generator_active": 8
         },
         "R11": {
-          "within_date_range": 31,
-          "weekly_enabled": 31,
+          "within_date_range": 81,
+          "weekly_enabled": 81,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 31,
-          "generator_active": 31
+          "independent_active": 81,
+          "generator_active": 81
         },
         "R15": {
           "within_date_range": 33,
@@ -1372,12 +1213,12 @@
           "generator_active": 33
         },
         "RL3": {
-          "within_date_range": 5,
-          "weekly_enabled": 5,
+          "within_date_range": 4,
+          "weekly_enabled": 4,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 5,
-          "generator_active": 5
+          "independent_active": 4,
+          "generator_active": 4
         },
         "R14": {
           "within_date_range": 4,
@@ -1451,12 +1292,12 @@
           "generator_active": 130
         },
         "R2N": {
-          "within_date_range": 5,
-          "weekly_enabled": 5,
+          "within_date_range": 26,
+          "weekly_enabled": 26,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 5,
-          "generator_active": 5
+          "independent_active": 26,
+          "generator_active": 26
         },
         "R2S": {
           "within_date_range": 134,
@@ -1467,28 +1308,28 @@
           "generator_active": 134
         },
         "R2": {
-          "within_date_range": 3,
-          "weekly_enabled": 3,
+          "within_date_range": 77,
+          "weekly_enabled": 77,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 3,
-          "generator_active": 3
+          "independent_active": 77,
+          "generator_active": 77
         },
         "R3": {
-          "within_date_range": 481,
-          "weekly_enabled": 481,
+          "within_date_range": 477,
+          "weekly_enabled": 477,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 481,
-          "generator_active": 481
+          "independent_active": 477,
+          "generator_active": 477
         },
         "R4": {
-          "within_date_range": 143,
-          "weekly_enabled": 143,
+          "within_date_range": 127,
+          "weekly_enabled": 127,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 143,
-          "generator_active": 143
+          "independent_active": 127,
+          "generator_active": 127
         },
         "R8": {
           "within_date_range": 32,
@@ -1499,12 +1340,12 @@
           "generator_active": 32
         },
         "R7": {
-          "within_date_range": 33,
-          "weekly_enabled": 33,
+          "within_date_range": 0,
+          "weekly_enabled": 0,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 33,
-          "generator_active": 33
+          "independent_active": 0,
+          "generator_active": 0
         },
         "RL4": {
           "within_date_range": 8,
@@ -1515,20 +1356,20 @@
           "generator_active": 8
         },
         "R11": {
-          "within_date_range": 101,
-          "weekly_enabled": 101,
+          "within_date_range": 83,
+          "weekly_enabled": 83,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 101,
-          "generator_active": 101
+          "independent_active": 83,
+          "generator_active": 83
         },
         "R15": {
-          "within_date_range": 34,
-          "weekly_enabled": 34,
+          "within_date_range": 33,
+          "weekly_enabled": 33,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 34,
-          "generator_active": 34
+          "independent_active": 33,
+          "generator_active": 33
         },
         "RL3": {
           "within_date_range": 4,
@@ -1602,20 +1443,20 @@
     "2026-12-14": {
       "by_line": {
         "R1": {
-          "within_date_range": 191,
-          "weekly_enabled": 191,
+          "within_date_range": 190,
+          "weekly_enabled": 190,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 191,
-          "generator_active": 191
+          "independent_active": 190,
+          "generator_active": 190
         },
         "R2N": {
-          "within_date_range": 74,
-          "weekly_enabled": 74,
+          "within_date_range": 24,
+          "weekly_enabled": 24,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 74,
-          "generator_active": 74
+          "independent_active": 24,
+          "generator_active": 24
         },
         "R2S": {
           "within_date_range": 141,
@@ -1626,36 +1467,36 @@
           "generator_active": 141
         },
         "R2": {
-          "within_date_range": 54,
-          "weekly_enabled": 54,
+          "within_date_range": 163,
+          "weekly_enabled": 163,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 54,
-          "generator_active": 54
+          "independent_active": 163,
+          "generator_active": 163
         },
         "R3": {
-          "within_date_range": 541,
-          "weekly_enabled": 541,
+          "within_date_range": 477,
+          "weekly_enabled": 477,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 541,
-          "generator_active": 541
+          "independent_active": 477,
+          "generator_active": 477
         },
         "R4": {
-          "within_date_range": 168,
-          "weekly_enabled": 168,
+          "within_date_range": 162,
+          "weekly_enabled": 162,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 168,
-          "generator_active": 168
+          "independent_active": 162,
+          "generator_active": 162
         },
         "R8": {
-          "within_date_range": 33,
-          "weekly_enabled": 33,
+          "within_date_range": 32,
+          "weekly_enabled": 32,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 33,
-          "generator_active": 33
+          "independent_active": 32,
+          "generator_active": 32
         },
         "R7": {
           "within_date_range": 65,
@@ -1674,20 +1515,20 @@
           "generator_active": 10
         },
         "R11": {
-          "within_date_range": 46,
-          "weekly_enabled": 46,
+          "within_date_range": 96,
+          "weekly_enabled": 96,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 46,
-          "generator_active": 46
+          "independent_active": 96,
+          "generator_active": 96
         },
         "R15": {
-          "within_date_range": 39,
-          "weekly_enabled": 39,
+          "within_date_range": 38,
+          "weekly_enabled": 38,
           "exception_added": 0,
           "exception_removed": 0,
-          "independent_active": 39,
-          "generator_active": 39
+          "independent_active": 38,
+          "generator_active": 38
         },
         "RL3": {
           "within_date_range": 12,
@@ -2393,24 +2234,176 @@
       "independent_only_service_ids": [],
       "generator_only_service_ids": [],
       "conflicting_exception_service_ids": []
+    },
+    "2026-12-19": {
+      "by_line": {
+        "R1": {
+          "within_date_range": 130,
+          "weekly_enabled": 130,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 130,
+          "generator_active": 130
+        },
+        "R2N": {
+          "within_date_range": 72,
+          "weekly_enabled": 72,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 72,
+          "generator_active": 72
+        },
+        "R2S": {
+          "within_date_range": 134,
+          "weekly_enabled": 134,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 134,
+          "generator_active": 134
+        },
+        "R2": {
+          "within_date_range": 3,
+          "weekly_enabled": 3,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 3,
+          "generator_active": 3
+        },
+        "R3": {
+          "within_date_range": 540,
+          "weekly_enabled": 540,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 540,
+          "generator_active": 540
+        },
+        "R4": {
+          "within_date_range": 143,
+          "weekly_enabled": 143,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 143,
+          "generator_active": 143
+        },
+        "R8": {
+          "within_date_range": 32,
+          "weekly_enabled": 32,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 32,
+          "generator_active": 32
+        },
+        "R7": {
+          "within_date_range": 33,
+          "weekly_enabled": 33,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 33,
+          "generator_active": 33
+        },
+        "RL4": {
+          "within_date_range": 8,
+          "weekly_enabled": 8,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 8,
+          "generator_active": 8
+        },
+        "R11": {
+          "within_date_range": 34,
+          "weekly_enabled": 34,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 34,
+          "generator_active": 34
+        },
+        "R15": {
+          "within_date_range": 34,
+          "weekly_enabled": 34,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 34,
+          "generator_active": 34
+        },
+        "RL3": {
+          "within_date_range": 4,
+          "weekly_enabled": 4,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 4,
+          "generator_active": 4
+        },
+        "R14": {
+          "within_date_range": 4,
+          "weekly_enabled": 4,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 4,
+          "generator_active": 4
+        },
+        "R16": {
+          "within_date_range": 26,
+          "weekly_enabled": 26,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 26,
+          "generator_active": 26
+        },
+        "R17": {
+          "within_date_range": 6,
+          "weekly_enabled": 6,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 6,
+          "generator_active": 6
+        },
+        "RT2": {
+          "within_date_range": 16,
+          "weekly_enabled": 16,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 16,
+          "generator_active": 16
+        },
+        "RG1": {
+          "within_date_range": 0,
+          "weekly_enabled": 0,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 0,
+          "generator_active": 0
+        },
+        "RT1": {
+          "within_date_range": 8,
+          "weekly_enabled": 8,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 8,
+          "generator_active": 8
+        },
+        "R13": {
+          "within_date_range": 42,
+          "weekly_enabled": 42,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 42,
+          "generator_active": 42
+        }
+      },
+      "independent_only_service_ids": [],
+      "generator_only_service_ids": [],
+      "conflicting_exception_service_ids": []
     }
   },
   "by_line": {
     "R1": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 130,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 130
         },
         "2026-12-06": {
           "active_trip_ids": 130,
@@ -2441,18 +2434,18 @@
           "at_least_two_usable_stops": 190
         },
         "2026-12-10": {
-          "active_trip_ids": 191,
+          "active_trip_ids": 190,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 191
+          "at_least_two_usable_stops": 190
         },
         "2026-12-11": {
-          "active_trip_ids": 191,
+          "active_trip_ids": 190,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 191
+          "at_least_two_usable_stops": 190
         },
         "2026-12-12": {
           "active_trip_ids": 130,
@@ -2469,11 +2462,11 @@
           "at_least_two_usable_stops": 130
         },
         "2026-12-14": {
-          "active_trip_ids": 191,
+          "active_trip_ids": 190,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 191
+          "at_least_two_usable_stops": 190
         },
         "2026-12-15": {
           "active_trip_ids": 191,
@@ -2502,9 +2495,16 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 191
+        },
+        "2026-12-19": {
+          "active_trip_ids": 130,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 130
         }
       },
-      "active_trip_ids": 2367,
+      "active_trip_ids": 2364,
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
@@ -2512,28 +2512,21 @@
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
         "27": 476,
-        "25": 488,
-        "15": 858,
-        "18": 291,
-        "21": 254
+        "25": 486,
+        "15": 928,
+        "18": 309,
+        "21": 165
       },
       "samples": []
     },
     "R2": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 76,
-          "raw_two_stop_trips": 1,
-          "usable_two_stop_trips": 1,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 76
         },
         "2026-12-06": {
           "active_trip_ids": 76,
@@ -2564,39 +2557,39 @@
           "at_least_two_usable_stops": 163
         },
         "2026-12-10": {
-          "active_trip_ids": 54,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
+          "active_trip_ids": 163,
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 54
+          "at_least_two_usable_stops": 163
         },
         "2026-12-11": {
-          "active_trip_ids": 54,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
+          "active_trip_ids": 163,
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 54
+          "at_least_two_usable_stops": 163
         },
         "2026-12-12": {
-          "active_trip_ids": 3,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
+          "active_trip_ids": 77,
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 3
+          "at_least_two_usable_stops": 77
         },
         "2026-12-13": {
-          "active_trip_ids": 3,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
+          "active_trip_ids": 77,
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 3
+          "at_least_two_usable_stops": 77
         },
         "2026-12-14": {
-          "active_trip_ids": 54,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
+          "active_trip_ids": 163,
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 54
+          "at_least_two_usable_stops": 163
         },
         "2026-12-15": {
           "active_trip_ids": 53,
@@ -2625,46 +2618,36 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 53
+        },
+        "2026-12-19": {
+          "active_trip_ids": 3,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 3
         }
       },
-      "active_trip_ids": 935,
-      "raw_two_stop_trips": 5,
-      "usable_two_stop_trips": 5,
+      "active_trip_ids": 1337,
+      "raw_two_stop_trips": 9,
+      "usable_two_stop_trips": 9,
       "trips_with_removed_stops": 0,
       "trips_without_raw_stops": 0,
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "13": 207,
-        "3": 154,
-        "12": 34,
-        "18": 29,
-        "27": 7,
-        "23": 25,
-        "22": 8,
-        "14": 92,
+        "3": 287,
+        "12": 64,
+        "13": 100,
+        "18": 15,
+        "27": 4,
+        "14": 86,
+        "23": 16,
+        "22": 4,
         "19": 12,
         "9": 2,
-        "8": 360,
-        "2": 5
+        "8": 738,
+        "2": 9
       },
       "samples": [
-        {
-          "trip_id": "5138S39593R2",
-          "raw_stop_times": 2,
-          "usable_stop_times": 2,
-          "original_stops": [
-            [
-              "79006",
-              "Mollet-Sant Fost",
-              "05:17:00"
-            ],
-            [
-              "79104",
-              "Sant Celoni",
-              "05:38:00"
-            ]
-          ]
-        },
         {
           "trip_id": "5139D39593R2",
           "raw_stop_times": 2,
@@ -2698,23 +2681,33 @@
               "05:38:00"
             ]
           ]
+        },
+        {
+          "trip_id": "5141M39593R2",
+          "raw_stop_times": 2,
+          "usable_stop_times": 2,
+          "original_stops": [
+            [
+              "79006",
+              "Mollet-Sant Fost",
+              "05:17:00"
+            ],
+            [
+              "79104",
+              "Sant Celoni",
+              "05:38:00"
+            ]
+          ]
         }
       ]
     },
     "R2N": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 27,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 27,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -2746,38 +2739,38 @@
           "at_least_two_usable_stops": 0
         },
         "2026-12-10": {
-          "active_trip_ids": 72,
+          "active_trip_ids": 24,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 72,
+          "fewer_than_two_usable_stops": 24,
           "at_least_two_usable_stops": 0
         },
         "2026-12-11": {
-          "active_trip_ids": 72,
+          "active_trip_ids": 24,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 72,
+          "fewer_than_two_usable_stops": 24,
           "at_least_two_usable_stops": 0
         },
         "2026-12-12": {
-          "active_trip_ids": 72,
+          "active_trip_ids": 25,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 72,
+          "fewer_than_two_usable_stops": 25,
           "at_least_two_usable_stops": 0
         },
         "2026-12-13": {
-          "active_trip_ids": 5,
+          "active_trip_ids": 26,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 5,
+          "fewer_than_two_usable_stops": 26,
           "at_least_two_usable_stops": 0
         },
         "2026-12-14": {
-          "active_trip_ids": 74,
+          "active_trip_ids": 24,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 74,
+          "fewer_than_two_usable_stops": 24,
           "at_least_two_usable_stops": 0
         },
         "2026-12-15": {
@@ -2807,33 +2800,33 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 74,
           "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
+          "active_trip_ids": 72,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 72,
+          "at_least_two_usable_stops": 0
         }
       },
-      "active_trip_ids": 720,
+      "active_trip_ids": 593,
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 720,
-      "trips_with_fewer_than_two_usable_stops": 720,
+      "trips_without_raw_stops": 593,
+      "trips_with_fewer_than_two_usable_stops": 593,
       "distribution": {
-        "0": 720
+        "0": 593
       },
       "samples": []
     },
     "R2S": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 135,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 135,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -2926,34 +2919,34 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 141,
           "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
+          "active_trip_ids": 134,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 134,
+          "at_least_two_usable_stops": 0
         }
       },
-      "active_trip_ids": 1941,
+      "active_trip_ids": 1940,
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 1941,
-      "trips_with_fewer_than_two_usable_stops": 1941,
+      "trips_without_raw_stops": 1940,
+      "trips_with_fewer_than_two_usable_stops": 1940,
       "distribution": {
-        "0": 1941
+        "0": 1940
       },
       "samples": []
     },
     "R3": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 477,
-          "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 477
         },
         "2026-12-06": {
           "active_trip_ids": 477,
@@ -2984,39 +2977,39 @@
           "at_least_two_usable_stops": 477
         },
         "2026-12-10": {
-          "active_trip_ids": 541,
-          "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 216,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 541
-        },
-        "2026-12-11": {
-          "active_trip_ids": 541,
-          "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 216,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 541
-        },
-        "2026-12-12": {
-          "active_trip_ids": 540,
-          "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 216,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 540
-        },
-        "2026-12-13": {
-          "active_trip_ids": 481,
+          "active_trip_ids": 477,
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 481
+          "at_least_two_usable_stops": 477
+        },
+        "2026-12-11": {
+          "active_trip_ids": 477,
+          "raw_two_stop_trips": 216,
+          "usable_two_stop_trips": 217,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 477
+        },
+        "2026-12-12": {
+          "active_trip_ids": 477,
+          "raw_two_stop_trips": 216,
+          "usable_two_stop_trips": 217,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 477
+        },
+        "2026-12-13": {
+          "active_trip_ids": 477,
+          "raw_two_stop_trips": 216,
+          "usable_two_stop_trips": 217,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 477
         },
         "2026-12-14": {
-          "active_trip_ids": 541,
+          "active_trip_ids": 477,
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 216,
+          "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 541
+          "at_least_two_usable_stops": 477
         },
         "2026-12-15": {
           "active_trip_ids": 541,
@@ -3045,48 +3038,38 @@
           "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 541
+        },
+        "2026-12-19": {
+          "active_trip_ids": 540,
+          "raw_two_stop_trips": 216,
+          "usable_two_stop_trips": 216,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 540
         }
       },
-      "active_trip_ids": 7193,
+      "active_trip_ids": 6997,
       "raw_two_stop_trips": 3024,
-      "usable_two_stop_trips": 3030,
-      "trips_with_removed_stops": 170,
+      "usable_two_stop_trips": 3033,
+      "trips_with_removed_stops": 147,
       "trips_without_raw_stops": 0,
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "18": 64,
-        "20": 78,
-        "5": 213,
-        "7": 814,
-        "13": 172,
-        "15": 31,
-        "11": 270,
-        "2": 3030,
-        "4": 287,
+        "18": 82,
+        "20": 58,
+        "5": 313,
+        "7": 806,
+        "13": 139,
+        "15": 23,
+        "11": 259,
+        "2": 3033,
+        "4": 179,
         "9": 1022,
-        "8": 140,
-        "10": 150,
-        "6": 782,
-        "3": 140
+        "8": 98,
+        "10": 99,
+        "6": 788,
+        "3": 98
       },
       "samples": [
-        {
-          "trip_id": "5138S86357R3",
-          "raw_stop_times": 3,
-          "usable_stop_times": 2,
-          "original_stops": [
-            [
-              "77304",
-              "Planoles",
-              "23:13:00"
-            ],
-            [
-              "77305",
-              "Toses",
-              "23:29:00"
-            ]
-          ]
-        },
         {
           "trip_id": "5139D86357R3",
           "raw_stop_times": 3,
@@ -3122,7 +3105,24 @@
           ]
         },
         {
-          "trip_id": "5138S87316R3",
+          "trip_id": "5141M86357R3",
+          "raw_stop_times": 3,
+          "usable_stop_times": 2,
+          "original_stops": [
+            [
+              "77304",
+              "Planoles",
+              "23:13:00"
+            ],
+            [
+              "77305",
+              "Toses",
+              "23:29:00"
+            ]
+          ]
+        },
+        {
+          "trip_id": "5139D87316R3",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -3139,7 +3139,7 @@
           ]
         },
         {
-          "trip_id": "5138S87317R3",
+          "trip_id": "5139D87317R3",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -3156,7 +3156,7 @@
           ]
         },
         {
-          "trip_id": "5138S87318R3",
+          "trip_id": "5139D87318R3",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -3176,19 +3176,12 @@
     },
     "R4": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 132,
-          "raw_two_stop_trips": 4,
-          "usable_two_stop_trips": 4,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 128
         },
         "2026-12-06": {
           "active_trip_ids": 131,
@@ -3219,39 +3212,39 @@
           "at_least_two_usable_stops": 157
         },
         "2026-12-10": {
-          "active_trip_ids": 168,
+          "active_trip_ids": 162,
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
-          "at_least_two_usable_stops": 163
+          "at_least_two_usable_stops": 157
         },
         "2026-12-11": {
-          "active_trip_ids": 168,
+          "active_trip_ids": 165,
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
-          "at_least_two_usable_stops": 163
+          "at_least_two_usable_stops": 160
         },
         "2026-12-12": {
-          "active_trip_ids": 143,
+          "active_trip_ids": 131,
           "raw_two_stop_trips": 4,
           "usable_two_stop_trips": 4,
           "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 139
+          "at_least_two_usable_stops": 127
         },
         "2026-12-13": {
-          "active_trip_ids": 143,
+          "active_trip_ids": 127,
           "raw_two_stop_trips": 4,
           "usable_two_stop_trips": 4,
           "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 139
+          "at_least_two_usable_stops": 123
         },
         "2026-12-14": {
-          "active_trip_ids": 168,
+          "active_trip_ids": 162,
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
-          "at_least_two_usable_stops": 163
+          "at_least_two_usable_stops": 157
         },
         "2026-12-15": {
           "active_trip_ids": 168,
@@ -3280,9 +3273,16 @@
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
           "at_least_two_usable_stops": 163
+        },
+        "2026-12-19": {
+          "active_trip_ids": 143,
+          "raw_two_stop_trips": 4,
+          "usable_two_stop_trips": 4,
+          "fewer_than_two_usable_stops": 4,
+          "at_least_two_usable_stops": 139
         }
       },
-      "active_trip_ids": 2176,
+      "active_trip_ids": 2144,
       "raw_two_stop_trips": 65,
       "usable_two_stop_trips": 65,
       "trips_with_removed_stops": 0,
@@ -3290,28 +3290,28 @@
       "trips_with_fewer_than_two_usable_stops": 65,
       "distribution": {
         "1": 65,
-        "24": 278,
-        "31": 350,
-        "33": 386,
-        "40": 159,
-        "29": 316,
+        "24": 446,
+        "31": 306,
+        "33": 251,
+        "40": 279,
+        "29": 242,
+        "17": 221,
+        "15": 41,
+        "35": 25,
+        "26": 143,
         "18": 1,
         "22": 3,
-        "17": 213,
-        "15": 37,
-        "35": 10,
-        "26": 230,
-        "20": 11,
-        "19": 27,
+        "20": 6,
+        "19": 15,
         "2": 65,
-        "13": 2,
-        "36": 14,
-        "7": 7,
-        "3": 2
+        "13": 3,
+        "36": 18,
+        "7": 9,
+        "3": 5
       },
       "samples": [
         {
-          "trip_id": "5138S33527R4",
+          "trip_id": "5139D33527R4",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -3328,7 +3328,7 @@
           ]
         },
         {
-          "trip_id": "5138S33529R4",
+          "trip_id": "5139D33529R4",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -3345,7 +3345,7 @@
           ]
         },
         {
-          "trip_id": "5138S33533R4",
+          "trip_id": "5139D33533R4",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -3365,13 +3365,6 @@
     },
     "R7": {
       "by_date": {
-        "2026-12-04": {
-          "active_trip_ids": 0,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
         "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
@@ -3408,32 +3401,32 @@
           "at_least_two_usable_stops": 0
         },
         "2026-12-10": {
-          "active_trip_ids": 65,
+          "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 65
+          "at_least_two_usable_stops": 0
         },
         "2026-12-11": {
-          "active_trip_ids": 65,
+          "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 65
+          "at_least_two_usable_stops": 0
         },
         "2026-12-12": {
-          "active_trip_ids": 33,
+          "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 33
+          "at_least_two_usable_stops": 0
         },
         "2026-12-13": {
-          "active_trip_ids": 33,
+          "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 33
+          "at_least_two_usable_stops": 0
         },
         "2026-12-14": {
           "active_trip_ids": 65,
@@ -3469,34 +3462,34 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 65
+        },
+        "2026-12-19": {
+          "active_trip_ids": 33,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 33
         }
       },
-      "active_trip_ids": 521,
+      "active_trip_ids": 358,
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
       "trips_without_raw_stops": 0,
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "5": 521
+        "5": 358
       },
       "samples": []
     },
     "R8": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 32,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 32
         },
         "2026-12-06": {
           "active_trip_ids": 32,
@@ -3527,18 +3520,18 @@
           "at_least_two_usable_stops": 32
         },
         "2026-12-10": {
-          "active_trip_ids": 33,
+          "active_trip_ids": 32,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 33
+          "at_least_two_usable_stops": 32
         },
         "2026-12-11": {
-          "active_trip_ids": 33,
+          "active_trip_ids": 32,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 33
+          "at_least_two_usable_stops": 32
         },
         "2026-12-12": {
           "active_trip_ids": 32,
@@ -3555,11 +3548,11 @@
           "at_least_two_usable_stops": 32
         },
         "2026-12-14": {
-          "active_trip_ids": 33,
+          "active_trip_ids": 32,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 33
+          "at_least_two_usable_stops": 32
         },
         "2026-12-15": {
           "active_trip_ids": 33,
@@ -3588,9 +3581,16 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 33
+        },
+        "2026-12-19": {
+          "active_trip_ids": 32,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 32
         }
       },
-      "active_trip_ids": 455,
+      "active_trip_ids": 452,
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
@@ -3598,19 +3598,12 @@
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
         "9": 448,
-        "5": 7
+        "5": 4
       },
       "samples": []
     },
     "RG1": {
       "by_date": {
-        "2026-12-04": {
-          "active_trip_ids": 0,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
         "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
@@ -3707,6 +3700,13 @@
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 17,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
+          "active_trip_ids": 0,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 0
         }
       },
@@ -3723,18 +3723,11 @@
     },
     "RT1": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 8,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -3826,6 +3819,13 @@
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 10,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
+          "active_trip_ids": 8,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 8,
           "at_least_two_usable_stops": 0
         }
       },
@@ -3842,18 +3842,11 @@
     },
     "RT2": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -3941,6 +3934,13 @@
           "at_least_two_usable_stops": 0
         },
         "2026-12-18": {
+          "active_trip_ids": 16,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 16,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
           "active_trip_ids": 16,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
@@ -3961,18 +3961,11 @@
     },
     "RL3": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 4,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -4018,10 +4011,10 @@
           "at_least_two_usable_stops": 0
         },
         "2026-12-12": {
-          "active_trip_ids": 5,
+          "active_trip_ids": 4,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 5,
+          "fewer_than_two_usable_stops": 4,
           "at_least_two_usable_stops": 0
         },
         "2026-12-13": {
@@ -4065,33 +4058,33 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 12,
           "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
+          "active_trip_ids": 4,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 4,
+          "at_least_two_usable_stops": 0
         }
       },
-      "active_trip_ids": 129,
+      "active_trip_ids": 128,
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 129,
-      "trips_with_fewer_than_two_usable_stops": 129,
+      "trips_without_raw_stops": 128,
+      "trips_with_fewer_than_two_usable_stops": 128,
       "distribution": {
-        "0": 129
+        "0": 128
       },
       "samples": []
     },
     "RL4": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 8,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -4183,6 +4176,13 @@
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 10,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
+          "active_trip_ids": 8,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 8,
           "at_least_two_usable_stops": 0
         }
       },
@@ -4199,18 +4199,11 @@
     },
     "R11": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 78,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 78,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -4242,38 +4235,38 @@
           "at_least_two_usable_stops": 0
         },
         "2026-12-10": {
-          "active_trip_ids": 48,
+          "active_trip_ids": 96,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 48,
+          "fewer_than_two_usable_stops": 96,
           "at_least_two_usable_stops": 0
         },
         "2026-12-11": {
-          "active_trip_ids": 50,
+          "active_trip_ids": 96,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 50,
+          "fewer_than_two_usable_stops": 96,
           "at_least_two_usable_stops": 0
         },
         "2026-12-12": {
-          "active_trip_ids": 31,
+          "active_trip_ids": 81,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 31,
+          "fewer_than_two_usable_stops": 81,
           "at_least_two_usable_stops": 0
         },
         "2026-12-13": {
-          "active_trip_ids": 101,
+          "active_trip_ids": 83,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 101,
+          "fewer_than_two_usable_stops": 83,
           "at_least_two_usable_stops": 0
         },
         "2026-12-14": {
-          "active_trip_ids": 46,
+          "active_trip_ids": 96,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 46,
+          "fewer_than_two_usable_stops": 96,
           "at_least_two_usable_stops": 0
         },
         "2026-12-15": {
@@ -4303,33 +4296,33 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 48,
           "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
+          "active_trip_ids": 34,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 34,
+          "at_least_two_usable_stops": 0
         }
       },
-      "active_trip_ids": 896,
+      "active_trip_ids": 1028,
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 896,
-      "trips_with_fewer_than_two_usable_stops": 896,
+      "trips_without_raw_stops": 1028,
+      "trips_with_fewer_than_two_usable_stops": 1028,
       "distribution": {
-        "0": 896
+        "0": 1028
       },
       "samples": []
     },
     "R13": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 42,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -4417,6 +4410,13 @@
           "at_least_two_usable_stops": 0
         },
         "2026-12-18": {
+          "active_trip_ids": 42,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 42,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
           "active_trip_ids": 42,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
@@ -4437,18 +4437,11 @@
     },
     "R14": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 4,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -4540,6 +4533,13 @@
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 6,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
+          "active_trip_ids": 4,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 4,
           "at_least_two_usable_stops": 0
         }
       },
@@ -4556,18 +4556,11 @@
     },
     "R15": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 33,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 33,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -4620,73 +4613,73 @@
           "at_least_two_usable_stops": 0
         },
         "2026-12-13": {
+          "active_trip_ids": 33,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 33,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-14": {
+          "active_trip_ids": 38,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 38,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-15": {
+          "active_trip_ids": 39,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 39,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-16": {
+          "active_trip_ids": 39,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 39,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-17": {
+          "active_trip_ids": 39,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 39,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-18": {
+          "active_trip_ids": 39,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 39,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
           "active_trip_ids": 34,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 34,
           "at_least_two_usable_stops": 0
-        },
-        "2026-12-14": {
-          "active_trip_ids": 39,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 39,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-15": {
-          "active_trip_ids": 39,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 39,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-16": {
-          "active_trip_ids": 39,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 39,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-17": {
-          "active_trip_ids": 39,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 39,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-18": {
-          "active_trip_ids": 39,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 39,
-          "at_least_two_usable_stops": 0
         }
       },
-      "active_trip_ids": 514,
+      "active_trip_ids": 513,
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 514,
-      "trips_with_fewer_than_two_usable_stops": 514,
+      "trips_without_raw_stops": 513,
+      "trips_with_fewer_than_two_usable_stops": 513,
       "distribution": {
-        "0": 514
+        "0": 513
       },
       "samples": []
     },
     "R16": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -4774,6 +4767,13 @@
           "at_least_two_usable_stops": 0
         },
         "2026-12-18": {
+          "active_trip_ids": 26,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 26,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
           "active_trip_ids": 26,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
@@ -4794,18 +4794,11 @@
     },
     "R17": {
       "by_date": {
-        "2026-12-04": {
+        "2026-12-05": {
           "active_trip_ids": 0,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
-        "2026-12-05": {
-          "active_trip_ids": 6,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
           "at_least_two_usable_stops": 0
         },
         "2026-12-06": {
@@ -4893,6 +4886,13 @@
           "at_least_two_usable_stops": 0
         },
         "2026-12-18": {
+          "active_trip_ids": 6,
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 6,
+          "at_least_two_usable_stops": 0
+        },
+        "2026-12-19": {
           "active_trip_ids": 6,
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
