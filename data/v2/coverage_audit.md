@@ -1,9 +1,9 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-12-07T16:30:45.069777+01:00  
-**Lote:** \`5bfb8f110c1a06dffa9e\`  
-**Días publicados:** 15; 2026-12-06 a 2026-12-20  
-**Instancias de tren:** 17607
+**Generado:** 2026-12-08T01:33:27.696912+01:00  
+**Lote:** \`27886507968645ef4110\`  
+**Días publicados:** 15; 2026-12-07 a 2026-12-21  
+**Instancias de tren:** 18392
 
 La presencia de una parada no acredita servicio comercial ni cobertura íntegra.
 Las horas son programadas; no se usan feeds de terceros en este informe.
@@ -14,9 +14,9 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 | R2 | 14 | 14 | 0 | 8 |
 | R2N | 22 | 22 | 0 | 0 |
 | R2S | 17 | 17 | 0 | 0 |
-| R3 | 35 | 28 | 7 | 3032 |
-| R4 | 40 | 40 | 0 | 22 |
-| R7 | 7 | 5 | 2 | 0 |
+| R3 | 35 | 28 | 7 | 3248 |
+| R4 | 40 | 40 | 0 | 26 |
+| R7 | 7 | 7 | 0 | 0 |
 | R8 | 9 | 9 | 0 | 0 |
 | RG1 | 44 | 18 | 26 | 0 |
 | RT1 | 6 | 6 | 0 | 0 |
@@ -35,8 +35,6 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 **R1**: Cornellà, Molins de Rei, Sant Feliu de Llobregat, Sant Joan Despí
 
 **R3**: Barcelona Arc de Triomf, Barcelona La Sagrera-Meridiana, Barcelona Torre Baró-Vallbona, Barcelona-Plaça de Catalunya, Barcelona-Sants, L'Hospitalet de Llobregat, La Tor de Querol-Enveig
-
-**R7**: Barcelona Torre Baró-Vallbona, Barcelona-Fabra i Puig
 
 **RG1**: Arenys de Mar, Badalona, Barcelona Arc de Triomf, Barcelona El Clot, Barcelona-Plaça de Catalunya, Barcelona-Sants, Blanes, Cabrera de Mar-Vilassar de Mar, Caldes d'Estrac, Calella, Canet de Mar, El Masnou, L'Hospitalet de Llobregat, Malgrat de Mar, Mataró, Montgat, Montgat-Nord, Ocata, Pineda de Mar, Premià de Mar, Sant Adrià de Besòs, Sant Andreu de Llavaneres, Sant Pol de Mar, Santa Susanna, Tordera, Vilassar de Mar
 
@@ -57,6 +55,8 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 **R2**: Sant Vicenç de Calders (71600), Calafell (71601), Segur de Calafell (71602), Cunit (71603), Cubelles (71604), Vilanova i la Geltrú (71700), Sitges (71701), Garraf (71703), Platja de Castelldefels (71704), Cardedeu (79101), Llinars del Vallès (79102), Palautordera (79103), Sant Celoni (79104), Gualba (79105), Riells i Viabrea-Breda (79106), Hostalric (79107), Les Franqueses-Granollers Nord (79109), Maçanet-Massanes (79200)
 
 **R4**: Rajadell (78506)
+
+**R7**: Barcelona-Sants (71801), Molins de Rei (72300), Sant Feliu de Llobregat (72301), Sant Joan Despí (72302), Cornellà (72303), L'Hospitalet de Llobregat (72305), Barcelona Arc de Triomf (78804), Barcelona-Plaça de Catalunya (78805), Barcelona La Sagrera-Meridiana (78806)
 
 ## Interpretación
 
