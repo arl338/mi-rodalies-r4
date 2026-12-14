@@ -1,9 +1,9 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-12-08T01:33:27.696912+01:00  
-**Lote:** \`27886507968645ef4110\`  
-**Días publicados:** 15; 2026-12-07 a 2026-12-21  
-**Instancias de tren:** 18392
+**Generado:** 2026-12-14T12:42:36.494903+01:00  
+**Lote:** \`403e3a8208959d59b928\`  
+**Días publicados:** 15; 2026-12-13 a 2026-12-27  
+**Instancias de tren:** 18732
 
 La presencia de una parada no acredita servicio comercial ni cobertura íntegra.
 Las horas son programadas; no se usan feeds de terceros en este informe.
@@ -11,11 +11,11 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 | Línea | Estaciones inventario | Con horarios | Sin horarios | Servicios con 2 paradas |
 |---|---:|---:|---:|---:|
 | R1 | 31 | 27 | 4 | 0 |
-| R2 | 14 | 14 | 0 | 8 |
+| R2 | 14 | 14 | 0 | 1 |
 | R2N | 22 | 22 | 0 | 0 |
 | R2S | 17 | 17 | 0 | 0 |
-| R3 | 35 | 28 | 7 | 3248 |
-| R4 | 40 | 40 | 0 | 26 |
+| R3 | 35 | 28 | 7 | 3036 |
+| R4 | 40 | 40 | 0 | 14 |
 | R7 | 7 | 7 | 0 | 0 |
 | R8 | 9 | 9 | 0 | 0 |
 | RG1 | 44 | 18 | 26 | 0 |
@@ -52,7 +52,7 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 
 ## Horarios fuera del inventario comercial
 
-**R2**: Sant Vicenç de Calders (71600), Calafell (71601), Segur de Calafell (71602), Cunit (71603), Cubelles (71604), Vilanova i la Geltrú (71700), Sitges (71701), Garraf (71703), Platja de Castelldefels (71704), Cardedeu (79101), Llinars del Vallès (79102), Palautordera (79103), Sant Celoni (79104), Gualba (79105), Riells i Viabrea-Breda (79106), Hostalric (79107), Les Franqueses-Granollers Nord (79109), Maçanet-Massanes (79200)
+**R2**: Sant Vicenç de Calders (71600), Calafell (71601), Segur de Calafell (71602), Cunit (71603), Cubelles (71604), Vilanova i la Geltrú (71700), Sitges (71701), Garraf (71703), Platja de Castelldefels (71704), Aeroport (72400), Cardedeu (79101), Llinars del Vallès (79102), Palautordera (79103), Sant Celoni (79104), Gualba (79105), Riells i Viabrea-Breda (79106), Hostalric (79107), Les Franqueses-Granollers Nord (79109), Maçanet-Massanes (79200), Barcelona-Estació de França (79400)
 
 **R4**: Rajadell (78506)
 
