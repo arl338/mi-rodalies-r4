@@ -6,7 +6,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from official_r1 import load_reference, supplement_day
+from official_r1 import load_reference, materialize_day, service_calendar, supplement_day
 TZ=ZoneInfo('Europe/Madrid')
 
 class OfficialR1Completeness(unittest.TestCase):
@@ -30,10 +30,23 @@ class OfficialR1Completeness(unittest.TestCase):
         self.assertFalse(any(code in ('72300','72301','72302','72303')
               for row in self.ref['services'] for code,_ in row['stops']))
 
+    def test_fixed_service_calendar_examples(self):
+        for day, calendar, count in (
+            (date(2026,12,8), 'weekend', 138),  # Tuesday public holiday
+            (date(2026,12,9), 'weekday', 190),
+            (date(2026,12,12), 'weekend', 138),
+            (date(2026,12,25), 'weekend', 138),  # Friday public holiday
+        ):
+            with self.subTest(day=day):
+                self.assertEqual(service_calendar(day),calendar)
+                services=materialize_day(day,self.ref)
+                self.assertEqual(len(services),count)
+                self.assertEqual(len({t['id'] for t in services}),count)
+
     def test_additions_do_not_remove_or_merge_real_services(self):
         adds=supplement_day(self.day,self.original,self.ref)
         all_trains=self.original+adds
-        expected=190 if self.day.weekday()<5 else 138
+        expected=190 if service_calendar(self.day)=='weekday' else 138
         self.assertGreaterEqual(len(all_trains),expected)
         self.assertEqual(len({t['id'] for t in all_trains}),len(all_trains))
         self.assertEqual(sum(t['l']=='R1' and t.get('src')!='official-r1-pdf' for t in all_trains),len(self.original))
@@ -45,7 +58,7 @@ class OfficialR1Completeness(unittest.TestCase):
               'total',len(all_trains))
 
     def test_match_gtfs_from_original_pdf(self):
-        from official_r1 import materialize_day,same_service
+        from official_r1 import same_service
         pdf=materialize_day(self.day,self.ref)
         matching=sum(any(same_service(row,t) for row in pdf) for t in self.original)
         self.assertGreaterEqual(matching,35,'Insufficient GTFS-PDF independent corroboration')

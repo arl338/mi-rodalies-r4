@@ -36,6 +36,7 @@ function setHealth(status,text){const x=$('health');x.className='health '+status
 function markBusy(on){isBusy=on;$('search').disabled=on;$('refresh').disabled=on;$('search').classList.toggle('loading',on);$('refresh').classList.toggle('loading',on);$('search-label').textContent=on?'Consultando…':'Consultar trenes';$('search-feedback').textContent=on?'Actualizando datos':'';}
 
 function invalidateResults(){
+ showCastelldefelsNotice(false);
   requestId++;controller?.abort();markBusy(false);results=[];visible=12;latestSearch=null;
   $('source-details').replaceChildren(el('p','subtle','Selección modificada: los diagnósticos anteriores ya no son aplicables.'));
   $('alerts').replaceChildren(el('p','subtle','Selecciona «Consultar trenes» para actualizar las incidencias de este trayecto.'));
@@ -317,6 +318,10 @@ function gtfsCoverageGaps(range){
  const quality=catalog?.source_quality?.by_line;
  return dates.flatMap(day=>lines.filter(line=>{const q=quality?.[line]?.by_date?.[day];return q?.active_trip_ids===0||q?.at_least_two_usable_stops===0;}).map(line=>({day,line})));
 }
+function showCastelldefelsNotice(show){
+ const notice=$('castelldefels-notice');
+ notice.hidden=!show;
+}
 function updateSummary(range,scheduleCount,live){const direct=results.filter(x=>x.kind==='direct').length,transfer=results.filter(x=>x.kind==='transfer').length,cancel=results.filter(x=>x.cancelled).length,pos=results.filter(x=>x.live).length;
  $('results-title').textContent=(selection.line==='ALL'?'Red Rodalies':selection.line)+' · '+stationName(selection.from)+' → '+stationName(selection.to);
  $('results-subtitle').textContent=range.day+' · '+range.from+'–'+range.to+(range.extra?' (hasta mañana)':'');
@@ -338,6 +343,8 @@ function updateSummary(range,scheduleCount,live){const direct=results.filter(x=>
 }
 async function search(){if(!catalog){showToast('El catálogo todavía no está disponible');return;}
  let range;try{range=validateRange();}catch(err){const st=$('status');st.className='notice bad';st.textContent=err.message;showToast(err.message);return;}
+ const closureNotice=E.castelldefelsNotice(selection.line,selection.from,selection.to,range.start,range.end);
+ showCastelldefelsNotice(closureNotice);
  const id=++requestId;controller?.abort();controller=new AbortController();const signal=controller.signal;markBusy(true);setHealth('pending','Consultando');$('status').className='notice neutral';$('status').textContent='Buscando recorridos en el horario oficial…';$('results-total').textContent='…';
  try{
   // The source accepts GTFS times up to 47:59. A late previous-service-day
@@ -379,6 +386,10 @@ async function search(){if(!catalog){showToast('El catálogo todavía no está d
     scheduled=E.mergeSupplementalJourneys(scheduled,supplemental);
    }else fallbackError=candidate?.error||new Error('Sin horario alternativo');
   }
+  // Check every rail leg after merging both timetable sources.
+  const unfiltered=scheduled.length;
+  scheduled=scheduled.filter(j=>!j.legs.some(E.crossesCastelldefelsClosure));
+  showCastelldefelsNotice(closureNotice||scheduled.length!==unfiltered);
   if(!scheduled.length&&daily.every(x=>x.trains.length===0))showToast('Sin horarios oficiales para esa fecha');
   $('status').textContent=`${scheduled.length} opciones programadas. Contrastando datos…`;
   // Do not send reference-only IDs to providers as verified ADIF station codes.

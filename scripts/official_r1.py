@@ -41,8 +41,13 @@ def load_reference(path=REFERENCE):
     if counts!=expected:raise ValueError('R1 PDF changed, re-extraction and independent validation required')
     return doc
 
+def service_calendar(day):
+    # These verified holiday dates use the weekend table in the R1 PDF.
+    return 'weekend' if day.weekday()>=5 or day.isoformat() in {
+        '2026-12-08','2026-12-25','2026-12-26'} else 'weekday'
+
 def materialize_day(day,ref):
-    cal='weekend' if day.weekday()>=5 or day.isoformat() in {'2026-12-08','2026-12-25','2026-12-26'} else 'weekday'
+    cal=service_calendar(day)
     anchor=datetime.combine(day,time.min,tzinfo=TZ)
     result=[]
     for service in ref['services']:

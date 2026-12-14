@@ -404,5 +404,39 @@ function alertsForLines(obj,lines,stationScoped=false){
  return found.slice(0,12);
 }
 
-return {LINES,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
+// Generalitat: Castelldefels works, 15–21 December 2026 (Madrid time).
+// The boundary stations remain open on their respective sides.
+const closureStart=Date.parse('2026-12-15T00:00:00+01:00')/1000;
+const closureEnd=Date.parse('2026-12-22T00:00:00+01:00')/1000;
+const closureLines=new Set(['R2','R2S','R13','R14','R15','R16','R17']);
+const closedStops=new Set(['71701','71703','71704','71705']);
+const eastStops=new Set(('71706 71707 71708 71709 71801 71802 79004 79005 79006 79007 79009 79011 79100 79101 79102 79103 79104 79105 79106 79107 79109 79200 79400').split(' '));
+const westStops=new Set(('71600 71601 71602 71603 71604 71700 65314 65400 65401 65402 65403 65404 65405 65411 65420 65422 71209 71210 71211 71300 71302 71303 71304 71305 71306 71307 71400 71401 71500 71502 71503 72101 73001 73002 73003 73004 73005 73006 73007 73008 73009 73010 73100 73101 73102 76001 76002 76003 76004 78400').split(' '));
+function closureOverlap(depart,arrive){return depart<closureEnd&&arrive>=closureStart;}
+function closurePair(from,to){
+ return closedStops.has(from)||closedStops.has(to)||
+  (eastStops.has(from)&&westStops.has(to))||(westStops.has(from)&&eastStops.has(to));
+}
+function castelldefelsNotice(line,from,to,depart,arrive){
+ return (line==='ALL'||closureLines.has(line))&&closureOverlap(depart,arrive)&&closurePair(from,to);
+}
+function crossesCastelldefelsClosure(leg){
+ if(!closureLines.has(leg.t.l)||!closureOverlap(leg.depart,leg.arrive))return false;
+ // Check the travelled part only, including after-midnight segments and
+ // sparse or supplemental data that supply only the two endpoints.
+ const stops=leg.t.s;
+ const first=stops.findIndex(s=>s[0]===leg.from&&s[2]===leg.depart);
+ const last=stops.findIndex((s,i)=>i>first&&s[0]===leg.to&&s[1]===leg.arrive);
+ if(first<0||last<0)return closurePair(leg.from,leg.to);
+ let previous=null;
+ for(const stop of stops.slice(first,last+1)){
+  if(!closedStops.has(stop[0])&&!eastStops.has(stop[0])&&!westStops.has(stop[0]))continue;
+  if(closedStops.has(stop[0])&&closureOverlap(stop[1],stop[2]))return true;
+  if(previous&&closurePair(previous[0],stop[0])&&closureOverlap(previous[2],stop[1]))return true;
+  previous=stop;
+ }
+ return false;
+}
+
+return {LINES,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
 });
