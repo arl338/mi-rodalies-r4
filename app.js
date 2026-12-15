@@ -37,6 +37,7 @@ function markBusy(on){isBusy=on;$('search').disabled=on;$('refresh').disabled=on
 
 function invalidateResults(){
  showCastelldefelsNotice(false);
+ $('r7-suspension-notice').hidden=true;
   requestId++;controller?.abort();markBusy(false);results=[];visible=12;latestSearch=null;
   $('source-details').replaceChildren(el('p','subtle','Selección modificada: los diagnósticos anteriores ya no son aplicables.'));
   $('alerts').replaceChildren(el('p','subtle','Selecciona «Consultar trenes» para actualizar las incidencias de este trayecto.'));
@@ -257,7 +258,7 @@ function renderAlerts(list,live){const elmt=$('alerts');elmt.replaceChildren();i
  for(const obj of list){const x=el('div','alert',obj.text);if(obj.lines.length)x.append(el('div','subtle','Líneas: '+obj.lines.join(', ')));if(obj.source)x.append(el('div','subtle','Fuente: '+obj.source));elmt.append(x);}}
 function buildWindow(dayTrains,range){const good=dayTrains.filter(t=>E.LINES.has(t.l)&&(selection.line==='ALL'||t.l===selection.line)&&Array.isArray(t.s)&&t.s.length>=2).map(t=>({...t,day:t.day||''}));
  const direct=E.direct(good,selection.from,selection.to,range.start,range.end);
- const trans=selection.line==='ALL'?E.transfers(good,selection.from,selection.to,range.start,range.end):[];
+ const trans=selection.line==='ALL'?E.transfers(good,selection.from,selection.to,range.start,range.end,32,E.suspendedR7Leg):[];
  const keys=new Set(direct.map(x=>x.key));return [...direct,...trans.filter(x=>!keys.has(x.key))].sort((a,b)=>a.depart-b.depart||a.arrive-b.arrive);
 }
 function timeFor(t){return fmtTime(t);}
@@ -330,11 +331,14 @@ function updateSummary(range,scheduleCount,live){const direct=results.filter(x=>
  const st=$('status');if(!results.length){st.className='notice warn';
   const outsidePublishedR1=selection.line==='R1'&&catalog?.official_r1_pdf?.exclusions?.length&&
    [selection.from,selection.to].some(code=>catalog.official_r1_pdf.exclusions.includes(stationName(code)));
+  if(selection.line==='R7'&&!$('r7-suspension-notice').hidden){
+   st.textContent='Servicio ferroviario suspendido. Consulta arriba la alternativa oficial.';
+  }else{
   st.textContent=outsidePublishedR1?
    'La estación seleccionada no figura en el cuadro horario R1 actualmente publicado, que cubre L’Hospitalet–Maçanet. No se pueden mostrar trenes sin horarios verificados; consulta las modificaciones del servicio.':
    scheduleCount?'No se han encontrado servicios directos ni conexiones de un transbordo en esta franja. No implica que el servicio esté suspendido.':'No hay servicios GTFS verificables para esta combinación de estaciones, línea y fecha. El inventario no garantiza circulación.';
   const refPdf=catalog?.official_reference?.lines?.find(l=>l.id===selection.line)?.timetable_pdf;
-  const a=el('a','','Consultar cuadro horario oficial de '+selection.line);a.href=safeOfficialUrl(refPdf);a.target='_blank';a.rel='noopener noreferrer';st.append(document.createTextNode(' · '),a);}
+  const a=el('a','','Consultar cuadro horario oficial de '+selection.line);a.href=safeOfficialUrl(refPdf);a.target='_blank';a.rel='noopener noreferrer';st.append(document.createTextNode(' · '),a);}}
  else{st.className='notice '+(cancel?'warn':pos?'good':'neutral');st.textContent=`${direct} directos · ${transfer} con un transbordo · ${etaCount} con hora estimada · ${pos} con posición reciente · ${cancel} cancelados. Sin observación válida se mantiene el horario programado.`;}
  const gaps=gtfsCoverageGaps(range);
  if(gaps.length){st.className='notice warn';st.append(document.createTextNode(' · COBERTURA GTFS INCOMPLETA: '+gaps.map(g=>g.line+' '+g.day).join(', ')+'. Los horarios alternativos pueden ser parciales. No implica suspensión ni cancelación. Consulta el horario oficial.'));}
@@ -345,6 +349,8 @@ async function search(){if(!catalog){showToast('El catálogo todavía no está d
  let range;try{range=validateRange();}catch(err){const st=$('status');st.className='notice bad';st.textContent=err.message;showToast(err.message);return;}
  const closureNotice=E.castelldefelsNotice(selection.line,selection.from,selection.to,range.start,range.end);
  showCastelldefelsNotice(closureNotice);
+ const r7Notice=E.r7SuspensionNotice(selection.line,selection.from,selection.to,range.end);
+ $('r7-suspension-notice').hidden=!r7Notice;
  const id=++requestId;controller?.abort();controller=new AbortController();const signal=controller.signal;markBusy(true);setHealth('pending','Consultando');$('status').className='notice neutral';$('status').textContent='Buscando recorridos en el horario oficial…';$('results-total').textContent='…';
  try{
   // The source accepts GTFS times up to 47:59. A late previous-service-day
@@ -387,6 +393,9 @@ async function search(){if(!catalog){showToast('El catálogo todavía no está d
    }else fallbackError=candidate?.error||new Error('Sin horario alternativo');
   }
   // Check every rail leg after merging both timetable sources.
+  const beforeR7=scheduled.length;
+  scheduled=scheduled.filter(j=>!j.legs.some(E.suspendedR7Leg));
+  $('r7-suspension-notice').hidden=!(r7Notice||scheduled.length!==beforeR7);
   const unfiltered=scheduled.length;
   scheduled=scheduled.filter(j=>!j.legs.some(E.crossesCastelldefelsClosure));
   showCastelldefelsNotice(closureNotice||scheduled.length!==unfiltered);

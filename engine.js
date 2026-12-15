@@ -132,7 +132,7 @@ function mergeSupplementalJourneys(official,alternative){
  }
  return merged.sort((a,b)=>a.depart-b.depart||a.arrive-b.arrive);
 }
-function transfers(trains,from,to,start,end,limit=32){
+function transfers(trains,from,to,start,end,limit=32,excludeLeg=()=>false){
  const byStation=new Map();
  for(const t of trains){if(!LINES.has(t.l)||!Array.isArray(t.s))continue;
   const idx=t.s.findIndex(s=>s[0]===to);
@@ -155,6 +155,7 @@ function transfers(trains,from,to,start,end,limit=32){
      if(next.t.id===t.id||next.arr<=next.dep||next.arr>first[2]+6*3600)continue;
      const key=`${t.id}|${first[2]}`;
      const candidate={kind:'transfer',depart:first[2],arrive:next.arr,transferAt:at,wait,legs:[{t,from,to:at,depart:first[2],arrive:interchange[1]},{t:next.t,from:at,to,depart:next.dep,arrive:next.arr}],key:`${t.id}|${next.t.id}|${at}|${first[2]}`};
+     if(candidate.legs.some(excludeLeg))continue;
      const previous=best.get(key);
      if(!previous||candidate.arrive<previous.arrive||(candidate.arrive===previous.arrive&&candidate.wait>previous.wait))best.set(key,candidate);
     }
@@ -404,6 +405,17 @@ function alertsForLines(obj,lines,stationScoped=false){
  return found.slice(0,12);
 }
 
+// Official suspension: no reopening date has been confirmed. Remove this
+// override (or set a verified end) only after an operator announcement.
+const r7SuspensionStart=Date.parse('2026-11-15T00:00:00+01:00')/1000;
+function suspendedR7Leg(leg){
+ return leg.t.l==='R7'&&leg.arrive>=r7SuspensionStart;
+}
+function r7SuspensionNotice(line,from,to,end){
+ return end>r7SuspensionStart&&(line==='R7'||
+  (line==='ALL'&&(from==='72503'||to==='72503')));
+}
+
 // Generalitat: Castelldefels works, 15–21 December 2026 (Madrid time).
 // The boundary stations remain open on their respective sides.
 const closureStart=Date.parse('2026-12-15T00:00:00+01:00')/1000;
@@ -438,5 +450,5 @@ function crossesCastelldefelsClosure(leg){
  return false;
 }
 
-return {LINES,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
+return {LINES,suspendedR7Leg,r7SuspensionNotice,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
 });
