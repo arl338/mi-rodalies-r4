@@ -1,9 +1,9 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-12-15T14:21:06.208118+01:00  
-**Lote:** \`77e3e26aba6dab7de0e9\`  
-**Días publicados:** 15; 2026-12-14 a 2026-12-28  
-**Instancias de tren:** 18561
+**Generado:** 2026-12-16T01:27:14.530322+01:00  
+**Lote:** \`c5550914ae56f6263506\`  
+**Días publicados:** 15; 2026-12-15 a 2026-12-29  
+**Instancias de tren:** 19253
 
 La presencia de una parada no acredita servicio comercial ni cobertura íntegra.
 Las horas son programadas; no se usan feeds de terceros en este informe.
@@ -12,10 +12,10 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 |---|---:|---:|---:|---:|
 | R1 | 31 | 27 | 4 | 0 |
 | R2 | 14 | 14 | 0 | 0 |
-| R2N | 22 | 22 | 0 | 0 |
-| R2S | 17 | 17 | 0 | 0 |
-| R3 | 35 | 28 | 7 | 3036 |
-| R4 | 40 | 40 | 0 | 21 |
+| R2N | 21 | 0 | 21 | 0 |
+| R2S | 17 | 0 | 17 | 0 |
+| R3 | 35 | 28 | 7 | 3253 |
+| R4 | 40 | 40 | 0 | 17 |
 | R7 | 7 | 7 | 0 | 0 |
 | R8 | 9 | 9 | 0 | 0 |
 | RG1 | 44 | 18 | 26 | 0 |
@@ -33,6 +33,10 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 ## Estaciones sin horarios estructurados
 
 **R1**: Cornellà, Molins de Rei, Sant Feliu de Llobregat, Sant Joan Despí
+
+**R2N**: Aeroport, Barcelona El Clot, Barcelona Sant Andreu, Barcelona-Passeig de Gràcia, Barcelona-Sants, Bellvitge - Gornal, Cardedeu, El Prat de Llobregat, Granollers Centre, Gualba, Hostalric, La Llagosta, Les Franqueses-Granollers Nord, Llinars del Vallès, Maçanet-Massanes, Mollet-Sant Fost, Montcada i Reixac, Montmeló, Palautordera, Riells i Viabrea-Breda, Sant Celoni
+
+**R2S**: Barcelona-Estació de França, Barcelona-Passeig de Gràcia, Barcelona-Sants, Bellvitge - Gornal, Calafell, Castelldefels, Cubelles, Cunit, El Prat de Llobregat, Garraf, Gavà, Platja de Castelldefels, Sant Vicenç de Calders, Segur de Calafell, Sitges, Viladecans, Vilanova i la Geltrú
 
 **R3**: Barcelona Arc de Triomf, Barcelona La Sagrera-Meridiana, Barcelona Torre Baró-Vallbona, Barcelona-Plaça de Catalunya, Barcelona-Sants, L'Hospitalet de Llobregat, La Tor de Querol-Enveig
 
