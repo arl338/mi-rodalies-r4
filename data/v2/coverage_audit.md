@@ -1,9 +1,9 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-12-17T12:00:35.610085+01:00  
-**Lote:** \`685d0372239a41d2c79e\`  
-**Días publicados:** 15; 2026-12-16 a 2026-12-30  
-**Instancias de tren:** 17382
+**Generado:** 2026-12-18T11:37:04.958021+01:00  
+**Lote:** \`0cae1bf491d5241b6e8d\`  
+**Días publicados:** 15; 2026-12-17 a 2026-12-31  
+**Instancias de tren:** 17379
 
 La presencia de una parada no acredita servicio comercial ni cobertura íntegra.
 Las horas son programadas; no se usan feeds de terceros en este informe.
