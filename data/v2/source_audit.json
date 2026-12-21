@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
   "gtfs_sha256": "18b9f48a994a50189a9c0a671cc03dbbb069c9e2e4e302506fe2d6a570d01ec3",
-  "generated_at": "2026-12-21T12:54:19.583598+01:00",
+  "generated_at": "2026-12-21T14:50:11.851569+01:00",
   "date_start": "2026-12-20",
   "date_end": "2027-01-03",
   "discarded_stop_times": {
