@@ -258,7 +258,7 @@ function renderAlerts(list,live){const elmt=$('alerts');elmt.replaceChildren();i
  for(const obj of list){const x=el('div','alert',obj.text);if(obj.lines.length)x.append(el('div','subtle','Líneas: '+obj.lines.join(', ')));if(obj.source)x.append(el('div','subtle','Fuente: '+obj.source));elmt.append(x);}}
 function buildWindow(dayTrains,range){const good=dayTrains.filter(t=>E.LINES.has(t.l)&&(selection.line==='ALL'||t.l===selection.line)&&Array.isArray(t.s)&&t.s.length>=2).map(t=>({...t,day:t.day||''}));
  const direct=E.direct(good,selection.from,selection.to,range.start,range.end);
- const trans=selection.line==='ALL'?E.transfers(good,selection.from,selection.to,range.start,range.end,32,E.suspendedR7Leg):[];
+ const trans=selection.line==='ALL'?E.transfers(good,selection.from,selection.to,range.start,range.end,32,leg=>E.suspendedR7Leg(leg)||E.cancelledChristmasLeg(leg)):[];
  const keys=new Set(direct.map(x=>x.key));return [...direct,...trans.filter(x=>!keys.has(x.key))].sort((a,b)=>a.depart-b.depart||a.arrive-b.arrive);
 }
 function timeFor(t){return fmtTime(t);}
@@ -396,6 +396,8 @@ async function search(){if(!catalog){showToast('El catálogo todavía no está d
   const beforeR7=scheduled.length;
   scheduled=scheduled.filter(j=>!j.legs.some(E.suspendedR7Leg));
   $('r7-suspension-notice').hidden=!(r7Notice||scheduled.length!==beforeR7);
+  // Recheck after merging the independent timetable fallback.
+  scheduled=scheduled.filter(j=>!j.legs.some(E.cancelledChristmasLeg));
   const unfiltered=scheduled.length;
   scheduled=scheduled.filter(j=>!j.legs.some(E.crossesCastelldefelsClosure));
   showCastelldefelsNotice(closureNotice||scheduled.length!==unfiltered);
