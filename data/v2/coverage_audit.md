@@ -1,9 +1,9 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-12-22T12:42:12.617890+01:00  
-**Lote:** \`7a376dbc10866513cc94\`  
-**Días publicados:** 15; 2026-12-21 a 2027-01-04  
-**Instancias de tren:** 16454
+**Generado:** 2026-12-23T12:33:39.128263+01:00  
+**Lote:** \`996778bf9d93a12e17bf\`  
+**Días publicados:** 15; 2026-12-22 a 2027-01-05  
+**Instancias de tren:** 16374
 
 La presencia de una parada no acredita servicio comercial ni cobertura íntegra.
 Las horas son programadas; no se usan feeds de terceros en este informe.
@@ -15,8 +15,8 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 | R2N | 21 | 0 | 21 | 0 |
 | R2S | 17 | 0 | 17 | 0 |
 | R3 | 35 | 28 | 7 | 3038 |
-| R4 | 40 | 40 | 0 | 36 |
-| R7 | 7 | 5 | 2 | 0 |
+| R4 | 40 | 40 | 0 | 39 |
+| R7 | 7 | 0 | 7 | 0 |
 | R8 | 9 | 9 | 0 | 0 |
 | RG1 | 44 | 18 | 26 | 0 |
 | RT1 | 6 | 6 | 0 | 0 |
@@ -40,7 +40,7 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 
 **R3**: Barcelona Arc de Triomf, Barcelona La Sagrera-Meridiana, Barcelona Torre Baró-Vallbona, Barcelona-Plaça de Catalunya, Barcelona-Sants, L'Hospitalet de Llobregat, La Tor de Querol-Enveig
 
-**R7**: Barcelona Torre Baró-Vallbona, Barcelona-Fabra i Puig
+**R7**: Barcelona Torre Baró-Vallbona, Barcelona-Fabra i Puig, Cerdanyola Universitat, Cerdanyola del Vallès, Montcada i Reixac-Manresa, Montcada i Reixac-Santa Maria, Montcada-Bifurcació
 
 **RG1**: Arenys de Mar, Badalona, Barcelona Arc de Triomf, Barcelona El Clot, Barcelona-Plaça de Catalunya, Barcelona-Sants, Blanes, Cabrera de Mar-Vilassar de Mar, Caldes d'Estrac, Calella, Canet de Mar, El Masnou, L'Hospitalet de Llobregat, Malgrat de Mar, Mataró, Montgat, Montgat-Nord, Ocata, Pineda de Mar, Premià de Mar, Sant Adrià de Besòs, Sant Andreu de Llavaneres, Sant Pol de Mar, Santa Susanna, Tordera, Vilassar de Mar
 

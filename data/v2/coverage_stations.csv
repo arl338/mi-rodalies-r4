@@ -1,49 +1,49 @@
 line,station_id,station,calls_total,days_with_calls,published_days,minimum_calls_on_any_day,maximum_calls_on_any_day,source_status
-R1,79600,Arenys de Mar,1607,15,15,73,136,timetable_calls
-R1,79404,Badalona,2827,15,15,145,227,timetable_calls
-R1,78804,Barcelona Arc de Triomf,2827,15,15,145,227,timetable_calls
-R1,79009,Barcelona El Clot,2827,15,15,145,227,timetable_calls
-R1,78805,Barcelona-Plaça de Catalunya,2827,15,15,145,227,timetable_calls
-R1,71801,Barcelona-Sants,2827,15,15,145,227,timetable_calls
-R1,79606,Blanes,1019,15,15,64,70,timetable_calls
-R1,79412,Cabrera de Mar-Vilassar de Mar,2827,15,15,145,227,timetable_calls
-R1,79502,Caldes d'Estrac,1607,15,15,73,136,timetable_calls
-R1,79603,Calella,1261,15,15,73,99,timetable_calls
-R1,79601,Canet de Mar,1261,15,15,73,99,timetable_calls
+R1,79600,Arenys de Mar,1590,15,15,73,136,timetable_calls
+R1,79404,Badalona,2850,15,15,145,227,timetable_calls
+R1,78804,Barcelona Arc de Triomf,2850,15,15,145,227,timetable_calls
+R1,79009,Barcelona El Clot,2850,15,15,145,227,timetable_calls
+R1,78805,Barcelona-Plaça de Catalunya,2850,15,15,145,227,timetable_calls
+R1,71801,Barcelona-Sants,2850,15,15,145,227,timetable_calls
+R1,79606,Blanes,1018,15,15,64,70,timetable_calls
+R1,79412,Cabrera de Mar-Vilassar de Mar,2850,15,15,145,227,timetable_calls
+R1,79502,Caldes d'Estrac,1590,15,15,73,136,timetable_calls
+R1,79603,Calella,1247,15,15,73,99,timetable_calls
+R1,79601,Canet de Mar,1247,15,15,73,99,timetable_calls
 R1,72303,Cornellà,0,0,15,0,0,inventory_only
-R1,79407,El Masnou,2827,15,15,145,227,timetable_calls
-R1,72305,L'Hospitalet de Llobregat,2827,15,15,145,227,timetable_calls
-R1,79605,Malgrat de Mar,1018,15,15,63,70,timetable_calls
-R1,79500,Mataró,2827,15,15,145,227,timetable_calls
-R1,79200,Maçanet-Massanes,522,15,15,33,36,timetable_calls
+R1,79407,El Masnou,2850,15,15,145,227,timetable_calls
+R1,72305,L'Hospitalet de Llobregat,2850,15,15,145,227,timetable_calls
+R1,79605,Malgrat de Mar,1017,15,15,63,70,timetable_calls
+R1,79500,Mataró,2850,15,15,145,227,timetable_calls
+R1,79200,Maçanet-Massanes,524,15,15,33,36,timetable_calls
 R1,72300,Molins de Rei,0,0,15,0,0,inventory_only
-R1,79405,Montgat,2827,15,15,145,227,timetable_calls
-R1,79406,Montgat-Nord,2827,15,15,145,227,timetable_calls
-R1,79408,Ocata,2827,15,15,145,227,timetable_calls
-R1,79604,Pineda de Mar,1018,15,15,63,70,timetable_calls
-R1,79409,Premià de Mar,2827,15,15,145,227,timetable_calls
-R1,79403,Sant Adrià de Besòs,2827,15,15,145,227,timetable_calls
-R1,79501,Sant Andreu de Llavaneres,1607,15,15,73,136,timetable_calls
+R1,79405,Montgat,2850,15,15,145,227,timetable_calls
+R1,79406,Montgat-Nord,2850,15,15,145,227,timetable_calls
+R1,79408,Ocata,2850,15,15,145,227,timetable_calls
+R1,79604,Pineda de Mar,1017,15,15,63,70,timetable_calls
+R1,79409,Premià de Mar,2850,15,15,145,227,timetable_calls
+R1,79403,Sant Adrià de Besòs,2850,15,15,145,227,timetable_calls
+R1,79501,Sant Andreu de Llavaneres,1590,15,15,73,136,timetable_calls
 R1,72301,Sant Feliu de Llobregat,0,0,15,0,0,inventory_only
 R1,72302,Sant Joan Despí,0,0,15,0,0,inventory_only
-R1,79602,Sant Pol de Mar,1261,15,15,73,99,timetable_calls
-R1,79608,Santa Susanna,1018,15,15,63,70,timetable_calls
-R1,79607,Tordera,522,15,15,33,36,timetable_calls
-R1,79410,Vilassar de Mar,2827,15,15,145,227,timetable_calls
-R2,79009,Barcelona El Clot,1135,14,15,0,125,timetable_calls
-R2,79004,Barcelona Sant Andreu,1135,14,15,0,125,timetable_calls
-R2,71802,Barcelona-Passeig de Gràcia,3041,14,15,0,268,timetable_calls
-R2,71801,Barcelona-Sants,3042,14,15,0,268,timetable_calls
-R2,71708,Bellvitge - Gornal,2146,14,15,0,204,timetable_calls
-R2,71705,Castelldefels,2012,14,15,0,194,timetable_calls
-R2,71707,El Prat de Llobregat,2146,14,15,0,204,timetable_calls
-R2,71706,Gavà,2013,14,15,0,194,timetable_calls
-R2,79100,Granollers Centre,1132,14,15,0,124,timetable_calls
-R2,79011,La Llagosta,1132,14,15,0,124,timetable_calls
-R2,79006,Mollet-Sant Fost,1132,14,15,0,124,timetable_calls
-R2,79005,Montcada i Reixac,1132,14,15,0,124,timetable_calls
-R2,79007,Montmeló,1132,14,15,0,124,timetable_calls
-R2,71709,Viladecans,2013,14,15,0,194,timetable_calls
+R1,79602,Sant Pol de Mar,1247,15,15,73,99,timetable_calls
+R1,79608,Santa Susanna,1017,15,15,63,70,timetable_calls
+R1,79607,Tordera,524,15,15,33,36,timetable_calls
+R1,79410,Vilassar de Mar,2850,15,15,145,227,timetable_calls
+R2,79009,Barcelona El Clot,1092,14,15,0,82,timetable_calls
+R2,79004,Barcelona Sant Andreu,1092,14,15,0,82,timetable_calls
+R2,71802,Barcelona-Passeig de Gràcia,2991,14,15,0,219,timetable_calls
+R2,71801,Barcelona-Sants,2992,14,15,0,219,timetable_calls
+R2,71708,Bellvitge - Gornal,2096,14,15,0,155,timetable_calls
+R2,71705,Castelldefels,1963,14,15,0,145,timetable_calls
+R2,71707,El Prat de Llobregat,2096,14,15,0,155,timetable_calls
+R2,71706,Gavà,1963,14,15,0,145,timetable_calls
+R2,79100,Granollers Centre,1090,14,15,0,82,timetable_calls
+R2,79011,La Llagosta,1090,14,15,0,82,timetable_calls
+R2,79006,Mollet-Sant Fost,1090,14,15,0,82,timetable_calls
+R2,79005,Montcada i Reixac,1090,14,15,0,82,timetable_calls
+R2,79007,Montmeló,1090,14,15,0,82,timetable_calls
+R2,71709,Viladecans,1963,14,15,0,145,timetable_calls
 R2N,72400,Aeroport,0,0,15,0,0,inventory_only
 R2N,79009,Barcelona El Clot,0,0,15,0,0,inventory_only
 R2N,79004,Barcelona Sant Andreu,0,0,15,0,0,inventory_only
@@ -91,14 +91,14 @@ R3,78802,Barcelona-Fabra i Puig,5586,14,15,0,399,timetable_calls
 R3,78805,Barcelona-Plaça de Catalunya,0,0,15,0,0,inventory_only
 R3,71801,Barcelona-Sants,0,0,15,0,0,inventory_only
 R3,77112,Borgonyà,518,14,15,0,37,timetable_calls
-R3,77301,Campdevànol,238,14,15,0,17,timetable_calls
+R3,77301,Campdevànol,245,14,15,0,24,timetable_calls
 R3,77105,Centelles,2996,14,15,0,214,timetable_calls
 R3,77103,Figaró,1498,14,15,0,107,timetable_calls
 R3,77006,Granollers-Canovelles,2562,14,15,0,183,timetable_calls
 R3,72305,L'Hospitalet de Llobregat,0,0,15,0,0,inventory_only
-R3,77114,La Farga de Bebié,476,14,15,0,34,timetable_calls
+R3,77114,La Farga de Bebié,492,14,15,0,50,timetable_calls
 R3,77102,La Garriga,2660,14,15,0,190,timetable_calls
-R3,77306,La Molina,210,14,15,0,15,timetable_calls
+R3,77306,La Molina,215,14,15,0,20,timetable_calls
 R3,ref:3a176326b5a03797,La Tor de Querol-Enveig,0,0,15,0,0,inventory_only
 R3,77100,Les Franqueses del Vallès,1022,14,15,0,73,timetable_calls
 R3,77110,Manlleu,518,14,15,0,37,timetable_calls
@@ -106,73 +106,73 @@ R3,77004,Mollet-Santa Rosa,2562,14,15,0,183,timetable_calls
 R3,78800,Montcada-Bifurcació,770,14,15,0,55,timetable_calls
 R3,77002,Montcada-Ripollet,1540,14,15,0,110,timetable_calls
 R3,77005,Parets del Vallès,2562,14,15,0,183,timetable_calls
-R3,77304,Planoles,224,14,15,0,16,timetable_calls
-R3,77309,Puigcerdà,182,14,15,0,13,timetable_calls
-R3,77303,Ribes de Freser,238,14,15,0,17,timetable_calls
-R3,77200,Ripoll,560,14,15,0,40,timetable_calls
+R3,77304,Planoles,229,14,15,0,21,timetable_calls
+R3,77309,Puigcerdà,187,14,15,0,18,timetable_calls
+R3,77303,Ribes de Freser,245,14,15,0,24,timetable_calls
+R3,77200,Ripoll,576,14,15,0,56,timetable_calls
 R3,77104,Sant Martí de Centelles,1498,14,15,0,107,timetable_calls
-R3,77113,Sant Quirze de Besora-Montesquiu,518,14,15,0,37,timetable_calls
+R3,77113,Sant Quirze de Besora-Montesquiu,534,14,15,0,53,timetable_calls
 R3,77003,Santa Perpètua de Mogoda la Florida,1540,14,15,0,110,timetable_calls
 R3,77111,Torelló,518,14,15,0,37,timetable_calls
-R3,77305,Toses,182,14,15,0,13,timetable_calls
-R3,77307,Urtx-Alp,182,14,15,0,13,timetable_calls
+R3,77305,Toses,187,14,15,0,18,timetable_calls
+R3,77307,Urtx-Alp,187,14,15,0,18,timetable_calls
 R3,77109,Vic,2408,14,15,0,172,timetable_calls
-R4,78705,Barberà del Vallès,1853,15,15,35,147,timetable_calls
-R4,78804,Barcelona Arc de Triomf,1901,15,15,38,151,timetable_calls
-R4,78806,Barcelona La Sagrera-Meridiana,1901,15,15,38,151,timetable_calls
-R4,78801,Barcelona Torre Baró-Vallbona,1900,15,15,37,151,timetable_calls
-R4,78802,Barcelona-Fabra i Puig,1900,15,15,37,151,timetable_calls
-R4,78805,Barcelona-Plaça de Catalunya,1900,15,15,37,151,timetable_calls
-R4,71801,Barcelona-Sants,1901,15,15,38,151,timetable_calls
+R4,78705,Barberà del Vallès,1843,15,15,35,137,timetable_calls
+R4,78804,Barcelona Arc de Triomf,1891,15,15,38,141,timetable_calls
+R4,78806,Barcelona La Sagrera-Meridiana,1891,15,15,38,141,timetable_calls
+R4,78801,Barcelona Torre Baró-Vallbona,1890,15,15,37,141,timetable_calls
+R4,78802,Barcelona-Fabra i Puig,1890,15,15,37,141,timetable_calls
+R4,78805,Barcelona-Plaça de Catalunya,1890,15,15,37,141,timetable_calls
+R4,71801,Barcelona-Sants,1891,15,15,38,141,timetable_calls
 R4,78605,Castellbell i el Vilar-Monistrol de Montserrat,525,15,15,31,37,timetable_calls
-R4,72210,Castellbisbal,1586,15,15,46,138,timetable_calls
-R4,78706,Cerdanyola del Vallès,1853,15,15,35,147,timetable_calls
-R4,72303,Cornellà,1550,15,15,34,138,timetable_calls
-R4,72211,El Papiol,1587,15,15,55,138,timetable_calls
+R4,72210,Castellbisbal,1565,15,15,46,117,timetable_calls
+R4,78706,Cerdanyola del Vallès,1843,15,15,35,137,timetable_calls
+R4,72303,Cornellà,1526,15,15,34,114,timetable_calls
+R4,72211,El Papiol,1565,15,15,55,116,timetable_calls
 R4,72201,El Vendrell,582,15,15,26,42,timetable_calls
 R4,72203,Els Monjos,587,15,15,31,42,timetable_calls
 R4,72208,Gelida,984,15,15,38,70,timetable_calls
 R4,72202,L'Arboç,582,15,15,26,42,timetable_calls
-R4,72305,L'Hospitalet de Llobregat,1913,15,15,38,152,timetable_calls
+R4,72305,L'Hospitalet de Llobregat,1903,15,15,38,142,timetable_calls
 R4,72205,La Granada,970,15,15,24,70,timetable_calls
 R4,72206,Lavern-Subirats,969,15,15,23,70,timetable_calls
-R4,78600,Manresa,661,15,15,33,71,timetable_calls
-R4,72209,Martorell Central,1585,15,15,45,138,timetable_calls
-R4,72300,Molins de Rei,1587,15,15,55,138,timetable_calls
-R4,78708,Montcada i Reixac-Manresa,1854,15,15,36,147,timetable_calls
-R4,78707,Montcada i Reixac-Santa Maria,1854,15,15,36,147,timetable_calls
-R4,78800,Montcada-Bifurcació,1902,15,15,37,151,timetable_calls
-R4,78704,Sabadell Centre,1854,15,15,36,147,timetable_calls
-R4,78709,Sabadell Nord,1854,15,15,36,147,timetable_calls
-R4,78703,Sabadell Sud,1854,15,15,36,147,timetable_calls
-R4,72301,Sant Feliu de Llobregat,1551,15,15,35,138,timetable_calls
-R4,72302,Sant Joan Despí,1550,15,15,34,138,timetable_calls
+R4,78600,Manresa,639,15,15,33,49,timetable_calls
+R4,72209,Martorell Central,1564,15,15,45,117,timetable_calls
+R4,72300,Molins de Rei,1565,15,15,55,116,timetable_calls
+R4,78708,Montcada i Reixac-Manresa,1844,15,15,36,137,timetable_calls
+R4,78707,Montcada i Reixac-Santa Maria,1844,15,15,36,137,timetable_calls
+R4,78800,Montcada-Bifurcació,1892,15,15,37,141,timetable_calls
+R4,78704,Sabadell Centre,1844,15,15,36,137,timetable_calls
+R4,78709,Sabadell Nord,1844,15,15,36,137,timetable_calls
+R4,78703,Sabadell Sud,1844,15,15,36,137,timetable_calls
+R4,72301,Sant Feliu de Llobregat,1527,15,15,35,114,timetable_calls
+R4,72302,Sant Joan Despí,1526,15,15,34,114,timetable_calls
 R4,78610,Sant Miquel de Gonteres,519,15,15,25,37,timetable_calls
-R4,72207,Sant Sadurní d'Anoia,1004,15,15,32,73,timetable_calls
+R4,72207,Sant Sadurní d'Anoia,1007,15,15,32,73,timetable_calls
 R4,71600,Sant Vicenç de Calders,587,15,15,31,42,timetable_calls
-R4,78604,Sant Vicenç de Castellet,653,15,15,32,71,timetable_calls
-R4,78710,Terrassa Est,1853,15,15,35,147,timetable_calls
-R4,78700,Terrassa Estació del Nord,1861,15,15,35,148,timetable_calls
+R4,78604,Sant Vicenç de Castellet,631,15,15,32,49,timetable_calls
+R4,78710,Terrassa Est,1843,15,15,35,137,timetable_calls
+R4,78700,Terrassa Estació del Nord,1851,15,15,35,138,timetable_calls
 R4,78606,Vacarisses,520,15,15,26,37,timetable_calls
 R4,78607,Vacarisses-Torreblanca,520,15,15,26,37,timetable_calls
 R4,78609,Viladecavalls,520,15,15,26,37,timetable_calls
 R4,72204,Vilafranca del Penedès,970,15,15,24,70,timetable_calls
 R7,78801,Barcelona Torre Baró-Vallbona,0,0,15,0,0,inventory_only
 R7,78802,Barcelona-Fabra i Puig,0,0,15,0,0,inventory_only
-R7,72503,Cerdanyola Universitat,65,1,15,0,65,timetable_calls
-R7,78706,Cerdanyola del Vallès,65,1,15,0,65,timetable_calls
-R7,78708,Montcada i Reixac-Manresa,65,1,15,0,65,timetable_calls
-R7,78707,Montcada i Reixac-Santa Maria,65,1,15,0,65,timetable_calls
-R7,78800,Montcada-Bifurcació,65,1,15,0,65,timetable_calls
+R7,72503,Cerdanyola Universitat,0,0,15,0,0,inventory_only
+R7,78706,Cerdanyola del Vallès,0,0,15,0,0,inventory_only
+R7,78708,Montcada i Reixac-Manresa,0,0,15,0,0,inventory_only
+R7,78707,Montcada i Reixac-Santa Maria,0,0,15,0,0,inventory_only
+R7,78800,Montcada-Bifurcació,0,0,15,0,0,inventory_only
 R8,72210,Castellbisbal,448,14,15,0,32,timetable_calls
-R8,72503,Cerdanyola Universitat,449,14,15,0,33,timetable_calls
-R8,79100,Granollers Centre,449,14,15,0,33,timetable_calls
+R8,72503,Cerdanyola Universitat,448,14,15,0,32,timetable_calls
+R8,79100,Granollers Centre,448,14,15,0,32,timetable_calls
 R8,72209,Martorell Central,448,14,15,0,32,timetable_calls
-R8,79006,Mollet-Sant Fost,449,14,15,0,33,timetable_calls
-R8,79007,Montmeló,449,14,15,0,33,timetable_calls
+R8,79006,Mollet-Sant Fost,448,14,15,0,32,timetable_calls
+R8,79007,Montmeló,448,14,15,0,32,timetable_calls
 R8,72501,Rubí Can Vallhonrat,448,14,15,0,32,timetable_calls
 R8,72502,Sant Cugat Coll Favà,448,14,15,0,32,timetable_calls
-R8,72508,Santa Perpètua de Mogoda Riera de Caldes,449,14,15,0,33,timetable_calls
+R8,72508,Santa Perpètua de Mogoda Riera de Caldes,448,14,15,0,32,timetable_calls
 RG1,79600,Arenys de Mar,0,0,15,0,0,inventory_only
 RG1,79404,Badalona,0,0,15,0,0,inventory_only
 RG1,78804,Barcelona Arc de Triomf,0,0,15,0,0,inventory_only
