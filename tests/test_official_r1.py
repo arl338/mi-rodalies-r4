@@ -35,7 +35,10 @@ class OfficialR1Completeness(unittest.TestCase):
             (date(2026,12,8), 'weekend', 138),  # Tuesday public holiday
             (date(2026,12,9), 'weekday', 190),
             (date(2026,12,12), 'weekend', 138),
-            (date(2026,12,25), 'weekend', 138),  # Friday public holiday
+            (date(2026,12,25), 'weekend', 125),  # 130 festive rows; five fully cancelled
+            (date(2027,1,1), 'weekend', 130),
+            (date(2027,1,6), 'weekend', 130),
+            (date(2027,1,7), 'weekday', 190),
         ):
             with self.subTest(day=day):
                 self.assertEqual(service_calendar(day),calendar)
@@ -46,7 +49,7 @@ class OfficialR1Completeness(unittest.TestCase):
     def test_additions_do_not_remove_or_merge_real_services(self):
         adds=supplement_day(self.day,self.original,self.ref)
         all_trains=self.original+adds
-        expected=190 if service_calendar(self.day)=='weekday' else 138
+        expected=len(materialize_day(self.day,self.ref))
         self.assertGreaterEqual(len(all_trains),expected)
         self.assertEqual(len({t['id'] for t in all_trains}),len(all_trains))
         self.assertEqual(sum(t['l']=='R1' and t.get('src')!='official-r1-pdf' for t in all_trains),len(self.original))

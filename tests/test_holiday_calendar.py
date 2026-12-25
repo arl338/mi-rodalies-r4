@@ -36,6 +36,8 @@ class CalendarTests(unittest.TestCase):
                     for line in ('RL4','RG1','RT1','RT2'):
                         self.assertEqual(observed[line], weekend[line], (day,line))
                     self.assertLessEqual(observed['R17'],weekend['R17'])
+                elif module is official_r1 and day==date(2026,12,25):
+                    self.assertEqual(observed['R1'],weekend['R1']-5)
                 else:
                     self.assertEqual(observed,weekend,(day,module.__name__))
             self.assertNotEqual(counts(weekday),weekend,module.__name__)
