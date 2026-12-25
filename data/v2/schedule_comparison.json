@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-25",
-  "batch_id": "b49c243e370e5833e37f",
-  "checked_at": "2026-12-25T19:32:09.036113+00:00",
+  "batch_id": "caf0ffd2e7ddaac8160c",
+  "checked_at": "2026-12-25T19:38:49.578512+00:00",
   "external_fetch_attempted": true,
   "input_provenance": {
     "reference/additional_official_timetables.json": "c7ddf7d363a292e3b94e545f8e007f050c098969565ae0089c28246f31ea2188",
