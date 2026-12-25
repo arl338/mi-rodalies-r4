@@ -10,6 +10,7 @@ import json
 from datetime import datetime,time,timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from service_calendar import weekend_template
 
 REFERENCE=Path(__file__).resolve().parents[1]/'data/reference/r1_official_timetable.json'
 SOURCE='https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R1.pdf'
@@ -43,8 +44,7 @@ def load_reference(path=REFERENCE):
 
 def service_calendar(day):
     # These verified holiday dates use the weekend table in the R1 PDF.
-    return 'weekend' if day.weekday()>=5 or day.isoformat() in {
-        '2026-12-08','2026-12-25','2026-12-26'} else 'weekday'
+    return weekend_template(day)
 
 def materialize_day(day,ref):
     cal=service_calendar(day)

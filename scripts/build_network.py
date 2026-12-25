@@ -14,6 +14,7 @@ from datetime import date, datetime, timedelta, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from reference_stations import apply_reference
+from service_calendar import weekend_template
 from official_r4 import load_reference as load_official_r4, supplement_day as supplement_official_r4, reference_metadata as official_r4_metadata
 from official_r1 import load_reference as load_official_r1, supplement_day as supplement_official_r1, reference_metadata as official_r1_metadata
 from official_rl3 import load_reference as load_official_rl3, supplement_day as supplement_official_rl3, metadata as official_rl3_metadata
@@ -577,7 +578,7 @@ def build(cer,md,output,days,base=None):
         if (train["l"] == "R4" and train.get("mode") == "rail" and len(train["s"]) == 2
                 and train.get("n") in rl4_rows):
             service_day = date.fromisoformat(train["day"])
-            calendar = "weekend" if service_day.weekday() >= 5 else "weekday"
+            calendar = weekend_template(service_day)
             actual = [(stop[0], datetime.fromtimestamp(stop[2], TZ).hour * 60
                        + datetime.fromtimestamp(stop[2], TZ).minute) for stop in train["s"]]
             for official in rl4_rows[train["n"]]:

@@ -7,6 +7,7 @@ import json
 from datetime import datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from service_calendar import weekend_template
 
 TZ=ZoneInfo("Europe/Madrid")
 REFERENCE=Path(__file__).resolve().parents[1]/"data/reference/r4_official_timetable.json"
@@ -34,11 +35,8 @@ def load_reference(path=REFERENCE):
     if len(known)!=len(entries):raise ValueError("Duplicate official R4 service IDs")
     return doc
 
-# Official R4 weekend table includes public holidays.
-VERIFIED_HOLIDAYS = {'2026-12-08', '2026-12-25', '2026-12-26'}
-
 def materialize_day(day,reference):
-    calendar="weekend" if day.weekday()>=5 or day.isoformat() in VERIFIED_HOLIDAYS else "weekday"
+    calendar=weekend_template(day)
     anchor=datetime.combine(day,time.min,tzinfo=TZ)
     out=[]
     for item in reference["services"]:

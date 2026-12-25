@@ -7,6 +7,7 @@ import json
 from datetime import datetime,time,timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from service_calendar import weekend_template
 
 REFERENCE=Path(__file__).resolve().parents[1]/'data/reference/rl3_official_timetable.json'
 SOURCE='https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/RL3RL4.pdf'
@@ -33,7 +34,7 @@ def load_reference(path=REFERENCE):
  return doc
 
 def materialize_day(day,reference):
- cal='weekend' if day.weekday()>=5 or day.isoformat() in {'2026-12-08','2026-12-25','2026-12-26'} else 'weekday'
+ cal=weekend_template(day)
  anchor=datetime.combine(day,time.min,tzinfo=TZ)
  trains=[]
  for s in reference['services']:

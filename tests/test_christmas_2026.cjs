@@ -35,4 +35,11 @@ assert.equal(transfers([first,r2FromPrat,validOnward],'elsewhere')[0].legs[1].t.
 assert.equal(transfers([first,r2FromPrat,validOnward],'elsewhere',E.cancelledChristmasLeg)[0].legs[1].t.id,'valid');
 assert(transfers([r2,validOnward],vil).length);
 assert.equal(transfers([r2,validOnward],vil,E.cancelledChristmasLeg).length,0);
+const r1east=trip('r1-east','R1',[['72305','05:48'],['71801','05:55'],['78805','06:00']]);
+assert(blocked(direct(r1east,'72305','78805')));
+const r1part=trip('r1-west','R1',[['79606','06:03'],['79500','06:41'],['72305','07:35']]);
+assert(blocked(direct(r1part,'79606','72305')));
+assert(!blocked(direct(r1part,'79500','72305')));
+const r1next=trip('r1-other-day','R1',[['72305','05:48'],['71801','05:55'],['78805','06:00']],'cer','26');
+assert(!blocked(direct(r1next,'72305','78805','26')));
 console.log('Navidad: ambos sentidos, tramos parciales, fuentes, transbordos y días vecinos comprobados');

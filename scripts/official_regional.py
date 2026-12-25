@@ -7,10 +7,19 @@ import json
 from datetime import datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from service_calendar import is_verified_holiday
 
 REFERENCE=Path(__file__).resolve().parents[1]/'data/reference/official_regional_verified.json'
 TZ=ZoneInfo('Europe/Madrid')
 COUNTS={'R11':12,'R13':4,'R14':1,'R15':14,'R16':8}
+# Temporary R11 PDF, page 2 (Barcelona Sants -> Portbou), explicitly labels
+# Saturday/Sunday/holidays and uses salmon for non-Sunday/non-holiday trains.
+# Full station/time sequence (28 cells per row) independently matched the
+# existing reference for these trains; all four are unmarked in the PDF.
+CHRISTMAS_R11_SOURCE = 'https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R11_2026-A3-a-partir-22-12-26-NADAL.pdf'
+CHRISTMAS_R11_SHA256 = '001b23f32a04920a8db0352c91e7392a175315fcd992952a9b24f9176f7c5786'
+CHRISTMAS_R11_HOLIDAY_TRAINS = frozenset({'15906','15910','15914','15918'})
+CHRISTMAS_R11_PERIOD = ('2026-12-22','2027-01-06')
 
 def load_reference(path=REFERENCE):
     doc=json.loads(Path(path).read_text(encoding='utf8'))
@@ -39,14 +48,18 @@ def load_reference(path=REFERENCE):
     return doc
 
 def materialize_day(day,document):
-    holiday=day.isoformat() in {'2026-12-08','2026-12-25','2026-12-26'}
-    mode='weekend' if day.weekday()>=5 else 'weekday'
+    holiday=is_verified_holiday(day)
+    mode='weekend' if day.weekday()>=5 or holiday else 'weekday'
+    christmas_period=CHRISTMAS_R11_PERIOD[0] <= day.isoformat() <= CHRISTMAS_R11_PERIOD[1]
     anchor=datetime.combine(day,time.min,tzinfo=TZ)
     out=[]
     for item in document['services']:
-        # No regional holiday calendar has yet been verified at row level.
-        # Retain GTFS as primary; do not assert ambiguous PDF operation on holidays.
-        if holiday:continue
+        # Except for the four explicitly verified R11 rows, regional holiday
+        # operation remains unknown. Do not equate missing PDF rows to no service.
+        confirmed_r11 = christmas_period and item['line']=='R11' and item['calendar']=='weekend' and item['train_number'] in CHRISTMAS_R11_HOLIDAY_TRAINS
+        if holiday and not confirmed_r11:continue
+        # 15902 is explicitly Saturday-only (not Sundays/public holidays).
+        if christmas_period and day.weekday()==6 and item['line']=='R11' and item['train_number']=='15902':continue
         if item['calendar'] not in (mode,'daily'):continue
         calls=[]
         for code,minute in item['stops']:
@@ -56,6 +69,9 @@ def materialize_day(day,document):
                     'n':item['train_number'],'l':item['line'],'src':'official-regional-pdf',
                     'dest':calls[-1][0], 's':calls,
                     'scope':item.get('segment', 'Published verified station-time cells; service may continue beyond source row')})
+        if holiday and confirmed_r11:
+            out[-1]['source_url']=CHRISTMAS_R11_SOURCE
+            out[-1]['source_sha256']=CHRISTMAS_R11_SHA256
     return out
 
 def duplicate(candidate,existing):

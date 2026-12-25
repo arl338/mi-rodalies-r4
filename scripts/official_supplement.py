@@ -8,6 +8,7 @@ import json
 from datetime import datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from service_calendar import is_verified_holiday
 
 REFERENCE = Path(__file__).resolve().parents[1] / 'data/reference/additional_official_timetables.json'
 TZ = ZoneInfo('Europe/Madrid')
@@ -44,7 +45,7 @@ def load_reference(path=REFERENCE):
     return d
 
 def materialize_day(day, reference):
-    holiday = day.isoformat() in {'2026-12-08','2026-12-25','2026-12-26'}
+    holiday = is_verified_holiday(day)
     anchor = datetime.combine(day, time.min, tzinfo=TZ)
     result = []
     for item in reference['services']:
