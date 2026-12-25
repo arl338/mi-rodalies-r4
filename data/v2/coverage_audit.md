@@ -1,42 +1,38 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-12-25T19:00:37.433237+01:00  
-**Lote:** \`ed3e63a28aad1963260c\`  
+**Generado:** 2026-12-25T19:38:22.727766+01:00  
+**Lote:** \`8bc69f7914bf024e9005\`  
 **Días publicados:** 15; 2026-12-24 a 2027-01-07  
-**Instancias de tren:** 17284
+**Instancias de tren:** 18277
 
 La presencia de una parada no acredita servicio comercial ni cobertura íntegra.
 Las horas son programadas; no se usan feeds de terceros en este informe.
 
-| Línea | Estaciones inventario | Con horarios | Sin horarios | Servicios con 2 paradas |
-|---|---:|---:|---:|---:|
-| R1 | 31 | 27 | 4 | 0 |
-| R2 | 14 | 14 | 0 | 0 |
-| R2N | 21 | 0 | 21 | 0 |
-| R2S | 17 | 0 | 17 | 0 |
-| R3 | 35 | 28 | 7 | 3255 |
-| R4 | 40 | 40 | 0 | 37 |
-| R7 | 7 | 5 | 2 | 0 |
-| R8 | 9 | 9 | 0 | 0 |
-| RG1 | 44 | 18 | 26 | 0 |
-| RT1 | 6 | 6 | 0 | 0 |
-| RT2 | 7 | 2 | 5 | 240 |
-| RL3 | 9 | 9 | 0 | 0 |
-| RL4 | 18 | 16 | 2 | 0 |
-| R11 | 28 | 28 | 0 | 0 |
-| R13 | 21 | 4 | 17 | 0 |
-| R14 | 23 | 6 | 17 | 0 |
-| R15 | 20 | 19 | 1 | 0 |
-| R16 | 18 | 16 | 2 | 0 |
-| R17 | 9 | 9 | 0 | 0 |
+| Línea | Est. inventario | Con horarios | Sin horarios | Tren | Bus | Modo no confirmado | Servicios con 2 paradas |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R1 | 31 | 27 | 4 | 2191 | 0 | 0 | 0 |
+| R2 | 14 | 14 | 0 | 381 | 0 | 0 | 0 |
+| R2N | 22 | 22 | 0 | 1005 | 0 | 0 | 0 |
+| R2S | 17 | 17 | 0 | 1865 | 0 | 0 | 0 |
+| R3 | 35 | 28 | 7 | 526 | 6645 | 0 | 3255 |
+| R4 | 40 | 40 | 0 | 2041 | 8 | 0 | 28 |
+| R7 | 7 | 5 | 2 | 65 | 0 | 0 | 0 |
+| R8 | 9 | 9 | 0 | 481 | 0 | 0 | 0 |
+| RG1 | 44 | 18 | 26 | 136 | 0 | 0 | 0 |
+| RT1 | 6 | 6 | 0 | 143 | 0 | 0 | 0 |
+| RT2 | 7 | 2 | 5 | 240 | 0 | 0 | 240 |
+| RL3 | 9 | 9 | 0 | 124 | 0 | 0 | 0 |
+| RL4 | 18 | 16 | 2 | 150 | 0 | 0 | 0 |
+| R11 | 28 | 27 | 1 | 614 | 0 | 0 | 0 |
+| R13 | 21 | 21 | 0 | 271 | 336 | 0 | 0 |
+| R14 | 23 | 23 | 0 | 76 | 0 | 0 | 0 |
+| R15 | 20 | 20 | 0 | 530 | 0 | 0 | 0 |
+| R16 | 18 | 18 | 0 | 359 | 0 | 0 | 15 |
+| R17 | 9 | 9 | 0 | 90 | 0 | 0 | 0 |
 
 ## Estaciones sin horarios estructurados
 
 **R1**: Cornellà, Molins de Rei, Sant Feliu de Llobregat, Sant Joan Despí
-
-**R2N**: Aeroport, Barcelona El Clot, Barcelona Sant Andreu, Barcelona-Passeig de Gràcia, Barcelona-Sants, Bellvitge - Gornal, Cardedeu, El Prat de Llobregat, Granollers Centre, Gualba, Hostalric, La Llagosta, Les Franqueses-Granollers Nord, Llinars del Vallès, Maçanet-Massanes, Mollet-Sant Fost, Montcada i Reixac, Montmeló, Palautordera, Riells i Viabrea-Breda, Sant Celoni
-
-**R2S**: Barcelona-Estació de França, Barcelona-Passeig de Gràcia, Barcelona-Sants, Bellvitge - Gornal, Calafell, Castelldefels, Cubelles, Cunit, El Prat de Llobregat, Garraf, Gavà, Platja de Castelldefels, Sant Vicenç de Calders, Segur de Calafell, Sitges, Viladecans, Vilanova i la Geltrú
 
 **R3**: Barcelona Arc de Triomf, Barcelona La Sagrera-Meridiana, Barcelona Torre Baró-Vallbona, Barcelona-Plaça de Catalunya, Barcelona-Sants, L'Hospitalet de Llobregat, La Tor de Querol-Enveig
 
@@ -48,19 +44,15 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 
 **RL4**: Sant Vicenç de Castellet, Terrassa Estació del Nord
 
-**R13**: Barcelona-Estació de França, Barcelona-Passeig de Gràcia, Barcelona-Sants, L'Espluga de Francolí, La Floresta, La Plana-Picamoixons, La Riba, Montblanc, Nulles-Bràfim, Roda de Mar, Salomó, Sant Vicenç de Calders, Valls, Vilabella, Vilaverd, Vimbodí i Poblet, Vinaixa
-
-**R14**: Altafulla-Tamarit, Barcelona-Estació de França, Barcelona-Passeig de Gràcia, Barcelona-Sants, Juneda, L'Espluga de Francolí, La Floresta, La Riba, Les Borges Blanques, Lleida-Pirineus, Montblanc, Puigverd de Lleida-Artesa de Lleida, Sant Vicenç de Calders, Torredembarra, Vilaverd, Vimbodí i Poblet, Vinaixa
-
-**R15**: Riba-roja d'Ebre
-
-**R16**: Ulldecona-Alcanar-La Sénia, Vilanova i la Geltrú
+**R11**: Cerbère
 
 ## Horarios fuera del inventario comercial
 
 **R2**: Sant Vicenç de Calders (71600), Calafell (71601), Segur de Calafell (71602), Cunit (71603), Cubelles (71604), Vilanova i la Geltrú (71700), Sitges (71701), Garraf (71703), Platja de Castelldefels (71704), Aeroport (72400), Cardedeu (79101), Llinars del Vallès (79102), Palautordera (79103), Sant Celoni (79104), Gualba (79105), Riells i Viabrea-Breda (79106), Hostalric (79107), Les Franqueses-Granollers Nord (79109), Maçanet-Massanes (79200), Barcelona-Estació de França (79400)
 
 **R4**: Rajadell (78506)
+
+**R15**: Fabara (71206), Nonaspe (71207), Faió-La Pobla de Massaluca (71208)
 
 ## Interpretación
 

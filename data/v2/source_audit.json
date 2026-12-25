@@ -2,11 +2,11 @@
   "schema": 1,
   "source": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
   "gtfs_sha256": "dd22fdd39363fc9db428bc4ad2dcbfcdbd071464f4dd82af6437198233fca781",
-  "generated_at": "2026-12-25T19:00:26.706477+01:00",
+  "generated_at": "2026-12-25T19:38:01.525520+01:00",
   "date_start": "2026-12-24",
   "date_end": "2027-01-07",
   "discarded_stop_times": {
-    "outside_catalonia": 123
+    "outside_catalonia": 478
   },
   "calendar_audit": {
     "2026-12-24": {
@@ -2160,6 +2160,12 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 149,
+          "active_by_mode": {
+            "rail": 149
+          },
+          "usable_by_mode": {
+            "rail": 149
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2167,6 +2173,12 @@
         },
         "2026-12-25": {
           "active_trip_ids": 126,
+          "active_by_mode": {
+            "rail": 126
+          },
+          "usable_by_mode": {
+            "rail": 126
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2174,6 +2186,12 @@
         },
         "2026-12-26": {
           "active_trip_ids": 130,
+          "active_by_mode": {
+            "rail": 130
+          },
+          "usable_by_mode": {
+            "rail": 130
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2181,6 +2199,12 @@
         },
         "2026-12-27": {
           "active_trip_ids": 130,
+          "active_by_mode": {
+            "rail": 130
+          },
+          "usable_by_mode": {
+            "rail": 130
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2188,6 +2212,12 @@
         },
         "2026-12-28": {
           "active_trip_ids": 153,
+          "active_by_mode": {
+            "rail": 153
+          },
+          "usable_by_mode": {
+            "rail": 153
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2195,6 +2225,12 @@
         },
         "2026-12-29": {
           "active_trip_ids": 153,
+          "active_by_mode": {
+            "rail": 153
+          },
+          "usable_by_mode": {
+            "rail": 153
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2202,6 +2238,12 @@
         },
         "2026-12-30": {
           "active_trip_ids": 153,
+          "active_by_mode": {
+            "rail": 153
+          },
+          "usable_by_mode": {
+            "rail": 153
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2209,6 +2251,12 @@
         },
         "2026-12-31": {
           "active_trip_ids": 153,
+          "active_by_mode": {
+            "rail": 153
+          },
+          "usable_by_mode": {
+            "rail": 153
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2216,6 +2264,12 @@
         },
         "2027-01-01": {
           "active_trip_ids": 130,
+          "active_by_mode": {
+            "rail": 130
+          },
+          "usable_by_mode": {
+            "rail": 130
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2223,6 +2277,12 @@
         },
         "2027-01-02": {
           "active_trip_ids": 130,
+          "active_by_mode": {
+            "rail": 130
+          },
+          "usable_by_mode": {
+            "rail": 130
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2230,6 +2290,12 @@
         },
         "2027-01-03": {
           "active_trip_ids": 130,
+          "active_by_mode": {
+            "rail": 130
+          },
+          "usable_by_mode": {
+            "rail": 130
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2237,6 +2303,12 @@
         },
         "2027-01-04": {
           "active_trip_ids": 153,
+          "active_by_mode": {
+            "rail": 153
+          },
+          "usable_by_mode": {
+            "rail": 153
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2244,6 +2316,12 @@
         },
         "2027-01-05": {
           "active_trip_ids": 153,
+          "active_by_mode": {
+            "rail": 153
+          },
+          "usable_by_mode": {
+            "rail": 153
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2251,6 +2329,12 @@
         },
         "2027-01-06": {
           "active_trip_ids": 130,
+          "active_by_mode": {
+            "rail": 130
+          },
+          "usable_by_mode": {
+            "rail": 130
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2258,6 +2342,12 @@
         },
         "2027-01-07": {
           "active_trip_ids": 190,
+          "active_by_mode": {
+            "rail": 190
+          },
+          "usable_by_mode": {
+            "rail": 190
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2265,6 +2355,12 @@
         }
       },
       "active_trip_ids": 2163,
+      "active_by_mode": {
+        "rail": 2163
+      },
+      "usable_by_mode": {
+        "rail": 2163
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
@@ -2284,6 +2380,12 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 215,
+          "active_by_mode": {
+            "rail": 215
+          },
+          "usable_by_mode": {
+            "rail": 215
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2291,6 +2393,12 @@
         },
         "2026-12-25": {
           "active_trip_ids": 194,
+          "active_by_mode": {
+            "rail": 194
+          },
+          "usable_by_mode": {
+            "rail": 194
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2298,6 +2406,12 @@
         },
         "2026-12-26": {
           "active_trip_ids": 210,
+          "active_by_mode": {
+            "rail": 210
+          },
+          "usable_by_mode": {
+            "rail": 210
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2305,6 +2419,12 @@
         },
         "2026-12-27": {
           "active_trip_ids": 210,
+          "active_by_mode": {
+            "rail": 210
+          },
+          "usable_by_mode": {
+            "rail": 210
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2312,6 +2432,12 @@
         },
         "2026-12-28": {
           "active_trip_ids": 219,
+          "active_by_mode": {
+            "rail": 219
+          },
+          "usable_by_mode": {
+            "rail": 219
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2319,6 +2445,12 @@
         },
         "2026-12-29": {
           "active_trip_ids": 219,
+          "active_by_mode": {
+            "rail": 219
+          },
+          "usable_by_mode": {
+            "rail": 219
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2326,6 +2458,12 @@
         },
         "2026-12-30": {
           "active_trip_ids": 219,
+          "active_by_mode": {
+            "rail": 219
+          },
+          "usable_by_mode": {
+            "rail": 219
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2333,6 +2471,12 @@
         },
         "2026-12-31": {
           "active_trip_ids": 219,
+          "active_by_mode": {
+            "rail": 219
+          },
+          "usable_by_mode": {
+            "rail": 219
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2340,6 +2484,12 @@
         },
         "2027-01-01": {
           "active_trip_ids": 210,
+          "active_by_mode": {
+            "rail": 210
+          },
+          "usable_by_mode": {
+            "rail": 210
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2347,6 +2497,12 @@
         },
         "2027-01-02": {
           "active_trip_ids": 210,
+          "active_by_mode": {
+            "rail": 210
+          },
+          "usable_by_mode": {
+            "rail": 210
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2354,6 +2510,12 @@
         },
         "2027-01-03": {
           "active_trip_ids": 210,
+          "active_by_mode": {
+            "rail": 210
+          },
+          "usable_by_mode": {
+            "rail": 210
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2361,6 +2523,12 @@
         },
         "2027-01-04": {
           "active_trip_ids": 219,
+          "active_by_mode": {
+            "rail": 219
+          },
+          "usable_by_mode": {
+            "rail": 219
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2368,6 +2536,12 @@
         },
         "2027-01-05": {
           "active_trip_ids": 219,
+          "active_by_mode": {
+            "rail": 219
+          },
+          "usable_by_mode": {
+            "rail": 219
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2375,6 +2549,12 @@
         },
         "2027-01-06": {
           "active_trip_ids": 210,
+          "active_by_mode": {
+            "rail": 210
+          },
+          "usable_by_mode": {
+            "rail": 210
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2382,6 +2562,12 @@
         },
         "2027-01-07": {
           "active_trip_ids": 268,
+          "active_by_mode": {
+            "rail": 268
+          },
+          "usable_by_mode": {
+            "rail": 268
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2389,6 +2575,12 @@
         }
       },
       "active_trip_ids": 3251,
+      "active_by_mode": {
+        "rail": 3251
+      },
+      "usable_by_mode": {
+        "rail": 3251
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
@@ -2415,6 +2607,14 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2422,6 +2622,14 @@
         },
         "2026-12-25": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2429,6 +2637,14 @@
         },
         "2026-12-26": {
           "active_trip_ids": 493,
+          "active_by_mode": {
+            "rail": 50,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 50,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2436,6 +2652,14 @@
         },
         "2026-12-27": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2443,6 +2667,14 @@
         },
         "2026-12-28": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2450,6 +2682,14 @@
         },
         "2026-12-29": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2457,6 +2697,14 @@
         },
         "2026-12-30": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2464,6 +2712,14 @@
         },
         "2026-12-31": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2471,6 +2727,14 @@
         },
         "2027-01-01": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2478,6 +2742,14 @@
         },
         "2027-01-02": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2485,6 +2757,14 @@
         },
         "2027-01-03": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2492,6 +2772,14 @@
         },
         "2027-01-04": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2499,6 +2787,14 @@
         },
         "2027-01-05": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2506,6 +2802,14 @@
         },
         "2027-01-06": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2513,6 +2817,14 @@
         },
         "2027-01-07": {
           "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
           "raw_two_stop_trips": 216,
           "usable_two_stop_trips": 217,
           "fewer_than_two_usable_stops": 0,
@@ -2520,6 +2832,14 @@
         }
       },
       "active_trip_ids": 7171,
+      "active_by_mode": {
+        "rail": 526,
+        "bus": 6645
+      },
+      "usable_by_mode": {
+        "rail": 526,
+        "bus": 6645
+      },
       "raw_two_stop_trips": 3240,
       "usable_two_stop_trips": 3255,
       "trips_with_removed_stops": 123,
@@ -2648,6 +2968,14 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 142,
+          "active_by_mode": {
+            "rail": 141,
+            "bus": 1
+          },
+          "usable_by_mode": {
+            "rail": 136,
+            "bus": 1
+          },
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
@@ -2655,6 +2983,12 @@
         },
         "2026-12-25": {
           "active_trip_ids": 125,
+          "active_by_mode": {
+            "rail": 125
+          },
+          "usable_by_mode": {
+            "rail": 121
+          },
           "raw_two_stop_trips": 4,
           "usable_two_stop_trips": 4,
           "fewer_than_two_usable_stops": 4,
@@ -2662,6 +2996,12 @@
         },
         "2026-12-26": {
           "active_trip_ids": 127,
+          "active_by_mode": {
+            "rail": 127
+          },
+          "usable_by_mode": {
+            "rail": 123
+          },
           "raw_two_stop_trips": 4,
           "usable_two_stop_trips": 4,
           "fewer_than_two_usable_stops": 4,
@@ -2669,6 +3009,12 @@
         },
         "2026-12-27": {
           "active_trip_ids": 127,
+          "active_by_mode": {
+            "rail": 127
+          },
+          "usable_by_mode": {
+            "rail": 123
+          },
           "raw_two_stop_trips": 4,
           "usable_two_stop_trips": 4,
           "fewer_than_two_usable_stops": 4,
@@ -2676,6 +3022,14 @@
         },
         "2026-12-28": {
           "active_trip_ids": 143,
+          "active_by_mode": {
+            "rail": 142,
+            "bus": 1
+          },
+          "usable_by_mode": {
+            "rail": 137,
+            "bus": 1
+          },
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
@@ -2683,6 +3037,14 @@
         },
         "2026-12-29": {
           "active_trip_ids": 143,
+          "active_by_mode": {
+            "rail": 142,
+            "bus": 1
+          },
+          "usable_by_mode": {
+            "rail": 137,
+            "bus": 1
+          },
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
@@ -2690,6 +3052,14 @@
         },
         "2026-12-30": {
           "active_trip_ids": 143,
+          "active_by_mode": {
+            "rail": 142,
+            "bus": 1
+          },
+          "usable_by_mode": {
+            "rail": 137,
+            "bus": 1
+          },
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
@@ -2697,6 +3067,14 @@
         },
         "2026-12-31": {
           "active_trip_ids": 143,
+          "active_by_mode": {
+            "rail": 142,
+            "bus": 1
+          },
+          "usable_by_mode": {
+            "rail": 137,
+            "bus": 1
+          },
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
@@ -2704,6 +3082,12 @@
         },
         "2027-01-01": {
           "active_trip_ids": 127,
+          "active_by_mode": {
+            "rail": 127
+          },
+          "usable_by_mode": {
+            "rail": 123
+          },
           "raw_two_stop_trips": 4,
           "usable_two_stop_trips": 4,
           "fewer_than_two_usable_stops": 4,
@@ -2711,6 +3095,12 @@
         },
         "2027-01-02": {
           "active_trip_ids": 127,
+          "active_by_mode": {
+            "rail": 127
+          },
+          "usable_by_mode": {
+            "rail": 123
+          },
           "raw_two_stop_trips": 4,
           "usable_two_stop_trips": 4,
           "fewer_than_two_usable_stops": 4,
@@ -2718,6 +3108,12 @@
         },
         "2027-01-03": {
           "active_trip_ids": 127,
+          "active_by_mode": {
+            "rail": 127
+          },
+          "usable_by_mode": {
+            "rail": 123
+          },
           "raw_two_stop_trips": 4,
           "usable_two_stop_trips": 4,
           "fewer_than_two_usable_stops": 4,
@@ -2725,6 +3121,14 @@
         },
         "2027-01-04": {
           "active_trip_ids": 143,
+          "active_by_mode": {
+            "rail": 142,
+            "bus": 1
+          },
+          "usable_by_mode": {
+            "rail": 137,
+            "bus": 1
+          },
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
@@ -2732,6 +3136,14 @@
         },
         "2027-01-05": {
           "active_trip_ids": 143,
+          "active_by_mode": {
+            "rail": 142,
+            "bus": 1
+          },
+          "usable_by_mode": {
+            "rail": 137,
+            "bus": 1
+          },
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
@@ -2739,6 +3151,12 @@
         },
         "2027-01-06": {
           "active_trip_ids": 127,
+          "active_by_mode": {
+            "rail": 127
+          },
+          "usable_by_mode": {
+            "rail": 123
+          },
           "raw_two_stop_trips": 4,
           "usable_two_stop_trips": 4,
           "fewer_than_two_usable_stops": 4,
@@ -2746,6 +3164,14 @@
         },
         "2027-01-07": {
           "active_trip_ids": 162,
+          "active_by_mode": {
+            "rail": 161,
+            "bus": 1
+          },
+          "usable_by_mode": {
+            "rail": 156,
+            "bus": 1
+          },
           "raw_two_stop_trips": 5,
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
@@ -2753,6 +3179,14 @@
         }
       },
       "active_trip_ids": 2049,
+      "active_by_mode": {
+        "rail": 2041,
+        "bus": 8
+      },
+      "usable_by_mode": {
+        "rail": 1973,
+        "bus": 8
+      },
       "raw_two_stop_trips": 68,
       "usable_two_stop_trips": 68,
       "trips_with_removed_stops": 0,
@@ -2833,6 +3267,8 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2840,6 +3276,8 @@
         },
         "2026-12-25": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2847,6 +3285,8 @@
         },
         "2026-12-26": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2854,6 +3294,8 @@
         },
         "2026-12-27": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2861,6 +3303,8 @@
         },
         "2026-12-28": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2868,6 +3312,8 @@
         },
         "2026-12-29": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2875,6 +3321,8 @@
         },
         "2026-12-30": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2882,6 +3330,8 @@
         },
         "2026-12-31": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2889,6 +3339,8 @@
         },
         "2027-01-01": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2896,6 +3348,8 @@
         },
         "2027-01-02": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2903,6 +3357,8 @@
         },
         "2027-01-03": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2910,6 +3366,8 @@
         },
         "2027-01-04": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2917,6 +3375,8 @@
         },
         "2027-01-05": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2924,6 +3384,8 @@
         },
         "2027-01-06": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2931,6 +3393,12 @@
         },
         "2027-01-07": {
           "active_trip_ids": 65,
+          "active_by_mode": {
+            "rail": 65
+          },
+          "usable_by_mode": {
+            "rail": 65
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2938,6 +3406,12 @@
         }
       },
       "active_trip_ids": 65,
+      "active_by_mode": {
+        "rail": 65
+      },
+      "usable_by_mode": {
+        "rail": 65
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
@@ -2952,6 +3426,12 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2959,6 +3439,12 @@
         },
         "2026-12-25": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2966,6 +3452,12 @@
         },
         "2026-12-26": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2973,6 +3465,12 @@
         },
         "2026-12-27": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2980,6 +3478,12 @@
         },
         "2026-12-28": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2987,6 +3491,12 @@
         },
         "2026-12-29": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -2994,6 +3504,12 @@
         },
         "2026-12-30": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3001,6 +3517,12 @@
         },
         "2026-12-31": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3008,6 +3530,12 @@
         },
         "2027-01-01": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3015,6 +3543,12 @@
         },
         "2027-01-02": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3022,6 +3556,12 @@
         },
         "2027-01-03": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3029,6 +3569,12 @@
         },
         "2027-01-04": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3036,6 +3582,12 @@
         },
         "2027-01-05": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3043,6 +3595,12 @@
         },
         "2027-01-06": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3050,6 +3608,12 @@
         },
         "2027-01-07": {
           "active_trip_ids": 33,
+          "active_by_mode": {
+            "rail": 33
+          },
+          "usable_by_mode": {
+            "rail": 33
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3057,6 +3621,12 @@
         }
       },
       "active_trip_ids": 481,
+      "active_by_mode": {
+        "rail": 481
+      },
+      "usable_by_mode": {
+        "rail": 481
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
@@ -3072,13 +3642,21 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 17,
+          "active_by_mode": {
+            "rail": 17
+          },
+          "usable_by_mode": {
+            "rail": 17
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 17,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 17
         },
         "2026-12-25": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3086,6 +3664,8 @@
         },
         "2026-12-26": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3093,6 +3673,8 @@
         },
         "2026-12-27": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3100,34 +3682,60 @@
         },
         "2026-12-28": {
           "active_trip_ids": 17,
+          "active_by_mode": {
+            "rail": 17
+          },
+          "usable_by_mode": {
+            "rail": 17
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 17,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 17
         },
         "2026-12-29": {
           "active_trip_ids": 17,
+          "active_by_mode": {
+            "rail": 17
+          },
+          "usable_by_mode": {
+            "rail": 17
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 17,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 17
         },
         "2026-12-30": {
           "active_trip_ids": 17,
+          "active_by_mode": {
+            "rail": 17
+          },
+          "usable_by_mode": {
+            "rail": 17
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 17,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 17
         },
         "2026-12-31": {
           "active_trip_ids": 17,
+          "active_by_mode": {
+            "rail": 17
+          },
+          "usable_by_mode": {
+            "rail": 17
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 17,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 17
         },
         "2027-01-01": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3135,6 +3743,8 @@
         },
         "2027-01-02": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3142,6 +3752,8 @@
         },
         "2027-01-03": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3149,20 +3761,34 @@
         },
         "2027-01-04": {
           "active_trip_ids": 17,
+          "active_by_mode": {
+            "rail": 17
+          },
+          "usable_by_mode": {
+            "rail": 17
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 17,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 17
         },
         "2027-01-05": {
           "active_trip_ids": 17,
+          "active_by_mode": {
+            "rail": 17
+          },
+          "usable_by_mode": {
+            "rail": 17
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 17,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 17
         },
         "2027-01-06": {
           "active_trip_ids": 0,
+          "active_by_mode": {},
+          "usable_by_mode": {},
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
@@ -3170,20 +3796,34 @@
         },
         "2027-01-07": {
           "active_trip_ids": 17,
+          "active_by_mode": {
+            "rail": 17
+          },
+          "usable_by_mode": {
+            "rail": 17
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 17,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 17
         }
       },
       "active_trip_ids": 136,
+      "active_by_mode": {
+        "rail": 136
+      },
+      "usable_by_mode": {
+        "rail": 136
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 136,
-      "trips_with_fewer_than_two_usable_stops": 136,
+      "trips_without_raw_stops": 0,
+      "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "0": 136
+        "18": 64,
+        "14": 64,
+        "5": 8
       },
       "samples": []
     },
@@ -3191,118 +3831,214 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2026-12-25": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2026-12-26": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2026-12-27": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2026-12-28": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2026-12-29": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2026-12-30": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2026-12-31": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2027-01-01": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2027-01-02": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2027-01-03": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2027-01-04": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2027-01-05": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2027-01-06": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2027-01-07": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         }
       },
       "active_trip_ids": 136,
+      "active_by_mode": {
+        "rail": 136
+      },
+      "usable_by_mode": {
+        "rail": 136
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 136,
-      "trips_with_fewer_than_two_usable_stops": 136,
+      "trips_without_raw_stops": 0,
+      "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "0": 136
+        "6": 136
       },
       "samples": []
     },
@@ -3310,237 +4046,481 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2026-12-25": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2026-12-26": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2026-12-27": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2026-12-28": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2026-12-29": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2026-12-30": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2026-12-31": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2027-01-01": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2027-01-02": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2027-01-03": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2027-01-04": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2027-01-05": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2027-01-06": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         },
         "2027-01-07": {
           "active_trip_ids": 16,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 16,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
         }
       },
       "active_trip_ids": 240,
-      "raw_two_stop_trips": 0,
-      "usable_two_stop_trips": 0,
-      "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 240,
-      "trips_with_fewer_than_two_usable_stops": 240,
-      "distribution": {
-        "0": 240
+      "active_by_mode": {
+        "rail": 240
       },
-      "samples": []
+      "usable_by_mode": {
+        "rail": 240
+      },
+      "raw_two_stop_trips": 240,
+      "usable_two_stop_trips": 240,
+      "trips_with_removed_stops": 0,
+      "trips_without_raw_stops": 0,
+      "trips_with_fewer_than_two_usable_stops": 0,
+      "distribution": {
+        "2": 240
+      },
+      "samples": [
+        {
+          "trip_id": "5157J15210RT2",
+          "raw_stop_times": 2,
+          "usable_stop_times": 2,
+          "original_stops": [
+            [
+              "65411",
+              "Salou-Port Aventura",
+              "06:59:00"
+            ],
+            [
+              "71500",
+              "Tarragona",
+              "07:12:00"
+            ]
+          ]
+        },
+        {
+          "trip_id": "5157J15212RT2",
+          "raw_stop_times": 2,
+          "usable_stop_times": 2,
+          "original_stops": [
+            [
+              "65411",
+              "Salou-Port Aventura",
+              "07:46:00"
+            ],
+            [
+              "71500",
+              "Tarragona",
+              "07:59:00"
+            ]
+          ]
+        },
+        {
+          "trip_id": "5157J15214RT2",
+          "raw_stop_times": 2,
+          "usable_stop_times": 2,
+          "original_stops": [
+            [
+              "65411",
+              "Salou-Port Aventura",
+              "14:31:00"
+            ],
+            [
+              "71500",
+              "Tarragona",
+              "14:44:00"
+            ]
+          ]
+        }
+      ]
     },
     "RL3": {
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 12,
+          "active_by_mode": {
+            "rail": 12
+          },
+          "usable_by_mode": {
+            "rail": 12
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 12,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 12
         },
         "2026-12-25": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2026-12-26": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2026-12-27": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2026-12-28": {
           "active_trip_ids": 12,
+          "active_by_mode": {
+            "rail": 12
+          },
+          "usable_by_mode": {
+            "rail": 12
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 12,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 12
         },
         "2026-12-29": {
           "active_trip_ids": 12,
+          "active_by_mode": {
+            "rail": 12
+          },
+          "usable_by_mode": {
+            "rail": 12
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 12,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 12
         },
         "2026-12-30": {
           "active_trip_ids": 12,
+          "active_by_mode": {
+            "rail": 12
+          },
+          "usable_by_mode": {
+            "rail": 12
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 12,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 12
         },
         "2026-12-31": {
           "active_trip_ids": 12,
+          "active_by_mode": {
+            "rail": 12
+          },
+          "usable_by_mode": {
+            "rail": 12
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 12,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 12
         },
         "2027-01-01": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2027-01-02": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2027-01-03": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2027-01-04": {
           "active_trip_ids": 12,
+          "active_by_mode": {
+            "rail": 12
+          },
+          "usable_by_mode": {
+            "rail": 12
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 12,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 12
         },
         "2027-01-05": {
           "active_trip_ids": 12,
+          "active_by_mode": {
+            "rail": 12
+          },
+          "usable_by_mode": {
+            "rail": 12
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 12,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 12
         },
         "2027-01-06": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2027-01-07": {
           "active_trip_ids": 12,
+          "active_by_mode": {
+            "rail": 12
+          },
+          "usable_by_mode": {
+            "rail": 12
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 12,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 12
         }
       },
       "active_trip_ids": 124,
+      "active_by_mode": {
+        "rail": 124
+      },
+      "usable_by_mode": {
+        "rail": 124
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 124,
-      "trips_with_fewer_than_two_usable_stops": 124,
+      "trips_without_raw_stops": 0,
+      "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "0": 124
+        "9": 124
       },
       "samples": []
     },
@@ -3548,118 +4528,215 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2026-12-25": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2026-12-26": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2026-12-27": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2026-12-28": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2026-12-29": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2026-12-30": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2026-12-31": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2027-01-01": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2027-01-02": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2027-01-03": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2027-01-04": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2027-01-05": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         },
         "2027-01-06": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         },
         "2027-01-07": {
           "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 10,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
         }
       },
       "active_trip_ids": 136,
+      "active_by_mode": {
+        "rail": 136
+      },
+      "usable_by_mode": {
+        "rail": 136
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 136,
-      "trips_with_fewer_than_two_usable_stops": 136,
+      "trips_without_raw_stops": 0,
+      "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "0": 136
+        "15": 68,
+        "16": 68
       },
       "samples": []
     },
@@ -3667,118 +4744,220 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 47,
+          "active_by_mode": {
+            "rail": 47
+          },
+          "usable_by_mode": {
+            "rail": 47
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 47,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 47
         },
         "2026-12-25": {
           "active_trip_ids": 34,
+          "active_by_mode": {
+            "rail": 34
+          },
+          "usable_by_mode": {
+            "rail": 34
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 34,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 34
         },
         "2026-12-26": {
           "active_trip_ids": 35,
+          "active_by_mode": {
+            "rail": 35
+          },
+          "usable_by_mode": {
+            "rail": 35
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 35,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 35
         },
         "2026-12-27": {
           "active_trip_ids": 35,
+          "active_by_mode": {
+            "rail": 35
+          },
+          "usable_by_mode": {
+            "rail": 35
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 35,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 35
         },
         "2026-12-28": {
           "active_trip_ids": 46,
+          "active_by_mode": {
+            "rail": 46
+          },
+          "usable_by_mode": {
+            "rail": 46
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 46,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 46
         },
         "2026-12-29": {
           "active_trip_ids": 46,
+          "active_by_mode": {
+            "rail": 46
+          },
+          "usable_by_mode": {
+            "rail": 46
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 46,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 46
         },
         "2026-12-30": {
           "active_trip_ids": 46,
+          "active_by_mode": {
+            "rail": 46
+          },
+          "usable_by_mode": {
+            "rail": 46
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 46,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 46
         },
         "2026-12-31": {
           "active_trip_ids": 48,
+          "active_by_mode": {
+            "rail": 48
+          },
+          "usable_by_mode": {
+            "rail": 48
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 48,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 48
         },
         "2027-01-01": {
           "active_trip_ids": 35,
+          "active_by_mode": {
+            "rail": 35
+          },
+          "usable_by_mode": {
+            "rail": 35
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 35,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 35
         },
         "2027-01-02": {
           "active_trip_ids": 32,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 32,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 32
         },
         "2027-01-03": {
           "active_trip_ids": 35,
+          "active_by_mode": {
+            "rail": 35
+          },
+          "usable_by_mode": {
+            "rail": 35
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 35,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 35
         },
         "2027-01-04": {
           "active_trip_ids": 46,
+          "active_by_mode": {
+            "rail": 46
+          },
+          "usable_by_mode": {
+            "rail": 46
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 46,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 46
         },
         "2027-01-05": {
           "active_trip_ids": 48,
+          "active_by_mode": {
+            "rail": 48
+          },
+          "usable_by_mode": {
+            "rail": 48
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 48,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 48
         },
         "2027-01-06": {
           "active_trip_ids": 35,
+          "active_by_mode": {
+            "rail": 35
+          },
+          "usable_by_mode": {
+            "rail": 35
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 35,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 35
         },
         "2027-01-07": {
           "active_trip_ids": 46,
+          "active_by_mode": {
+            "rail": 46
+          },
+          "usable_by_mode": {
+            "rail": 46
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 46,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 46
         }
       },
       "active_trip_ids": 614,
+      "active_by_mode": {
+        "rail": 614
+      },
+      "usable_by_mode": {
+        "rail": 614
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
-      "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 614,
-      "trips_with_fewer_than_two_usable_stops": 614,
+      "trips_with_removed_stops": 77,
+      "trips_without_raw_stops": 0,
+      "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "0": 614
+        "8": 57,
+        "10": 214,
+        "27": 137,
+        "12": 116,
+        "22": 6,
+        "17": 7,
+        "28": 77
       },
       "samples": []
     },
@@ -3786,118 +4965,256 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2026-12-25": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2026-12-26": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2026-12-27": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2026-12-28": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2026-12-29": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2026-12-30": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2026-12-31": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2027-01-01": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2027-01-02": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2027-01-03": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2027-01-04": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2027-01-05": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2027-01-06": {
           "active_trip_ids": 42,
+          "active_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
+          "usable_by_mode": {
+            "rail": 18,
+            "bus": 24
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 42,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 42
         },
         "2027-01-07": {
           "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 8,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         }
       },
       "active_trip_ids": 596,
+      "active_by_mode": {
+        "rail": 260,
+        "bus": 336
+      },
+      "usable_by_mode": {
+        "rail": 260,
+        "bus": 336
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 596,
-      "trips_with_fewer_than_two_usable_stops": 596,
+      "trips_without_raw_stops": 0,
+      "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "0": 596
+        "4": 70,
+        "3": 70,
+        "15": 1,
+        "16": 4,
+        "21": 2,
+        "14": 1,
+        "7": 28,
+        "9": 70,
+        "10": 28,
+        "6": 168,
+        "12": 70,
+        "8": 42,
+        "11": 42
       },
       "samples": []
     },
@@ -3905,118 +5222,217 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-25": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2026-12-26": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2026-12-27": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2026-12-28": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-29": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-30": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-31": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2027-01-01": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2027-01-02": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2027-01-03": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2027-01-04": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2027-01-05": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2027-01-06": {
           "active_trip_ids": 4,
+          "active_by_mode": {
+            "rail": 4
+          },
+          "usable_by_mode": {
+            "rail": 4
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 4,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 4
         },
         "2027-01-07": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         }
       },
       "active_trip_ids": 76,
+      "active_by_mode": {
+        "rail": 76
+      },
+      "usable_by_mode": {
+        "rail": 76
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 76,
-      "trips_with_fewer_than_two_usable_stops": 76,
+      "trips_without_raw_stops": 0,
+      "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "0": 76
+        "12": 44,
+        "6": 28,
+        "17": 2,
+        "23": 2
       },
       "samples": []
     },
@@ -4024,118 +5440,223 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 39,
+          "active_by_mode": {
+            "rail": 39
+          },
+          "usable_by_mode": {
+            "rail": 39
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 39,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 39
         },
         "2026-12-25": {
           "active_trip_ids": 33,
+          "active_by_mode": {
+            "rail": 33
+          },
+          "usable_by_mode": {
+            "rail": 33
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 33,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 33
         },
         "2026-12-26": {
           "active_trip_ids": 33,
-          "raw_two_stop_trips": 0,
+          "active_by_mode": {
+            "rail": 33
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
+          "raw_two_stop_trips": 1,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 33,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 1,
+          "at_least_two_usable_stops": 32
         },
         "2026-12-27": {
           "active_trip_ids": 33,
-          "raw_two_stop_trips": 0,
+          "active_by_mode": {
+            "rail": 33
+          },
+          "usable_by_mode": {
+            "rail": 32
+          },
+          "raw_two_stop_trips": 1,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 33,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 1,
+          "at_least_two_usable_stops": 32
         },
         "2026-12-28": {
           "active_trip_ids": 38,
+          "active_by_mode": {
+            "rail": 38
+          },
+          "usable_by_mode": {
+            "rail": 38
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 38,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 38
         },
         "2026-12-29": {
           "active_trip_ids": 39,
+          "active_by_mode": {
+            "rail": 39
+          },
+          "usable_by_mode": {
+            "rail": 39
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 39,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 39
         },
         "2026-12-30": {
           "active_trip_ids": 39,
+          "active_by_mode": {
+            "rail": 39
+          },
+          "usable_by_mode": {
+            "rail": 39
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 39,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 39
         },
         "2026-12-31": {
           "active_trip_ids": 39,
+          "active_by_mode": {
+            "rail": 39
+          },
+          "usable_by_mode": {
+            "rail": 39
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 39,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 39
         },
         "2027-01-01": {
           "active_trip_ids": 32,
-          "raw_two_stop_trips": 0,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 31
+          },
+          "raw_two_stop_trips": 1,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 32,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 1,
+          "at_least_two_usable_stops": 31
         },
         "2027-01-02": {
           "active_trip_ids": 32,
-          "raw_two_stop_trips": 0,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 31
+          },
+          "raw_two_stop_trips": 1,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 32,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 1,
+          "at_least_two_usable_stops": 31
         },
         "2027-01-03": {
           "active_trip_ids": 32,
-          "raw_two_stop_trips": 0,
+          "active_by_mode": {
+            "rail": 32
+          },
+          "usable_by_mode": {
+            "rail": 31
+          },
+          "raw_two_stop_trips": 1,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 32,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 1,
+          "at_least_two_usable_stops": 31
         },
         "2027-01-04": {
           "active_trip_ids": 34,
+          "active_by_mode": {
+            "rail": 34
+          },
+          "usable_by_mode": {
+            "rail": 34
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 34,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 34
         },
         "2027-01-05": {
           "active_trip_ids": 34,
+          "active_by_mode": {
+            "rail": 34
+          },
+          "usable_by_mode": {
+            "rail": 34
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 34,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 34
         },
         "2027-01-06": {
           "active_trip_ids": 28,
+          "active_by_mode": {
+            "rail": 28
+          },
+          "usable_by_mode": {
+            "rail": 28
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 28,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 28
         },
         "2027-01-07": {
           "active_trip_ids": 41,
+          "active_by_mode": {
+            "rail": 41
+          },
+          "usable_by_mode": {
+            "rail": 41
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 41,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 41
         }
       },
       "active_trip_ids": 526,
-      "raw_two_stop_trips": 0,
+      "active_by_mode": {
+        "rail": 526
+      },
+      "usable_by_mode": {
+        "rail": 521
+      },
+      "raw_two_stop_trips": 5,
       "usable_two_stop_trips": 0,
-      "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 526,
-      "trips_with_fewer_than_two_usable_stops": 526,
+      "trips_with_removed_stops": 73,
+      "trips_without_raw_stops": 0,
+      "trips_with_fewer_than_two_usable_stops": 5,
       "distribution": {
-        "0": 526
+        "3": 8,
+        "5": 8,
+        "18": 9,
+        "17": 74,
+        "4": 2,
+        "16": 8,
+        "10": 333,
+        "19": 54,
+        "20": 25,
+        "0": 5
       },
       "samples": []
     },
@@ -4143,237 +5664,488 @@
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 25,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 25,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 25
+          },
+          "usable_by_mode": {
+            "rail": 23
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 23
         },
         "2026-12-25": {
           "active_trip_ids": 25,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 25,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 25
+          },
+          "usable_by_mode": {
+            "rail": 23
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 23
         },
         "2026-12-26": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2026-12-27": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2026-12-28": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2026-12-29": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2026-12-30": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2026-12-31": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2027-01-01": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2027-01-02": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2027-01-03": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2027-01-04": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2027-01-05": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2027-01-06": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         },
         "2027-01-07": {
           "active_trip_ids": 26,
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 26,
-          "at_least_two_usable_stops": 0
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
         }
       },
       "active_trip_ids": 388,
-      "raw_two_stop_trips": 0,
-      "usable_two_stop_trips": 0,
-      "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 388,
-      "trips_with_fewer_than_two_usable_stops": 388,
-      "distribution": {
-        "0": 388
+      "active_by_mode": {
+        "rail": 388
       },
-      "samples": []
+      "usable_by_mode": {
+        "rail": 358
+      },
+      "raw_two_stop_trips": 15,
+      "usable_two_stop_trips": 15,
+      "trips_with_removed_stops": 0,
+      "trips_without_raw_stops": 15,
+      "trips_with_fewer_than_two_usable_stops": 30,
+      "distribution": {
+        "15": 15,
+        "3": 15,
+        "2": 15,
+        "14": 163,
+        "16": 120,
+        "4": 30,
+        "0": 15,
+        "1": 15
+      },
+      "samples": [
+        {
+          "trip_id": "5157J18094R16",
+          "raw_stop_times": 2,
+          "usable_stop_times": 2,
+          "original_stops": [
+            [
+              "65402",
+              "L'Aldea-Amposta-Tortosa",
+              "12:31:00"
+            ],
+            [
+              "65314",
+              "Ulldecona-Alcanar-La Sénia",
+              "12:54:00"
+            ]
+          ]
+        },
+        {
+          "trip_id": "5158V18094R16",
+          "raw_stop_times": 2,
+          "usable_stop_times": 2,
+          "original_stops": [
+            [
+              "65402",
+              "L'Aldea-Amposta-Tortosa",
+              "12:31:00"
+            ],
+            [
+              "65314",
+              "Ulldecona-Alcanar-La Sénia",
+              "12:54:00"
+            ]
+          ]
+        },
+        {
+          "trip_id": "5159S18094R16",
+          "raw_stop_times": 2,
+          "usable_stop_times": 2,
+          "original_stops": [
+            [
+              "65402",
+              "L'Aldea-Amposta-Tortosa",
+              "12:31:00"
+            ],
+            [
+              "65314",
+              "Ulldecona-Alcanar-La Sénia",
+              "12:54:00"
+            ]
+          ]
+        }
+      ]
     },
     "R17": {
       "by_date": {
         "2026-12-24": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-25": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-26": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-27": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-28": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-29": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-30": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2026-12-31": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2027-01-01": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2027-01-02": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2027-01-03": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2027-01-04": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2027-01-05": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2027-01-06": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         },
         "2027-01-07": {
           "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
           "raw_two_stop_trips": 0,
           "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 6,
-          "at_least_two_usable_stops": 0
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
         }
       },
       "active_trip_ids": 90,
+      "active_by_mode": {
+        "rail": 90
+      },
+      "usable_by_mode": {
+        "rail": 90
+      },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
       "trips_with_removed_stops": 0,
-      "trips_without_raw_stops": 90,
-      "trips_with_fewer_than_two_usable_stops": 90,
+      "trips_without_raw_stops": 0,
+      "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "0": 90
+        "9": 90
       },
       "samples": []
     }
