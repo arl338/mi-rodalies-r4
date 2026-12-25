@@ -16,7 +16,7 @@ def route_app(route):
   f=DATA/Path(p).name
   return route.fulfill(status=200,content_type='application/json',body=f.read_bytes()) if f.exists() else route.fulfill(status=404,body='not found')
  f=ROOT/p
- if f.is_file() and p in ('app.js','engine.js','styles.css','manifest.webmanifest','icon-192.png','icon-512.png'):
+ if f.is_file() and p in ('app.js','engine.js','reliability.js','styles.css','manifest.webmanifest','icon-192.png','icon-512.png'):
   mime='application/javascript' if p.endswith('.js') else 'text/css' if p.endswith('.css') else 'image/png'
   return route.fulfill(status=200,content_type=mime,body=f.read_bytes())
  return route.fulfill(status=404,body='missing')

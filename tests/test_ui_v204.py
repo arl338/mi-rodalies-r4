@@ -11,7 +11,7 @@ sys.path.insert(0,str(ROOT/'scripts'));from build_network import build
 def run():
  with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
   site=Path(td)
-  for name in ('index.html','styles.css','app.js','engine.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png'):
+  for name in ('index.html','styles.css','app.js','engine.js','reliability.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png'):
    shutil.copy2(ROOT/name,site/name)
   (site/'data/reference').mkdir(parents=True)
   shutil.copy2(ROOT/'data/reference/fallback_catalog.json',site/'data/reference/fallback_catalog.json')
@@ -35,7 +35,7 @@ def run():
    html=(site/'index.html').read_text();html=re.sub(r'<link rel="stylesheet" href="\./styles\.css\?v=\d+">','',html)
    html=re.sub(r'<script src="\./(?:engine|app)\.js\?v=\d+" defer></script>','',html)
    page.set_content(html);page.evaluate("window.__MIRODALIES_DATA_ROOT__='https://rodalies.test/data/v2/'")
-   page.add_style_tag(content=(site/'styles.css').read_text());page.add_script_tag(content=(site/'engine.js').read_text());page.add_script_tag(content=(site/'app.js').read_text())
+   page.add_style_tag(content=(site/'styles.css').read_text());page.add_script_tag(content=(site/'engine.js').read_text());page.add_script_tag(content=(site/'reliability.js').read_text());page.add_script_tag(content=(site/'app.js').read_text())
    page.wait_for_function("document.querySelector('#network-tag').textContent.includes('estaciones')",timeout=13000)
    page.wait_for_function("document.querySelector('#line-select').value==='R4'",timeout=7000)
    assert page.locator('#line-select').input_value()=='R4'
@@ -78,6 +78,7 @@ def run():
   page.evaluate("window.__MIRODALIES_DATA_ROOT__='https://rodalies.test/data/v2/'")
   page.add_style_tag(content=(site/'styles.css').read_text())
   page.add_script_tag(content=(site/'engine.js').read_text())
+  page.add_script_tag(content=(site/'reliability.js').read_text())
   page.add_script_tag(content=(site/'app.js').read_text())
   page.wait_for_function("document.querySelector('#network-tag').textContent.includes('Referencia')",timeout=15000)
   assert page.locator('#line-select').input_value()=='R4'

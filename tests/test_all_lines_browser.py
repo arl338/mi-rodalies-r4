@@ -42,7 +42,7 @@ def application(route):
  if p=='data/v2/catalog.json':return route.fulfill(status=200,content_type='application/json',body=json.dumps(cat))
  if p=='data/v2/'+DAY+'.json':return route.fulfill(status=200,content_type='application/json',body=json.dumps(daily))
  f=ROOT/p
- if f.is_file() and p in ('app.js','engine.js','styles.css','manifest.webmanifest','icon-192.png','icon-512.png'):
+ if f.is_file() and p in ('app.js','engine.js','reliability.js','styles.css','manifest.webmanifest','icon-192.png','icon-512.png'):
   ty='application/javascript' if p.endswith('.js') else 'text/css' if p.endswith('.css') else 'image/png'
   return route.fulfill(status=200,content_type=ty,body=f.read_bytes())
  return route.fulfill(status=404,body='not found')

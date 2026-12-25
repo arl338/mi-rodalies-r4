@@ -29,7 +29,7 @@ assert.equal(E.enrichJourney(journey,E.correlateTimetableBoards([journey],wrongD
 const noDirection=board('77599',dep,dep+120);
 assert.equal(E.enrichJourney(journey,E.correlateTimetableBoards([journey],noDirection,[]),[],[],now).estimated,null,
  'No station direction evidence means only scheduled hour for PDF');
-const valfiguer=E.normalizeBoard({station:{code:'78710'},trains:[{train_number:'77599',
+const valfiguer=E.normalizeBoard({generated_ts:now,station:{code:'78710'},trains:[{train_number:'77599',
  product:'C4',state:'upcoming',destination:'Barcelona-Plaça de Catalunya',
  planned_ts:dep,estimated_ts:dep+120,delay_s:120,age_s:20}]},'Valfiguer',now,'78710');
 const destinationNames=new Map([['barcelona placa de catalunya','78805']]);

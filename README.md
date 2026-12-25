@@ -1,4 +1,4 @@
-# Mi Rodalies Catalunya · V2.3.3
+# Mi Rodalies Catalunya · V2.3.4
 
 PWA gratuita para consultar horarios **programados** Renfe GTFS y contrastar observaciones operativas a través de Valfiguer y RadarDeTrenes. No confirma que un tren esté circulando.
 
@@ -70,3 +70,22 @@ Les ETA continuen sent conservadores: per vincular una observació a un servei P
 - R2 Nord/Sud recovered only by matching every published ordered station/time cell in the dated 22/12–06/01 official PDF to a unique rail GTFS trip (arrival or departure within 120s). Original identity and GTFS clocks retained; ambiguous or out-of-period rows keep generic R2.
 - Shared official holiday templates for 1 and 6 January; dated Christmas R1 source and documented Dec25 exceptions; four exact R11 holiday rows; R7 bus suspension through Jan6. No assumed exact Dec31/Jan1 early/late suppression.
 - All time data are planned. For holiday exceptional first/last trains or unclassified branch, consult operator/date-specific planner.
+
+## V2.3.4 — fiabilidad, contraste y cobertura (25/12/2026)
+
+- **Horario programado:** se cotejan los trayectos directos de los días civiles consultados, por código de estaciones, fecha, sentido, línea, número cuando está disponible y horas de salida/llegada. Se distingue coincidencia exacta/compatible, coincidencia por horas sin identidad acreditada, discrepancia, ambigüedad y fuente no disponible/parcial. La discrepancia no modifica automáticamente el horario oficial ni significa retraso, y un candidato ambiguo no se añade como tren confirmado. Los ramales R2 conservan la evidencia del cuadro fechado, no se asignan por inferencia geográfica.
+- **Circulación/ETA:** requerimos identidad única, fecha, ruta y eventos coherentes, antigüedad comprobada y ausencia de marcas de dato obsoleto. Se mantienen separadas las predicciones de salida de las actualizaciones de llegada y las posiciones; se rechazan retrasos posteriores a la estación de embarque y cancelaciones sin fecha y evidencia actual. Los avisos de línea son informativos, no una cancelación individual.
+- **Fuentes operativas:** Valfiguer y RadarDeTrenes (posibles fuentes originales compartidas); Renfe GTFS-Realtime directo en una captura diagnóstica del lote, con marcas de tiempo originales y expiración estricta (90 s posición, 180 s actualización/aviso). La API oficial no ofrece CORS para la PWA de GitHub Pages; el muestreo diario no es un servicio de tiempo real continuo y pasado ese límite no se usa como evidencia actual. Sin servidor ni proxy de terceros. La disponibilidad de la captura no acredita circulación.
+- **Cobertura:** el workflow diario genera `data/v2/quality.json`, `schedule_comparison.json` y `realtime.json` del mismo lote; contrastes de PDF y GTFS en cada generación, muestra externa de origen/destino ambos sentidos en las 19 líneas (limitada en número y duración, rotada para evitar sesgos). El indicador de línea/estación/fecha civil contabiliza presencia de llamadas y distingue fuentes y modos; no mide puntualidad ni garantiza exhaustividad. Se incluyen estados de origen, ausencia y regresiones. No se convierte indisponibilidad de la API en ausencia de servicio, ni se afirma independencia entre publicadores que reutilizan Renfe.
+- **Prueba reproducible del 25/12/2026** sobre el lote `8bc69f7914bf024e9005` para el día 28/12: 38 consultas direccionales representativas, 36 comparaciones utilizables y 2 vacías de R7 (suspendida). 740 servicios ferroviarios con número concordante y salida, llegada y número de paradas intermedias exactos; 29 filas corresponden a servicios no ferroviarios del GTFS. 557 filas impresas de cuadros revisados de Generalitat, 488 correspondencias únicas (hasta 120 s por parada), 69 pendientes: 29 con otro número pero mismas llamadas/horas, 13 con mismo número y distinto recorrido/horas/modo, 27 sin asociación única. No implica vigencia de plantillas antiguas, cobertura de todas las parejas ni independencia estadística. En el lote completo, 4.289 de 5.292 combinaciones de línea-estación-fecha con llamadas programadas; el 81,05% es cobertura, no fiabilidad del servicio. R7 permanece suspendida y su inventario no certifica circulación.
+
+Ejecución manual de contraste con un catálogo válido (Madrid):
+
+```sh
+python scripts/compare_schedule_sources.py --data-dir data/v2 --date YYYY-MM-DD --out /tmp/rodalies-comparison.json --fetch-trenalia
+python scripts/snapshot_realtime.py --data-dir data/v2 --output /tmp/rodalies-realtime.json
+python -m unittest discover -s tests -p 'test_[!u]*.py' -q
+node tests/test_reliability.cjs
+node tests/test_realtime_evidence.cjs
+node tests/test_alert_freshness.cjs
+```

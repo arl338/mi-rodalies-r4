@@ -5,7 +5,7 @@ const now=Date.parse('2026-11-12T08:00:00Z')/1000;
 const dep=now+600, trip='5115J77512R4';
 const a={id:trip,n:'77512',l:'R4',day:'2026-11-12',s:[['78710',dep,dep],['71801',dep+1800,dep+1800]]};
 const b={id:'5115J66611R2',n:'66611',l:'R2',day:'2026-11-12',s:[['71801',dep+2400,dep+2400],['79999',dep+3000,dep+3000]]};
-const board={station:{code:'78710',name:'Terrassa Est'},trains:[{trip_id:trip,product:'C4',train_number:'77512',planned_ts:dep,delay_s:1200,age_s:12}]};
+const board={generated_ts:now,station:{code:'78710',name:'Terrassa Est'},trains:[{trip_id:trip,product:'C4',train_number:'77512',planned_ts:dep,delay_s:1200,age_s:12}]};
 const parsed=E.normalizeBoard(board,'Valfiguer',now,'78710');
 assert.equal(parsed.length,1);
 assert.equal(parsed[0].line,'R4','C4 verified by exact Catalan station');
@@ -27,20 +27,20 @@ assert.equal(risky.connectionUnverified,true);
 const normal=E.enrichJourney(connection,[],[],[],now);
 assert.equal(normal.state,'transfer');
 assert.equal(normal.connectionRisk,false);
-const madridAlert={text:'Servicio de cercanías con retrasos',lines:[{nucleo:'Madrid',line:'C3'}]};
-const catAlert={text:'Incidencia C4',lines:[{nucleo:'Catalunya',line:'C4'}]};
-const all=E.alertsForLines({alerts:[madridAlert,catAlert,{text:'Aviso general Madrid',nucleo:'Madrid'},{text:'Aviso general Rodalies de Catalunya',nucleo:'Catalunya'}]},new Set(['R4']));
+const madridAlert={start:now-30,text:'Servicio de cercanías con retrasos',lines:[{nucleo:'Madrid',line:'C3'}]};
+const catAlert={start:now-30,text:'Incidencia C4',lines:[{nucleo:'Catalunya',line:'C4'}]};
+const all=E.alertsForLines({generated_ts:now,alerts:[madridAlert,catAlert,{text:'Aviso general Madrid',nucleo:'Madrid',start:now-30},{text:'Aviso general Rodalies de Catalunya',nucleo:'Catalunya',start:now-30}]},new Set(['R4']),false,now);
 assert.equal(all.length,2,'only Catalunya C4 and Catalunya general warnings');
 assert.deepEqual(all[0].lines,['R4']);
-assert.equal(E.alertsForLines({alerts:[catAlert]},new Set(['R1'])).length,0);
-assert.equal(E.alertsForLines({alerts:[catAlert]},new Set()).length,0);
-assert.equal(E.alertsForLines({alerts:[{text:'Servicio de Cercanías afectado'}]},new Set(['R4'])).length,0);
+assert.equal(E.alertsForLines({generated_ts:now,alerts:[catAlert]},new Set(['R1']),false,now).length,0);
+assert.equal(E.alertsForLines({generated_ts:now,alerts:[catAlert]},new Set(),false,now).length,0);
+assert.equal(E.alertsForLines({generated_ts:now,alerts:[{text:'Servicio de Cercanías afectado',start:now-30}]},new Set(['R4']),false,now).length,0);
 assert.equal(E.scopedLine('C4','Madrid'),'');
 assert.equal(E.scopedLine('C4','Catalunya'),'R4');
 assert.equal(E.scopedLine('C2','Catalunya'),'R2');
 assert.equal(E.scopedLine('C4',''),'');
-assert.equal(E.alertsForLines({alerts:[{text:'Incidencia R3',line:'R3'}]},new Set(['R4']),true).length,0);
-assert.equal(E.alertsForLines({alerts:[{text:'Incidencia C4',line:'C4'}]},new Set(['R4']),true).length,1);
+assert.equal(E.alertsForLines({observations:[{text:'Incidencia R3',line:'R3',timestamp:now}]},new Set(['R4']),true,now,'78710').length,0);
+assert.equal(E.alertsForLines({observations:[{text:'Incidencia C4',line:'C4',timestamp:now}]},new Set(['R4']),true,now,'78710').length,1);
 
 // Official regional PDF with a train number: refuse ETA from a different train
 // even when line, station, destination and scheduled minute coincide.

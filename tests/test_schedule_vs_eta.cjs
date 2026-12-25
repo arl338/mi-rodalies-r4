@@ -9,7 +9,7 @@ const row=(attrs={})=>({
  planned_ts:planned,estimated_ts:planned,age_s:12,state:'scheduled',
  delay_s:null,stale:false,...attrs});
 function enrich(attrs){
- const parsed=E.normalizeBoard({station:{code:'78710'},trains:[row(attrs)]},
+ const parsed=E.normalizeBoard({generated_ts:now,station:{code:'78710'},trains:[row(attrs)]},
  'Valfiguer',now,'78710');
  return E.enrichJourney(j,parsed,[],[],now);
 }

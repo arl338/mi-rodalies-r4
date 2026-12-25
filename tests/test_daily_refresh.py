@@ -37,6 +37,19 @@ class DailyRefreshTests(unittest.TestCase):
         self.write("coverage_audit.json",{
             "batch_id":BATCH,"generated_at":self.catalog["generated_at"],
             "lines":[{"id":str(i)} for i in range(19)]})
+        quality_days={(TODAY+timedelta(days=i)).isoformat():{
+            "station_calls":0,"stations_with_calls":0,"missing_station_ids":[],
+            "planned_services":0,"sources":{},"modes":{}}
+            for i in range(14)}
+        self.write("quality.json",{"schema":1,"batch_id":BATCH,
+            "generated_at":self.catalog["generated_at"],"checked_at":self.catalog["generated_at"],
+            "date_start":TODAY.isoformat(),"date_end":self.catalog["coverage_end"],
+            "source_states":{"gtfs":{"archive_sha256":"test-sha"}},
+            "summary":{"station_calls":0,"planned_services":0},
+            "lines":{str(i):{"stations":{},"days":quality_days} for i in range(19)}})
+        self.write("schedule_comparison.json",{"schema":1,"batch_id":BATCH,"date":TODAY.isoformat(),
+            "checked_at":self.catalog["generated_at"],"external_fetch_attempted":True})
+        self.write("realtime.json",{"schema":1,"batch_id":BATCH,"generated_at":self.catalog["generated_at"],"fixture":False})
         for i in range(-1,14):
             day=(TODAY+timedelta(days=i)).isoformat()
             self.write(day+".json",{"schema":2,"batch_id":BATCH,"day":day,
@@ -50,6 +63,16 @@ class DailyRefreshTests(unittest.TestCase):
         current,explanation=batch_is_current(self.root,TODAY)
         self.assertTrue(current,explanation)
         validated.assert_called_once()
+    @patch("validate_generated.validate")
+    def test_missing_quality_forces_download(self,validated):
+        (self.root/"quality.json").unlink()
+        self.assertFalse(batch_is_current(self.root,TODAY)[0])
+    @patch("validate_generated.validate")
+    def test_offline_comparison_triggers_daily_sample(self,validated):
+        self.write("schedule_comparison.json",{"batch_id":BATCH,"date":TODAY.isoformat(),
+            "external_fetch_attempted":False})
+        self.assertFalse(batch_is_current(self.root,TODAY)[0])
+        validated.assert_not_called()
     @patch("validate_generated.validate")
     def test_next_calendar_day_forces_download(self,validated):
         current,_=batch_is_current(self.root,TODAY+timedelta(days=1))

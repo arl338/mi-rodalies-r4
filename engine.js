@@ -39,7 +39,47 @@ function ageSeconds(stamp,now){
  // Clock skew beyond 30 seconds is not proof of a recent observation.
  return age>=-30?Math.max(0,age):null;
 }
-function sourceAge(o,now){return ageSeconds(o?.generated_ts??o?.generated_at??o?.generatedAt??o?.updatedAt??o?.updated_at??o?.reported_at??o?.last_updated,now);}
+function sourceStamp(o){return o?.generated_ts??o?.generated_at??o?.generatedAt??o?.updatedAt??o?.updated_at??o?.reported_at??o?.last_updated;}
+function sourceAge(o,now){return ageSeconds(sourceStamp(o),now);}
+function serviceDay(value){
+ const d=String(value??'').trim();
+ return /^\d{4}-\d{2}-\d{2}$/.test(d)?d:/^\d{8}$/.test(d)?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6):'';
+}
+function observationAge(rowStamp,rawAge,obj,now,{allowHeaderOnly=false}={}){
+ const header=sourceStamp(obj),headerAge=sourceAge(obj,now);
+ // Malformed/future explicit timestamps cannot be replaced with a fresh wrapper.
+ if(header!=null&&headerAge===null)return null;
+ if(rowStamp!=null){
+  const age=ageSeconds(rowStamp,now);
+  return age===null?null:Math.max(age,headerAge??0);
+ }
+ // Embedded age is measured at payload generation, not at browser receipt.
+ if(rawAge!==null&&rawAge>=0&&headerAge!==null)return rawAge+headerAge;
+ return allowHeaderOnly?headerAge:null;
+}
+function directionFields(r){return {
+ routeId:String(r.route_id??r.routeId??r.trip?.routeId??'').trim(),
+ directionId:r.direction_id??r.directionId??r.trip?.directionId??null,
+ originCode:String(r.origin_code??r.originCode??r.origin?.code??'').trim(),
+ destinationCode:String(r.destination_code??r.destinationCode??r.destination?.code??'').trim()
+};}
+function sourceLineMatches(t,item){
+ return !item.line||item.line===t.l||(r2Branch(t.l)&&t.gtfs_label==='R2'&&item.line==='R2'&&item.trip&&serviceIds(t).includes(String(item.trip)));
+}
+function routeCompatible(t,item){
+ if(item.routeId&&t.route_id&&String(t.route_id)!==String(item.routeId))return false;
+ if(item.directionId!=null&&t.direction_id!=null&&String(t.direction_id)!==String(item.directionId))return false;
+ if(!Array.isArray(t.s)||!t.s.length)return false;
+ const o=item.originCode?t.s.findIndex(s=>s[0]===item.originCode):-1;
+ const d=item.destinationCode?t.s.findIndex(s=>s[0]===item.destinationCode):-1;
+ if(item.originCode&&o<0||item.destinationCode&&d<0)return false;
+ return !(o>=0&&d>=0&&o>=d);
+}
+function serviceTimeCompatible(t,stamp,{early=1800,late=7200}={}){
+ const first=t.s?.[0]?.[2],last=t.s?.[t.s.length-1]?.[1];
+ return Number.isFinite(stamp)&&Number.isFinite(first)&&Number.isFinite(last)&&stamp>=first-early&&stamp<=last+late;
+}
+
 function normalizeBoard(obj,source,now,requestedStation=''){const overallAge=sourceAge(obj,now),out=[];
  for(const original of rows(obj)){
   const r=original?.properties||original;
@@ -55,26 +95,22 @@ function normalizeBoard(obj,source,now,requestedStation=''){const overallAge=sou
   const num=number(r.train_number??r.trainNumber??r.trainCode??r.number);
   if(!trip&&!num)continue;
   const rowStamp=r.timestamp??r.reported_at??r.updatedAt;
-  const rowAge=ageSeconds(rowStamp,now);
   const rawAge=n(r.age_s);
-  // A malformed or future row timestamp cannot be rescued by a fresh response header.
-  const age=rowStamp!==null&&rowStamp!==undefined?rowAge:
-   (rawAge!==null&&rawAge>=0&&overallAge!==null?Math.max(rawAge,overallAge):
-    rawAge!==null&&rawAge>=0?rawAge:overallAge);
+  const age=observationAge(rowStamp,rawAge,obj,now,{allowHeaderOnly:true});
   const state=String(r.circulationState??r.state??r.status??'');
   // Some station APIs include estimated_ts even for trains that have only
   // a planned schedule. A scheduled-only record with no measured delay
   // is NOT an operational ETA, even when its estimated_ts is populated.
   const scheduledOnly=/^(scheduled|timetabled|planificado|programado)$/i.test(state.trim());
   const explicitDelay=(ds!==null||dm!==null);
-  if(tt==='SCHEDULED'||scheduledOnly&&!explicitDelay)estimated=null;
+  if(tt==='SCHEDULED'||scheduledOnly&&!explicitDelay||estimated===planned&&!explicitDelay&&tt!=='ESTIMATED')estimated=null;
   const station=String(r.stationCode??r.station_code??r.stop_id??obj?.station?.code??requestedStation??'');
   if(requestedStation&&station&&station!==String(requestedStation))continue;
   const nucleus=r.nucleo??r.nucleus??r.core??obj?.station?.nucleo??'';
   if(foreignNucleus(nucleus))continue;
   const scoped=!!requestedStation&&station===String(requestedStation);
-  out.push({source,number:num,trip,line:scopedLine(r.line,nucleus,scoped)||scopedLine(r.product,nucleus,scoped)||scopedLine(r.route,nucleus,scoped),planned,estimated,stale:truth(r.stale)||truth(obj?.stale),
-   platform:String(r.platform??r.track??r.via??''),cancelled:truth(r.cancelled)||/cancel|suprim|anula|supprim|suppress|suspend/i.test(state),
+  out.push({source,number:num,trip,day:serviceDay(r.service_day??r.day??r.startDate??r.trip?.startDate),...directionFields(r),line:scopedLine(r.line,nucleus,scoped)||scopedLine(r.product,nucleus,scoped)||scopedLine(r.route,nucleus,scoped),planned,estimated,stale:truth(r.stale)||truth(obj?.stale),
+   platform:String(r.platform??r.track??r.via??''),cancelled:rowStamp!=null&&(truth(r.cancelled)||/cancel|suprim|anula|supprim|suppress|suspend/i.test(state)),
    age,station,destinationCode:String(r.destinationCode??r.destination_code??''),
    destinationName:String(r.destinationName??r.destination??r.headsign??''),raw:r});
  }return out;
@@ -86,31 +122,224 @@ function normalizePositions(obj,source,now){const out=[],overallAge=sourceAge(ob
   const runs=Array.isArray(p.runs)?p.runs:[p];
   for(const run of runs){
    const category=String(run.category??p.category??run.type??p.type??'').toLowerCase();
+   const fixSource=run.fixSource??p.fixSource;if(fixSource!=null&&String(fixSource)!=='feed')continue;
    const product=String(run.product??p.product??run.productName??p.productName??'').toUpperCase();
    if(/^(ld|long_distance|high_speed)$/.test(category)||/^(AVE|AVANT|ALVIA|EUROMED|INTERCITY)$/.test(product))continue;
    const trip=String(run.trip_id??run.tripId??run.trip?.tripId??p.trip_id??p.tripId??'').trim();
    const num=number(run.train_number??run.trainNumber??run.trainCode??run.number??p.train_number??p.trainNumber??p.trainCode??p.number);
    if(!trip&&!num)continue;
-   const reported=ts(run.reported_at??run.reported_ts??p.reported_at??p.reported_ts??run.timestamp??p.timestamp);
+   const stamp=run.reported_at??run.reported_ts??p.reported_at??p.reported_ts??run.fixTime??p.fixTime??run.timestamp??p.timestamp;
    const rawAge=n(run.age_s??p.age_s);
-   // Use the actual position timestamp when available; never silently turn
-   // a stale or future observation into fresh telemetric evidence.
-   const age=reported!==null?ageSeconds(reported,now):
-    (rawAge!==null&&rawAge>=0&&overallAge!==null?Math.max(rawAge,overallAge):
-     rawAge!==null&&rawAge>=0?rawAge:null);
+   const age=observationAge(stamp,rawAge,obj,now);
+   const reported=stamp!=null?ts(stamp):age===null?null:now-age;
    const nucleus=run.nucleo??p.nucleo??run.core??p.core??'';
    if(foreignNucleus(nucleus))continue;
    const ln=scopedLine(run.line,nucleus)||scopedLine(p.line,nucleus)||scopedLine(run.product,nucleus)||scopedLine(p.product,nucleus)||scopedLine(run.route,nucleus);
    const seconds=n(run.delay_s??p.delay_s??run.delaySeconds??p.delaySeconds);
    const minutes=n(run.delayMinutes??p.delayMinutes??run.delay_minutes??p.delay_minutes);
    const delaySeconds=seconds!==null?seconds:minutes!==null?minutes*60:null;
-   out.push({source,trip,number:num,line:ln,day:String(run.day??run.service_day??p.service_day??''),age,
+   out.push({source,trip,number:num,line:ln,day:serviceDay(run.day??run.service_day??run.startDate??p.service_day),age,
+    ...directionFields({...p,...run}),currentStop:String(run.stop_id??p.stop_id??run.currentStationCode??p.currentStationCode??'').trim(),
     stale:truth(run.stale)||truth(p.stale),cancelled:truth(run.cancelled),reported,category,
     delaySeconds:delaySeconds!==null&&delaySeconds>=-600&&delaySeconds<=7200?delaySeconds:null});
   }
  }return out;
 }
-function normalizeCancels(obj){return rows(obj).flatMap(x=>{const r=x?.properties||x;if(!r||typeof r!=='object')return [];const nucleus=r.nucleo??r.core??'';if(foreignNucleus(nucleus))return [];const item={trip:String(r.trip_id??r.tripId??r.trip?.tripId??''),number:number(r.train_number??r.trainNumber??r.trainCode??r.number),line:scopedLine(r.line,nucleus)||scopedLine(r.product,nucleus),day:String(r.service_day??r.day??''),updated:ts(r.updated_at??r.updatedAt??r.timestamp),cancelled:true};return item.trip||item.number?[item]:[];});}
+function normalizeCancels(obj,now=NaN,status=null,knownServices=[]){
+ const feeds=Array.isArray(status?.feeds)?status.feeds:[];
+ const upstream=feeds.find(f=>f.id==='renfe_cer_updates'&&f.ok===true&&!f.stale);
+ const upstreamAge=ageSeconds(upstream?.source_timestamp,now);
+ const wrapperAge=sourceAge(obj,now);
+ return rows(obj).flatMap(x=>{
+  const r=x?.properties||x;if(!r||typeof r!=='object')return [];
+  const nucleus=r.nucleo??r.core??'';if(foreignNucleus(nucleus))return [];
+  if(truth(r.stale)||truth(obj?.stale)||/^(ld|long_distance|high_speed)$/i.test(String(r.category??'')))return [];
+  const trip=String(r.trip_id??r.tripId??r.trip?.tripId??'').trim();
+  if(!trip)return [];
+  const rowStamp=r.updated_at??r.updatedAt??r.timestamp;
+  let updated=ts(rowStamp);
+  // Current wrapper generation alone is NOT a fresh upstream cancellation.
+  // Valfiguer provides upstream observation timestamp in /status.
+  if(rowStamp==null&&wrapperAge!==null&&wrapperAge<=180&&upstreamAge!==null&&upstreamAge<=180)
+   updated=ts(upstream.source_timestamp);
+  if(!Number.isFinite(now)||ageSeconds(updated,now)===null||ageSeconds(updated,now)>180||
+    (sourceStamp(obj)!=null&&(wrapperAge===null||wrapperAge>180)))return [];
+  const day=serviceDay(r.service_day??r.day??r.startDate??r.trip?.startDate);
+  const item={source:'Renfe/Valfiguer',trip,number:number(r.train_number??r.trainNumber??r.trainCode??r.number),
+   line:scopedLine(r.line,nucleus)||scopedLine(r.product,nucleus),day,updated,age:ageSeconds(updated,now),cancelled:true,...directionFields(r)};
+  if(knownServices.length){
+   const found=knownServices.filter(t=>serviceMode(t)==='rail'&&serviceIds(t).includes(trip)&&(!day||t.day===day)&&sourceLineMatches(t,item)&&routeCompatible(t,item)&&
+    (day||serviceTimeCompatible(t,updated,{early:14400,late:7200})));
+   if(found.length!==1)return [];
+   item.day=found[0].day;
+  }
+  return item.day?[item]:[];
+ });
+}
+
+/** Resolve only exact, unique dated railway trips from direct GTFS-RT.
+ * The daily diagnostic snapshot is deliberately powerless once upstream
+ * timestamps age. We never convert an arrival update to a departure ETA. */
+function normalizeRenfeRealtime(snapshot,trips,now){
+ const result={board:[],positions:[],cancellations:[],alerts:[],quality:{feeds:{},matched_positions:0,matched_departures:0,matched_arrival_updates:0,matched_cancellations:0,matched_alerts:0,rejected:0}};
+ const byTrip=new Map(),byRoute=new Map();
+ for(const t of Array.isArray(trips)?trips:[]){
+  if(serviceMode(t)!=='rail'||!serviceDay(t.day)||anonymousSchedule(t))continue;
+  for(const id of new Set(serviceIds(t))){
+   if(!byTrip.has(id))byTrip.set(id,[]);
+   byTrip.get(id).push(t);
+  }
+  if(t.route_id){
+   if(!byRoute.has(t.route_id))byRoute.set(t.route_id,[]);
+   byRoute.get(t.route_id).push(t);
+  }
+ }
+ if(!snapshot||snapshot.schema!==1||snapshot.source!=='Renfe Data GTFS-Realtime'||snapshot.fixture===true)return result;
+ function feed(kind,limit){
+  const f=snapshot.feeds?.[kind],p=f?.payload;
+  const stamp=ts(p?.header?.timestamp),age=ageSeconds(stamp,now), observedAge=ageSeconds(f?.observed_at,now);
+  const structurallyValid=f?.status==='ok'&&p?.header&&['1.0','2.0'].includes(p.header.gtfsRealtimeVersion)&&
+   (p.header.incrementality===undefined||p.header.incrementality==='FULL_DATASET')&&
+   Array.isArray(p.entity)&&p.entity.length<=2500&&stamp===ts(f.upstream_timestamp);
+  const fresh=!!(structurallyValid&&age!==null&&age<=limit&&observedAge!==null&&observedAge<=limit);
+  result.quality.feeds[kind]={status:structurallyValid?'ok':'unavailable',fresh,age,observed_at:f?.observed_at??null,
+   upstream_timestamp:stamp,count:structurallyValid?p.entity.length:0,rejected:0};
+  return fresh?{entities:p.entity,stamp,age}:null;
+ }
+ function choose(desc,stamp,compatible,{early=1800,late=7200}={}){
+  if(!desc||typeof desc!=='object')return null;
+  const id=String(desc.tripId||'').trim(),day=serviceDay(desc.startDate),rel=String(desc.scheduleRelationship||'SCHEDULED');
+  if(!id||desc.startDate!=null&&!day||!['SCHEDULED','CANCELED','CANCELLED'].includes(rel))return null;
+  const candidates=(byTrip.get(id)||[]).filter(t=>(!day||t.day===day)&&routeCompatible(t,directionFields(desc))&&
+   (day||serviceTimeCompatible(t,stamp,{early,late}))&&compatible(t));
+  return candidates.length===1?candidates[0]:null;
+ }
+ const source='Renfe GTFS-RT directo';
+ const arrivalDelays=new Map();
+ const up=feed('updates',180);
+ if(up)for(const e of up.entities){
+  const u=e?.tripUpdate, desc=u?.trip;
+  if(e?.isDeleted||!u||!desc){result.quality.rejected++;result.quality.feeds.updates.rejected++;continue;}
+  const stamp=u.timestamp!=null?ts(u.timestamp):up.stamp;
+  const age=Math.max(ageSeconds(stamp,now)??Infinity,up.age);
+  if(!Number.isFinite(age)||age>180){result.quality.rejected++;result.quality.feeds.updates.rejected++;continue;}
+  const cancelled=['CANCELED','CANCELLED'].includes(desc.scheduleRelationship);
+  if(cancelled){
+   const t=choose(desc,stamp,()=>true,{early:14400,late:7200});
+   if(!t){result.quality.rejected++;result.quality.feeds.updates.rejected++;continue;}
+   result.cancellations.push({source,trip:String(desc.tripId),number:String(t.n||''),line:t.l,day:t.day,
+    updated:stamp,age,routeId:t.route_id||'',cancelled:true});
+   continue;
+  }
+  const updates=Array.isArray(u.stopTimeUpdate)?u.stopTimeUpdate:[];
+  let accepted=false;
+  for(const st of updates){
+   if(!st||typeof st!=='object'||['SKIPPED','NO_DATA','UNSCHEDULED'].includes(st.scheduleRelationship))continue;
+   const code=String(st.stopId||'').trim();
+   if(!/^\d{5}$/.test(code))continue;
+   function callFor(t){
+    const hits=t.s.filter(s=>s[0]===code);
+    return hits.length===1?hits[0]:null;
+   }
+   function event(ev,planned){
+    if(!ev||typeof ev!=='object'||planned===null||planned===undefined)return null;
+    const time=ts(ev.time),delay=n(ev.delay);
+    if(ev.time!=null&&time===null||ev.delay!=null&&delay===null)return null;
+    if(time!==null&&delay!==null&&Math.abs(time-planned-delay)>60)return null;
+    const actual=time??(delay===null?null:planned+delay);
+    // Exact stop and absolute scheduled event are required. No wild/synthetic dates.
+    if(!Number.isFinite(actual)||actual<planned-1200||actual>planned+14400||
+      actual<now-300||actual>now+4*3600)return null;
+    return actual;
+   }
+   const t=choose(desc,stamp,t=>{
+    const stop=callFor(t);if(!stop)return false;
+    return event(st.departure,stop[2])!==null||event(st.arrival,stop[1])!==null;
+   });
+   if(!t)continue;
+   const call=callFor(t),departure=event(st.departure,call[2]),arrival=event(st.arrival,call[1]);
+   if(departure!==null){
+    result.board.push({source,number:String(t.n||''),trip:String(desc.tripId),day:t.day,line:t.l,station:code,
+     boardStop:code,planned:call[2],estimated:departure,age,stale:false,cancelled:false,platform:'',routeId:t.route_id||''});
+    accepted=true;
+   }
+   if(arrival!==null){
+    const key=t.id+'|'+t.day;
+    if(!arrivalDelays.has(key))arrivalDelays.set(key,[]);
+    arrivalDelays.get(key).push({code,delay:arrival-call[1],age,stamp});
+    result.quality.matched_arrival_updates++;
+    accepted=true;
+   }
+  }
+  if(!accepted){result.quality.rejected++;result.quality.feeds.updates.rejected++;}
+ }
+ const pos=feed('positions',90);
+ if(pos)for(const e of pos.entities){
+  const v=e?.vehicle,desc=v?.trip;
+  if(e?.isDeleted||!v||!desc||['CANCELED','CANCELLED'].includes(desc.scheduleRelationship)){result.quality.rejected++;result.quality.feeds.positions.rejected++;continue;}
+  const stamp=ts(v.timestamp), age=Math.max(ageSeconds(stamp,now)??Infinity,pos.age);
+  if(!Number.isFinite(age)||age>90){result.quality.rejected++;result.quality.feeds.positions.rejected++;continue;}
+  const code=String(v.stopId||'').trim(),latitude=n(v.position?.latitude),longitude=n(v.position?.longitude);
+  if(!/^\d{5}$/.test(code)||latitude===null||longitude===null||latitude< -90||latitude>90||longitude< -180||longitude>180){result.quality.rejected++;result.quality.feeds.positions.rejected++;continue;}
+  const t=choose(desc,stamp,t=>{
+   const hits=t.s.filter(s=>s[0]===code);
+   return hits.length===1&&stamp>=hits[0][1]-1800&&stamp<=hits[0][2]+7200;
+  });
+  const num=number(v.vehicle?.id);
+  if(!t||num&&t.n&&String(Number(num))!==String(Number(t.n))){result.quality.rejected++;result.quality.feeds.positions.rejected++;continue;}
+  // Use only an arrival update tied to the exact same dated trip and same/
+  // following stop as the observed vehicle; this is a train-level delay,
+  // never an estimate of departure at an unrelated station.
+  const currentIndex=t.s.findIndex(s=>s[0]===code);
+  const updates=(arrivalDelays.get(t.id+'|'+t.day)||[]).filter(d=>{
+   const i=t.s.findIndex(s=>s[0]===d.code);
+   return i>=currentIndex&&i<=currentIndex+1&&Math.abs(d.stamp-stamp)<=90&&d.delay>=-600&&d.delay<=7200;
+  });
+  const delays=new Set(updates.map(d=>d.delay)), linked=delays.size===1?updates[0]:null;
+  result.positions.push({source,trip:String(desc.tripId),line:t.l,day:t.day,number:String(t.n||''),reported:stamp,age,
+   category:'commuter',stale:false,cancelled:false,currentStop:code,routeId:t.route_id||'',
+   delaySeconds:linked?linked.delay:null,delayAtStop:linked?linked.code:'',positionStatus:String(v.currentStatus||'')});
+ }
+ const af=feed('alerts',180), grouped=new Map();
+ function translation(object){
+  const ts=Array.isArray(object?.translation)?object.translation:[];
+  const chosen=ts.find(x=>x.language==='es')||ts.find(x=>x.language==='ca')||ts[0];
+  return typeof chosen?.text==='string'?chosen.text.trim().slice(0,5000):'';
+ }
+ if(af)for(const e of af.entities){
+  const a=e?.alert;
+  if(e?.isDeleted||!a||!Array.isArray(a.activePeriod)||!a.activePeriod.some(period=>{
+   const start=period?.start!=null?ts(period.start):null,end=period?.end!=null?ts(period.end):null;
+   return (period?.start==null||start!==null)&&(period?.end==null||end!==null)&&
+    (start!==null||end!==null)&&(start===null||start<=now)&&(end===null||end>now);
+  }))continue;
+  const text=translation(a.descriptionText)||translation(a.headerText);
+  if(!text)continue;
+  const lines=new Set();
+  for(const informed of Array.isArray(a.informedEntity)?a.informedEntity:[]){
+   const matches=informed?.trip?.tripId?(byTrip.get(String(informed.trip.tripId))||[]):
+    (byRoute.get(String(informed?.routeId||''))||[]);
+   for(const t of matches){
+    if(informed?.stopId&&!t.s.some(s=>s[0]===String(informed.stopId)))continue;
+    if(informed?.routeId&&String(informed.routeId)!==String(t.route_id))continue;
+    lines.add(t.l);
+   }
+  }
+  if(!lines.size)continue;
+  // Renfe can duplicate an alert's id against a broad all-route selector.
+  // For identical text keep only mutually supported lines. If no intersection,
+  // do not silently make it a network-wide event.
+  const key=String(e.id||'')+'|'+norm(text),old=grouped.get(key);
+  grouped.set(key,{text,lines:old?new Set([...old.lines].filter(l=>lines.has(l))):lines});
+ }
+ result.alerts=[...grouped.values()].filter(a=>a.lines.size).map(a=>({text:a.text,lines:[...a.lines],source})).slice(0,24);
+ result.quality.matched_positions=result.positions.length;
+ result.quality.matched_departures=result.board.length;
+ result.quality.matched_cancellations=result.cancellations.length;
+ result.quality.matched_alerts=result.alerts.length;
+ return result;
+}
+
 function direct(trains,from,to,start,end){const found=[];
  for(const t of trains){if(!LINES.has(t.l)||!Array.isArray(t.s))continue;
   for(let i=0;i<t.s.length-1;i++){
@@ -273,10 +502,26 @@ function directionVerified(leg,row,knownServices,stationNames){
  });
 }
 function correlateTimetableBoards(journeys,boards,knownServices=[],stationNames=new Map()){
- const legs=journeys.flatMap(j=>j.legs).filter(l=>anonymousSchedule(l.t)&&l.t.mode!=='bus'&&l.t.mode!=='unknown');
+ const allLegs=journeys.flatMap(j=>j.legs);
+ const legs=allLegs.filter(l=>anonymousSchedule(l.t)&&l.t.mode!=='bus'&&l.t.mode!=='unknown');
+ // Refuse ambiguous identities across visible and other known scheduled
+ // services, even when two trains depart simultaneously.
+ boards=boards.map(row=>{
+  const matches=new Set();
+  for(const t of knownServices){
+   if(!t||anonymousSchedule(t)||t.mode==='bus'||t.mode==='unknown'||!Array.isArray(t.s))continue;
+   for(const stop of t.s){
+    if(row.station&&stop[0]!==row.station)continue;
+    if(row.planned===null||row.planned===undefined||Math.abs(row.planned-stop[2])>180)continue;
+    if(matchExact({t,from:stop[0],depart:stop[2]},row))matches.add(t.id+'|'+t.day);
+   }
+  }
+  for(const leg of allLegs)if(!anonymousSchedule(leg.t)&&matchExact(leg,row))matches.add(leg.t.id+'|'+leg.t.day);
+  return matches.size>1?{...row,blockedAmbiguous:true}:row;
+ });
  if(!legs.length)return boards;
  const candidates=new Map();
- const fresh=x=>!x.stale&&x.age!==null&&x.age>=0&&x.age<=180&&
+ const fresh=x=>!x.blockedAmbiguous&&!x.stale&&x.age!==null&&x.age>=0&&x.age<=180&&
   x.planned!==null&&x.estimated!==null&&x.number&&x.line&&x.station;
  for(let i=0;i<boards.length;i++){
   const row=boards[i];
@@ -328,11 +573,16 @@ function correlateTimetableBoards(journeys,boards,knownServices=[],stationNames=
 function serviceIds(t){return [t.id,...(t.alternative_trip_ids||[])].filter(Boolean).map(String);}
 function matchExact(leg,item){
  const t=leg.t;
- if(t.mode==='bus'||t.mode==='unknown')return false;
+ if(t.mode==='bus'||t.mode==='unknown'||item.blockedAmbiguous)return false;
  if(anonymousSchedule(t))return !!(item.linkedScheduleKey&&item.linkedScheduleKey===t.id+'|'+leg.from+'|'+leg.depart);
- if(item.line&&item.line!==t.l&&!(r2Branch(t.l)&&t.gtfs_label==='R2'&&item.line==='R2'&&item.trip&&serviceIds(t).includes(String(item.trip))))return false;
+ if(!sourceLineMatches(t,item)||!routeCompatible(t,item))return false;
  if(item.day&&t.day&&item.day!==t.day)return false;
  if(item.station&&item.station!==leg.from)return false;
+ if(item.destinationCode){
+  const origin=t.s.findIndex(s=>s[0]===leg.from),destination=t.s.findIndex(s=>s[0]===item.destinationCode),
+   requested=leg.to?t.s.findIndex(s=>s[0]===leg.to):-1;
+  if(origin<0||destination<=origin||requested>=0&&destination<requested)return false;
+ }
  if(item.number&&t.n&&String(Number(item.number))!==String(Number(t.n)))return false;
  if(item.planned!==null&&item.planned!==undefined&&Math.abs(item.planned-leg.depart)>180)return false;
  if(item.trip){return serviceIds(t).includes(String(item.trip));}
@@ -341,16 +591,47 @@ function matchExact(leg,item){
 }
 function matchPosition(leg,item){
  const t=leg.t;
- if(t.mode==='bus'||t.mode==='unknown')return false;
- if(item.stale||item.age===null||item.age<0||item.age>90)return false;
+ if(t.mode==='bus'||t.mode==='unknown'||item.blockedAmbiguous||anonymousSchedule(t))return false;
+ if(item.stale||!Number.isFinite(item.age)||item.age<0||item.age>90)return false;
  if(item.category==='ld'||item.category==='long_distance')return false;
  if(item.day&&t.day&&item.day!==t.day)return false;
- if(item.line&&item.line!==t.l&&!(r2Branch(t.l)&&t.gtfs_label==='R2'&&item.line==='R2'&&item.trip&&serviceIds(t).includes(String(item.trip))))return false;
+ if(!sourceLineMatches(t,item)||!routeCompatible(t,item)||!serviceTimeCompatible(t,item.reported))return false;
  if(item.number&&t.n&&String(Number(item.number))!==String(Number(t.n)))return false;
- return !!(item.trip&&serviceIds(t).includes(String(item.trip)));
+ if(!item.trip||!serviceIds(t).includes(String(item.trip)))return false;
+ if(item.currentStop){
+  const stops=t.s.filter(s=>s[0]===item.currentStop);
+  if(stops.length!==1||item.reported<stops[0][1]-1800||item.reported>stops[0][2]+7200)return false;
+ }
+ return true;
+}
+function cancellationMatches(leg,item,now){
+ const t=leg.t;
+ return !!(item.cancelled&&item.trip&&!item.blockedAmbiguous&&!anonymousSchedule(t)&&
+  serviceIds(t).includes(String(item.trip))&&item.day&&item.day===t.day&&
+  ageSeconds(item.updated,now)!==null&&ageSeconds(item.updated,now)<=180&&
+  !item.stale&&sourceLineMatches(t,item)&&routeCompatible(t,item)&&
+  (!item.number||!t.n||String(Number(item.number))===String(Number(t.n))));
+}
+/** Reject an observation whose dated identity fits more than one candidate.
+ * Use the canonical catalogue, not the user-selected result subset.
+ */
+function scopeOperationalEvidence(board,positions,cancellations,trips,now){
+ const official=trips.filter(t=>serviceMode(t)==='rail'&&!anonymousSchedule(t));
+ function scoped(items,matches){
+  return items.filter(item=>{
+   const hits=official.filter(t=>matches({t,from:t.s?.[0]?.[0]},item));
+   return hits.length===1;
+  });
+ }
+ return {board,positions:scoped(positions,(leg,item)=>matchPosition(leg,item)),
+  cancellations:scoped(cancellations,(leg,item)=>cancellationMatches(leg,item,now))};
 }
 function enrichLeg(leg,board,positions,cancels,now){
- const current={...leg,state:'scheduled',estimated:null,delay:null,platform:'',proof:[],position:null,cancelled:false,conflict:false};
+ const current={...leg,state:'scheduled',estimated:null,delay:null,platform:'',proof:[],position:null,cancelled:false,conflict:false,
+  operational:{board_sources:[],position_sources:[],cancellation_sources:[],types:[],relation:'shared_upstream_possible'}};
+ const evidence=current.operational;
+ const sources=items=>[...new Set(items.map(x=>x.source).filter(Boolean))].sort();
+ const addType=t=>{if(!evidence.types.includes(t))evidence.types.push(t);};
  // Do not associate railway-only position, ETA or cancellation feeds
  // with known replacement buses or services with explicitly unknown mode.
  if(leg.t.mode==='bus'||leg.t.mode==='unknown'){
@@ -358,11 +639,13 @@ function enrichLeg(leg,board,positions,cancels,now){
   return current;
  }
  const matched=board.filter(x=>(!x.boardStop||x.boardStop===leg.from)&&matchExact(leg,x));
- const freshBoard=matched.filter(x=>!x.stale&&x.age!==null&&x.age>=0&&x.age<=180&&x.planned!==null);
- const plausible=freshBoard.filter(x=>x.estimated!==null&&x.estimated>=now-300&&x.estimated>=leg.depart-1200&&x.estimated<leg.depart+4*3600);
+ const freshBoard=matched.filter(x=>!x.stale&&Number.isFinite(x.age)&&x.age>=0&&x.age<=180&&x.planned!==null);
+ const plausible=freshBoard.filter(x=>!x.cancelled&&x.estimated!==null&&Number.isFinite(x.estimated)&&x.estimated>=now-300&&x.estimated>=leg.depart-1200&&x.estimated<leg.depart+4*3600);
  plausible.sort((a,b)=>a.age-b.age);
+ evidence.board_sources=sources(plausible);
  if(plausible.length){
-  // A large contradiction means no single verified ETA can be selected.
+  addType(plausible.every(x=>x.linkedByScheduleOnly)?'schedule_linked_eta':'station_eta');
+  // Compare only like for like: predicted departures at this station.
   if(plausible.some(x=>Math.abs(x.estimated-plausible[0].estimated)>300)){
    current.conflict=true;
    current.proof.push('Estimaciones contradictorias (>5 min): '+plausible.slice(0,3).map(x=>x.source+' '+new Date(x.estimated*1000).toLocaleTimeString('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'})).join(' / '));
@@ -370,31 +653,54 @@ function enrichLeg(leg,board,positions,cancels,now){
    const candidate=plausible[0];current.estimated=candidate.estimated;
    current.delay=candidate.estimated-leg.depart;current.platform=candidate.platform;
    current.proof.push(candidate.linkedByScheduleOnly?`Estimación ${candidate.source} asociada por línea, estación y hora (${Math.round(candidate.age)} s); identidad del tren no confirmada`:`Estimación ${candidate.source} (${Math.round(candidate.age)} s)`);
+   if(evidence.board_sources.length>1)current.proof.push('Estimaciones compatibles en '+evidence.board_sources.length+' canales (posible origen compartido)');
   }
  }
- const pos=positions.filter(p=>matchPosition(leg,p)).sort((a,b)=>a.age-b.age)[0];
+ const observed=positions.filter(p=>matchPosition(leg,p)).sort((a,b)=>a.age-b.age);
+ const pos=observed[0];
+ evidence.position_sources=sources(observed);
  if(pos){
-  current.position=pos;current.state='live';
+  current.position=pos;current.state='live';addType('position');
   current.proof.push(`Posición identificada hace ${Math.round(pos.age)} s (${pos.source})`);
-  // A train-level delay is a secondary estimate, not a measured station
-  // passage. Never override an attributable station-board ETA with it.
-  if(!current.conflict&&current.estimated===null&&pos.delaySeconds!==null){
-   const eta=leg.depart+pos.delaySeconds;
-   if(eta>=now-300&&eta>=leg.depart-1200&&eta<leg.depart+4*3600){
-    current.estimated=eta;current.delay=pos.delaySeconds;
-    current.proof.push(`Hora orientativa: horario + retraso del tren observado (${pos.source}); sin paso confirmado en esta estación`);
+  if(evidence.position_sources.length>1)current.proof.push('Identidad observada en '+evidence.position_sources.length+' canales (posible origen compartido)');
+  // Do not use a delay from downstream of the boarding station or infer
+  // a station passage from a train-level delay.
+  const originIndex=leg.t.s.findIndex(s=>s[0]===leg.from);
+  const positionDelays=observed.filter(p=>{
+   if(!Number.isFinite(p.delaySeconds))return false;
+   if(p.currentStop&&leg.t.s.findIndex(s=>s[0]===p.currentStop)>originIndex)return false;
+   if(p.delayAtStop&&leg.t.s.findIndex(s=>s[0]===p.delayAtStop)>originIndex)return false;
+   return true;
+  });
+  if(!current.conflict&&current.estimated===null&&positionDelays.length){
+   const delay=positionDelays[0].delaySeconds;
+   // Conflicting train-level delays must not silently become an ETA.
+   if(positionDelays.some(p=>Math.abs(p.delaySeconds-delay)>300)){
+    current.conflict=true;current.proof.push('Retrasos de tren contradictorios (>5 min); se conserva el horario programado');
+   }else{
+    const eta=leg.depart+delay;
+    if(eta>=now-300&&eta>=leg.depart-1200&&eta<leg.depart+4*3600){
+     current.estimated=eta;current.delay=delay;addType('train_delay_estimate');
+     current.proof.push(`Hora orientativa: horario + retraso del tren observado (${positionDelays[0].source}); sin paso confirmado en esta estación`);
+    }
    }
   }
  }
- const todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now*1000));
- const today=['year','month','day'].map(k=>todayParts.find(p=>p.type===k).value).join('-');
- const officialCancelled=cancels.some(x=>x.trip&&serviceIds(leg.t).includes(String(x.trip))&&(x.day===leg.t.day||( !x.day&&leg.t.day===today&&Number.isFinite(x.updated)&&now-x.updated>=0&&now-x.updated<=180))&&(!x.line||x.line===leg.t.l));
- const boardCancelled=freshBoard.some(x=>x.cancelled);
- if(officialCancelled||boardCancelled){current.cancelled=true;current.conflict=!!current.position||current.conflict;current.proof.push('Cancelación atribuida al servicio');}
- if(current.conflict)current.state='conflict';else if(current.cancelled)current.state='cancelled';
+ const exactCancels=cancels.filter(x=>cancellationMatches(leg,x,now));
+ const boardCancels=freshBoard.filter(x=>x.cancelled);
+ evidence.cancellation_sources=sources([...exactCancels,...boardCancels]);
+ if(exactCancels.length||boardCancels.length){
+  addType('cancellation');current.cancelled=true;
+  current.conflict=!!current.position||plausible.length>0||current.conflict;
+  current.proof.push('Cancelación atribuida al servicio'+(evidence.cancellation_sources.length?' ('+evidence.cancellation_sources.join(', ')+')':''));
+  if(current.conflict)current.proof.push('Cancelación y señal operativa incompatibles; consulta el operador');
+ }
+ if(current.conflict){current.state='conflict';current.estimated=null;current.delay=null;current.platform='';}
+ else if(current.cancelled){current.state='cancelled';current.estimated=null;current.delay=null;current.platform='';}
  if(!current.proof.length)current.proof.push(leg.t.src==='trenalia-schedule-only'?'Horario alternativo Trenalia; sin observación vinculada':'Solo horario oficial; sin observación vinculada');
  return current;
 }
+
 function enrichJourney(journey,board,positions,cancels,now){const legs=journey.legs.map(l=>enrichLeg(l,board,positions,cancels,now));
  const canceled=legs.some(l=>l.cancelled),conflict=legs.some(l=>l.conflict),live=legs.some(l=>!!l.position);
  const delayedFirst=journey.kind==='transfer'&&legs[0].estimated!==null&&legs[0].delay!==null;
@@ -402,17 +708,56 @@ function enrichJourney(journey,board,positions,cancels,now){const legs=journey.l
  const connectionRisk=!!(delayedFirst&&journey.wait-Math.max(0,legs[0].delay)<480);
  return {...journey,legs,state:conflict?'conflict':canceled?'cancelled':connectionRisk?'at-risk':journey.kind==='transfer'?'transfer':live?'live':'scheduled',estimated:legs[0].estimated,cancelled:canceled,conflict,live,connectionRisk,connectionUnverified:journey.kind==='transfer'};
 }
-function alertsForLines(obj,lines,stationScoped=false){
- const incoming=rows(obj),found=[],seen=new Set();
+function alertsForLines(obj,lines,stationScoped=false,now=Math.floor(Date.now()/1000),requestedStation=''){
+ // Valfiguer /alerts is a current official-alert listing (feed.source_timestamp
+ // plus generated_at); Radar /stations/{ADIF}/alerts supplies observations.
+ // A provider notice is not station ETA, a trip cancellation, or proof of
+ // circulation. Never revive cached notices simply by fetching again.
+ if(!obj||!Number.isFinite(now)||!lines||!lines.size)return [];
+ const wrapperStamp=sourceStamp(obj),wrapperAge=sourceAge(obj,now);
+ if(wrapperStamp!=null&&(wrapperAge===null||wrapperAge>180))return [];
+ const feed=obj.feed;
+ let sourceTime=wrapperStamp!=null?ts(wrapperStamp):null;
+ if(feed!=null){
+  if(feed.ok!==true||truth(feed.stale)||feed.id!=='renfe_alerts')return [];
+  const age=ageSeconds(feed.source_timestamp,now);
+  if(age===null||age>180||wrapperAge===null)return [];
+  sourceTime=ts(feed.source_timestamp);
+ }
+ const requested=String(requestedStation||'').trim();
+ const payloadStation=String(obj.stationCode??obj.station_code??obj.station?.code??'').trim();
+ if(stationScoped&&requested&&payloadStation&&requested!==payloadStation)return [];
+ const incoming=Array.isArray(obj.observations)?obj.observations:rows(obj);
+ if(incoming.length>2000)return [];
+ const found=[],seen=new Set();
+ const madridDay=stamp=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(stamp*1000));
  for(const item of incoming){
   const r=item?.properties||item;
-  if(!r||typeof r!=='object')continue;
-  const description=String(r.text??r.description??r.message??r.header_text??'').trim();
+  if(!r||typeof r!=='object'||truth(r.stale)||truth(r.cancelled)||truth(r.expired))continue;
+  const detail=r.text??r.description??r.message??r.header_text;
+  if(typeof detail!=='string')continue;
+  const description=detail.trim().slice(0,5000);
   if(!description)continue;
-  // Some station-scoped providers return one 'line' rather than 'lines'.
-  // A declared non-matching line must never become a generic alert.
-  const entries=Array.isArray(r.lines)?r.lines:
-    (r.line!=null?[r.line]:(r.product!=null?[r.product]:[]));
+  const rowStamp=r.timestamp??r.reported_at??r.reportedAt??r.updated_at??r.updatedAt??r.observedAt;
+  const rowAge=rowStamp!=null?ageSeconds(rowStamp,now):null;
+  if(rowStamp!=null&&(rowAge===null||rowAge>180))continue;
+  if(sourceTime===null&&rowAge===null)continue; // no fresh upstream evidence
+  const startValue=r.start??r.start_at??r.startAt??r.validFrom??r.valid_from;
+  const endValue=r.end??r.end_at??r.endAt??r.validThrough??r.valid_until??r.valid_to;
+  const start=startValue!=null?ts(startValue):null,end=endValue!=null?ts(endValue):null;
+  if(startValue!=null&&start===null||endValue!=null&&end===null||
+   start!==null&&start>now||end!==null&&end<=now||start!==null&&end!==null&&end<=start)continue;
+  // Valfiguer official active-period listings require a start or end;
+  // a station observation may instead be bound by its own fresh row time.
+  if(start===null&&end===null&&rowAge===null)continue;
+  // "Hoy/avui" has a civil day boundary even when the operator omits end.
+  if(start!==null&&end===null&&/(?:\bhoy\b|\bavui\b)/i.test(description)&&madridDay(start)!==madridDay(now))continue;
+  const rowStation=String(r.stationCode??r.station_code??r.stop_id??r.station?.code??'').trim();
+  if(stationScoped&&requested&&rowStation&&rowStation!==requested)continue;
+  const explicitStation=stationScoped&&/^\d{5}$/.test(requested)&&(requested===rowStation||requested===payloadStation);
+  // Incoming notices explicitly attributed to foreign/unknown lines cannot
+  // be transformed into generic Catalan or station-wide notices.
+  const entries=Array.isArray(r.lines)?r.lines:(r.line!=null?[r.line]:(r.product!=null?[r.product]:[]));
   const nucleus=r.nucleo??r.nucleus??r.core??'';
   if(foreignNucleus(nucleus))continue;
   const labels=[];
@@ -420,18 +765,19 @@ function alertsForLines(obj,lines,stationScoped=false){
    const label=typeof entry==='string'?entry:(entry?.line??entry?.name??entry?.id);
    const core=typeof entry==='object'?(entry?.nucleo??entry?.nucleus??entry?.core??nucleus):nucleus;
    if(foreignNucleus(core))continue;
-   const mapped=scopedLine(label,core,stationScoped);
+   const mapped=scopedLine(label,core,stationScoped&&/^\d{5}$/.test(requested));
    if(mapped)labels.push(mapped);
   }
-  // Never turn a foreign/unknown line into a network-wide notice.
   if(entries.length&&!labels.length)continue;
-  if(labels.length&&!labels.some(x=>lines.has(x)))continue;
-  // General alerts need explicit geographic scope, not the generic phrase
-  // "servicio de Cercanías" which can refer to any Spanish rail nucleus.
-  if(!labels.length&&!stationScoped&&!catalanNucleus(nucleus)&&!/(rodalies de catalunya|rodalies catalunya|catalunya)/i.test(description))continue;
-  const key=String(r.id||'')+'|'+norm(description)+'|'+labels.join(',');
+  const matched=[...new Set(labels)].filter(l=>lines.has(l));
+  if(labels.length&&!matched.length)continue;
+  const networkWide=!labels.length&&catalanNucleus(nucleus);
+  if(!labels.length&&!explicitStation&&!networkWide)continue;
+  const scope=matched.length?'line':explicitStation?'station':'network';
+  const key=String(r.id||'')+'|'+norm(description)+'|'+matched.join(',')+'|'+scope;
   if(seen.has(key))continue;seen.add(key);
-  found.push({text:description,lines:[...new Set(labels)],source:r.source||''});
+  found.push({text:description,lines:matched,source:r.source||'',scope,station:scope==='station'?requested:'',
+   validFrom:start,validUntil:end,sourceTimestamp:rowStamp!=null?ts(rowStamp):sourceTime,informational:true});
  }
  return found.slice(0,12);
 }
@@ -557,5 +903,5 @@ function cancelledChristmasLeg(leg){
    leg.to===id&&Math.abs(leg.arrive-arr)<=120));
 }
 
-return {LINES,serviceMode,journeyMode,eligibleLine,cancelledChristmasLeg,suspendedR7Leg,r7SuspensionNotice,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
+return {LINES,serviceMode,journeyMode,eligibleLine,cancelledChristmasLeg,suspendedR7Leg,r7SuspensionNotice,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,normalizeRenfeRealtime,scopeOperationalEvidence,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
 });

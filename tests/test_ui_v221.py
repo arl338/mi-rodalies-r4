@@ -50,7 +50,7 @@ def respond(route):
  if p in ('/','/index.html'):
   return route.fulfill(status=200,content_type='text/html',
     body=(ROOT/'index.html').read_bytes())
- for f in ('app.js','engine.js','styles.css','manifest.webmanifest','icon-192.png','icon-512.png'):
+ for f in ('app.js','engine.js','reliability.js','styles.css','manifest.webmanifest','icon-192.png','icon-512.png'):
   if p=='/'+f:
    ty={'js':'application/javascript','css':'text/css','webmanifest':'application/manifest+json','png':'image/png'}[f.split('.')[-1]]
    return route.fulfill(status=200,content_type=ty,body=(ROOT/f).read_bytes())

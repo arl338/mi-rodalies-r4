@@ -33,10 +33,10 @@ const ld=E.normalizePositions({trains:[{trainCode:'77512',tripId:trip,type:'long
 assert.equal(ld.length,0,'Never treat long-distance trains as R4');
 const future=E.normalizePositions({trains:[{trainCode:'77512',tripId:trip,type:'commuter',timestamp:new Date((now+120)*1000).toISOString()}]},'Radar',now);
 assert.equal(future[0].age,null,'Bad clock must not yield fresh telemetry');
-const cn=E.normalizeCancels({trains:[{trip_id:trip,train_number:'77512',product:'R4',service_day:'2026-11-12'}]});
+const cn=E.normalizeCancels({trains:[{trip_id:trip,train_number:'77512',product:'R4',service_day:'2026-11-12',updated_at:now}]},now);
 assert.equal(state([],[],cn).state,'cancelled');
 assert.equal(state([],ps,cn).state,'conflict');
-const cnBad=E.normalizeCancels({trains:[{trip_id:'other',train_number:'77512',product:'R4',service_day:'2026-11-12'}]});
+const cnBad=E.normalizeCancels({trains:[{trip_id:'other',train_number:'77512',product:'R4',service_day:'2026-11-12',updated_at:now}]},now);
 assert.equal(state([],[],cnBad).state,'scheduled');
 console.log('OK: RadarDeTrenes and Valfiguer schemas, timestamps, line/train matching, stale, conflict and cancellation');
 assert.deepEqual(E.normalizeBoard({departures:[null,{},42]},'Radar',now),[]);

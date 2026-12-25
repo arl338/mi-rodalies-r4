@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='mi-rodalies-v2.3.3-20261225-p0';
-const STATIC=['./','./index.html','./styles.css?v=233','./engine.js?v=233-20261225-p0','./app.js?v=233-20261225-p0','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='mi-rodalies-v2.3.4-20261225-fiabilidad';
+const STATIC=['./','./index.html','./styles.css?v=234','./engine.js?v=234-20261225-fiabilidad','./reliability.js?v=234-20261225-fiabilidad','./app.js?v=234-20261225-fiabilidad','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(x=>x.startsWith('mi-rodalies-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;

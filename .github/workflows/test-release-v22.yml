@@ -4,6 +4,7 @@ on:
     branches: ['main', 'release/v2-2-precise-eta']
     paths:
       - 'engine.js'
+      - 'reliability.js'
       - 'app.js'
       - 'index.html'
       - 'sw.js'
@@ -12,6 +13,7 @@ on:
   pull_request:
     paths:
       - 'engine.js'
+      - 'reliability.js'
       - 'app.js'
       - 'index.html'
       - 'sw.js'
@@ -32,6 +34,7 @@ jobs:
       - name: Syntax JS + Python
         run: |
           node --check engine.js
+          node --check reliability.js
           node --check app.js
           python -m py_compile scripts/*.py
       - name: Tests regresión y precisión
@@ -42,6 +45,9 @@ jobs:
           node tests/test_r2_official_engine.cjs
           node tests/test_transport_mode.cjs
           node tests/test_r2_generic_fallback.cjs
+          node tests/test_reliability.cjs
+          node tests/test_realtime_evidence.cjs
+          node tests/test_alert_freshness.cjs
           node tests/test_christmas_2026.cjs
           node tests/test_trenalia_fallback.cjs
           node tests/test_timetable_live_correlation.cjs
@@ -61,14 +67,14 @@ jobs:
           version=v.group(1).strip()
           cache=re.search(r"const CACHE='([^']+)'",sw)
           assert cache and 'mi-rodalies-v'+version+'-' in cache.group(1)
-          assets=re.findall(r'(?:styles\.css|engine\.js|app\.js)\?v=(\d+)',html)
-          assert len(assets)==3 and len(set(assets))==1, 'Los tres activos deben compartir versión'
-          for asset in ('styles.css','engine.js','app.js'):
+          assets=re.findall(r'(?:styles\.css|engine\.js|reliability\.js|app\.js)\?v=(\d+)',html)
+          assert len(assets)==4 and len(set(assets))==1, 'Los cuatro activos deben compartir versión'
+          for asset in ('styles.css','engine.js','reliability.js','app.js'):
             assert asset+'?v='+assets[0] in sw, 'Caché no contiene '+asset
           assert '2.2.' in version or re.fullmatch(r'\d+\.\d+\.\d+',version)
 
           assert 'correlateTimetableBoards' in eng and 'mergeSupplementalJourneys' in eng
-          assert 'E.correlateTimetableBoards' in app and 'E.mergeSupplementalJourneys' in app
+          assert 'E.correlateTimetableBoards' in app and 'R.contrastJourneys' in app
           c=json.loads(pathlib.Path('data/v2/catalog.json').read_text())
           assert len(c['lines'])==19 and len(c['stations'])>=200
           for code in ['78710','78805','71801']:
@@ -88,3 +94,16 @@ jobs:
       - name: Diagnóstico externo · Valfiguer/Radar ETA (no bloqueante)
         continue-on-error: true
         run: node tests/test_live_anonymous_eta.cjs
+  browser-reliability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - name: Preparar navegador de prueba
+        run: |
+          python -m pip install 'playwright>=1.50,<2'
+          python -m playwright install --with-deps chromium
+      - name: Comprobar contraste, evidencia y cobertura en la interfaz móvil
+        run: python tests/test_ui_reliability.py

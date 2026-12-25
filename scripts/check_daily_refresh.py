@@ -37,6 +37,24 @@ def batch_is_current(root: Path, today: date | None = None) -> tuple[bool, str]:
         if (audit.get("batch_id") != batch or audit.get("generated_at") != catalog["generated_at"]
                 or len(audit.get("lines", [])) != 19):
             return False, "per-station audit not current"
+        quality_report = json.loads((root / "quality.json").read_text(encoding="utf-8"))
+        from build_quality_report import validate_quality
+        validate_quality(quality_report,catalog)
+        checked=datetime.fromisoformat(quality_report["checked_at"])
+        if checked.tzinfo is None or checked.astimezone(TZ).date()!=today:
+            return False,"quality indicators not checked today"
+        # A code-triggered rebuild does the offline official comparison. The
+        # scheduled run samples third-party availability once; unavailable
+        # external endpoints are valid observations, not retry storms.
+        comparison=json.loads((root/"schedule_comparison.json").read_text(encoding="utf-8"))
+        if (comparison.get("schema")!=1 or comparison.get("batch_id")!=batch
+                or comparison.get("date")!=today.isoformat() or not comparison.get("external_fetch_attempted")
+                or datetime.fromisoformat(comparison["checked_at"]).astimezone(TZ).date()!=today):
+            return False,"daily external timetable sample not attempted for current batch"
+        realtime=json.loads((root/"realtime.json").read_text(encoding="utf-8"))
+        if (realtime.get("schema")!=1 or realtime.get("batch_id")!=batch or realtime.get("fixture")
+                or datetime.fromisoformat(realtime["generated_at"]).astimezone(TZ).date()!=today):
+            return False,"realtime diagnostic snapshot does not match batch"
         dates = [(today + timedelta(days=i)).isoformat() for i in range(-1, 14)]
         published = sorted(p.name for p in root.glob("20??-??-??.json"))
         if published != [day + ".json" for day in dates]:
@@ -55,7 +73,7 @@ def batch_is_current(root: Path, today: date | None = None) -> tuple[bool, str]:
         # source SHA, every train call, every line total and all daily files.
         from validate_generated import validate
         validate(root, days=14)
-        return True, "today's validated GTFS batch and station audit are present"
+        return True, "today's validated GTFS batch, source comparison and quality indicators are present"
     except (OSError, ValueError, TypeError, KeyError, AssertionError) as exc:
         return False, "cannot verify daily batch: " + str(exc)[:200]
 
