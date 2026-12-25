@@ -1,7 +1,7 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-12-25T12:36:16.868806+01:00  
-**Lote:** \`51bffdefad324b33e19d\`  
+**Generado:** 2026-12-25T19:00:37.433237+01:00  
+**Lote:** \`ed3e63a28aad1963260c\`  
 **Días publicados:** 15; 2026-12-24 a 2027-01-07  
 **Instancias de tren:** 17284
 
