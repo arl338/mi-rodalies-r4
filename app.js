@@ -16,6 +16,7 @@ const partsFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'n
 const tzFmt=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',timeZoneName:'shortOffset'});
 let catalog=null,stationMap=new Map(),catalogSource='not-loaded',selection={line:'R4',from:'78710',to:'78805'},requestId=0,controller=null,results=[],visible=12,quickValue=null,latestSearch=null,loadedDay=new Map(),isBusy=false,lastCatalogCheck=0,lastLocalDay=null;
 let qualityCache=null,qualityPromise=null,qualityRequestBatch=null,rtCache=null;
+let activeDataRoot=CONFIG.dataRoot;
 function madridParts(ms){const obj={};for(const v of partsFmt.formatToParts(new Date(ms)))if(v.type!=='literal')obj[v.type]=v.value;return obj;}
 function madridDate(ms=Date.now()){const p=madridParts(ms);return `${p.year}-${p.month}-${p.day}`;}
 function fmtTime(ts){return fmt.format(new Date(ts*1000));}
@@ -153,18 +154,38 @@ async function loadJson(url,signal,timeout=CONFIG.timeoutMs){const c=new AbortCo
  const reader=r.body.getReader(),decoder=new TextDecoder();let size=0,raw='';
  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw new Error('Respuesta JSON demasiado grande');}raw+=decoder.decode(value,{stream:true});}raw+=decoder.decode();return JSON.parse(raw);}finally{reader.releaseLock();}
 }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}}
-async function loadDataFile(file,signal,timeout=16000){
- const roots=[CONFIG.dataRoot,'./data/v2/'];let last=null;
- for(const root of [...new Set(roots)]){
-  try{return await loadJson(root+file+'?ts='+Date.now(),signal,timeout);}catch(err){if(signal?.aborted)throw err;last=err;}
+function dataRoots(){return [...new Set([activeDataRoot,CONFIG.dataRoot,'./data/v2/'])];}
+async function loadDataFile(file,signal,timeout=16000,expectedBatch=null){
+ let last=null;
+ for(const root of dataRoots()){
+  try{
+   const data=await loadJson(root+file+'?ts='+Date.now(),signal,timeout);
+   if(expectedBatch&&data?.batch_id!==expectedBatch)throw new Error('Lote de datos distinto al catálogo');
+   return data;
+  }catch(err){if(signal?.aborted)throw err;last=err;}
  }
  throw last||new Error('No se ha podido descargar '+file);
 }
 async function loadCatalog(signal){
  try{
-  const data=await loadDataFile('catalog.json',signal);
-  if(data?.schema!==2||!Array.isArray(data.stations)||!Array.isArray(data.lines))throw new Error('Formato de catálogo V2 incompatible');
-  catalogSource='gtfs';return data;
+  // Raw GitHub and Pages publish the same repository but CDN edges may
+  // temporarily serve different commits. Select the newest *valid* catalog
+  // and prefer its origin for every document. Never regress an open session.
+  const checked=await Promise.allSettled(dataRoots().map(async root=>{
+    const data=await loadJson(root+'catalog.json?ts='+Date.now(),signal,8000);
+    if(data?.schema!==2||data.reference_only===true||!Array.isArray(data.stations)||!Array.isArray(data.lines)||!data.batch_id||!Number.isFinite(Date.parse(data.generated_at)))throw new Error('Formato de catálogo V2 incompatible');
+    return {root,data};
+  }));
+  if(signal?.aborted)throw new Error('Consulta cancelada');
+  const valid=checked.filter(r=>r.status==='fulfilled').map(r=>r.value)
+    .sort((a,b)=>String(b.data.coverage_start).localeCompare(String(a.data.coverage_start))||Date.parse(b.data.generated_at)-Date.parse(a.data.generated_at));
+  if(!valid.length)throw new Error('No se ha podido obtener un catálogo de horarios verificable');
+  const {root,data}=valid[0];
+  if(catalog&&!catalog.reference_only&&
+     (catalog.coverage_start>data.coverage_start||catalog.coverage_start===data.coverage_start&&Date.parse(catalog.generated_at)>Date.parse(data.generated_at))){
+    catalogSource='gtfs';return catalog;
+  }
+  activeDataRoot=root;catalogSource='gtfs';return data;
  }catch(err){
   if(signal?.aborted)throw err;
   // This reference never masquerades as a complete GTFS catalogue.
@@ -177,7 +198,7 @@ async function loadCatalog(signal){
 async function dayData(day,signal){
  if(catalog?.reference_only)throw new Error('El catálogo provisional no contiene horarios. Ejecuta «Actualizar red Rodalies» desde GitHub Actions.');
  const cached=loadedDay.get(day);if(cached&&Date.now()-cached.loadedAt<5*60000)return cached.data;
- const data=await loadDataFile(day+'.json',signal);
+ const data=await loadDataFile(day+'.json',signal,16000,catalog?.batch_id);
  if(data.schema!==2||data.day!==day||!Array.isArray(data.trains))throw new Error('Horario diario incorrecto para '+day);
  if(catalog?.batch_id&&data.batch_id!==catalog.batch_id)throw new Error('El catálogo y los horarios diarios pertenecen a versiones distintas de Renfe. Vuelve a consultar en unos minutos.');
  loadedDay.set(day,{loadedAt:Date.now(),data});if(loadedDay.size>4)loadedDay.delete(loadedDay.keys().next().value);return data;
@@ -188,7 +209,7 @@ async function loadQuality(){
  if(qualityCache?.batch===batch&&Date.now()-qualityCache.loadedAt<5*60000)return qualityCache.data;
  if(qualityPromise&&qualityRequestBatch===batch)return qualityPromise;
  qualityRequestBatch=batch;
- const task=loadDataFile('quality.json',null,9000).then(raw=>{
+ const task=loadDataFile('quality.json',null,9000,batch).then(raw=>{
   const data=R.validQuality(raw,catalog);
   if(data&&catalog.batch_id===batch)qualityCache={batch,loadedAt:Date.now(),data};
   return data;
@@ -270,7 +291,7 @@ async function loadRealtime(){
   if(rtCache.error)throw rtCache.error;return rtCache.data;
  }
  try{
-  const snapshot=await loadDataFile('realtime.json',null,7000);
+  const snapshot=await loadDataFile('realtime.json',null,7000,batch);
   if(snapshot?.schema!==1||snapshot.batch_id!==batch||catalog.batch_id!==batch||snapshot.fixture===true)throw new Error('Muestra de tiempo real de otro lote o no válida');
   rtCache={batch,loadedAt:Date.now(),data:snapshot};return snapshot;
  }catch(error){if(catalog?.batch_id===batch)rtCache={batch,loadedAt:Date.now(),error};throw error;}

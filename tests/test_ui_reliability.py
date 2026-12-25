@@ -31,16 +31,25 @@ def run():
   for width in (320,390,768):
    page=browser.new_page(viewport={'width':width,'height':920},locale='es-ES',timezone_id='Europe/Madrid',service_workers='block')
    errors=[];page.on('pageerror',lambda err:errors.append(str(err)))
-   page.add_init_script(f'Date.now=()=>{NOW*1000};')
+   page.add_init_script(f'Date.now=()=>{NOW*1000};window.__MIRODALIES_DATA_ROOT__="https://raw.githubusercontent.com/fixture/rodalies/main/data/v2/";')
    def respond(route):
     parsed=urlparse(route.request.url); path=parsed.path
     def fulfill(obj):return route.fulfill(status=200,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body=json.dumps(obj))
+    if parsed.hostname in ('rodalies.test','raw.githubusercontent.com') and '/data/v2/' in path:
+     raw=parsed.hostname=='raw.githubusercontent.com'
+     # 320px: old Raw catalog, newest local Pages. 390px: newest Raw,
+     # old Pages. 768px: both catalogs match but Raw daily files lag.
+     old_catalog=(width==320 and raw) or (width==390 and not raw)
+     old_file=old_catalog or (width==768 and raw)
+     if path.endswith('/catalog.json'):
+      return fulfill(dict(catalog,batch_id='stale-batch',generated_at='2026-12-27T06:55:00+01:00') if old_catalog else catalog)
+     batch='stale-batch' if old_file else BATCH
+     if path.endswith('/quality.json'):return fulfill(dict(quality,batch_id=batch))
+     if path.endswith('/realtime.json'):return fulfill({'schema':1,'source':'Renfe Data GTFS-Realtime','batch_id':batch,'fixture':False,'feeds':{}})
+     if path.endswith('/'+DAY+'.json'):return fulfill({'schema':2,'day':DAY,'batch_id':batch,'trains':trips if not old_file else []})
+     if path.endswith('/2026-12-27.json'):return fulfill({'schema':2,'day':'2026-12-27','batch_id':batch,'trains':[]})
+     return route.fulfill(status=404,body='not found')
     if parsed.hostname=='rodalies.test':
-     if path=='/data/v2/catalog.json':return fulfill(catalog)
-     if path=='/data/v2/quality.json':return fulfill(quality)
-     if path=='/data/v2/realtime.json':return fulfill({'schema':1,'source':'Renfe Data GTFS-Realtime','batch_id':BATCH,'fixture':False,'feeds':{}})
-     if path.endswith('/'+DAY+'.json'):return fulfill({'schema':2,'day':DAY,'batch_id':BATCH,'trains':trips})
-     if path.endswith('/2026-12-27.json'):return fulfill({'schema':2,'day':'2026-12-27','batch_id':BATCH,'trains':[]})
      file=ROOT/('index.html' if path=='/' else path[1:])
      if file.is_file():
       types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png'}
@@ -66,7 +75,7 @@ def run():
    assert 'Terrassa Est: 2 salidas' in page.locator('#quality-content').inner_text()
    assert page.locator('html').evaluate('(element) => element.scrollWidth')<=width+2,width
    assert not errors,errors
-   print('PASS',width,'px: exact and discrepant schedules, real ETA, stale cancel refused, batch coverage')
+   print('PASS',width,'px: exact and discrepant schedules, real ETA, stale cancel refused, consistent batch across stale CDN origins')
    page.close()
   browser.close()
 

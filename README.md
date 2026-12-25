@@ -1,4 +1,4 @@
-# Mi Rodalies Catalunya · V2.3.5
+# Mi Rodalies Catalunya · V2.3.6
 
 PWA gratuita para consultar horarios **programados** Renfe GTFS y contrastar observaciones operativas a través de Valfiguer y RadarDeTrenes. No confirma que un tren esté circulando.
 
@@ -97,3 +97,8 @@ node tests/test_alert_freshness.cjs
 - **R3 y R11**: los terminales fronterizos La Tor de Querol–Enveig (77310, R3) y Cerbère (79316, R11) se aceptan mediante correspondencias exactas de código/nombre/línea. La regla de exclusión geográfica se conserva para el resto. Se recuperaron 123 y 77 llamadas GTFS, respectivamente.
 - Contraste local frente al lote 58ff01d43b9d4780edf4: 18.277 servicios programados, 19 líneas, 203 estaciones, 261 llamadas recuperadas y ninguna llamada anterior perdida. La cobertura de inventario pasó de 4.289 a 4.317 de 5.292 combinaciones línea-estación-fecha; es cobertura, no puntualidad. El 28/12/2026 Manresa–Lleida vuelve a mostrar 5 servicios; los trayectos habituales R4 no cambian.
 - Pruebas de regresión: uniones ambiguas, fechas/números/modos incompatibles, diferenciales de tiempo y estaciones fronterizas fuera de la lista explícita nunca se completan por inferencia.
+
+
+## V2.3.6 — Sincronización de publicación, 25/12/2026
+
+Durante la verificación de V2.3.5 se observó en un navegador que GitHub Raw devolvía el catálogo anterior y los horarios del nuevo lote, mientras GitHub Pages ya disponía de la publicación completa. La app rechazó esa mezcla como era debido. Ahora coteja ambos catálogos, toma el más reciente verificable y prefiere su origen; los ficheros diarios, de calidad y de diagnóstico directo prueban el mismo identificador de lote incluso cuando se recuperan desde otro origen. Nunca se retrocede a un catálogo anterior en una sesión abierta. Si no puede obtenerse un lote coherente, se mantiene el error explícito; no se muestran datos mezclados.
