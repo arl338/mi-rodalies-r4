@@ -27,7 +27,7 @@ const examples=[
   // On disrupted lines a valid endpoint may genuinely return zero direct
   // trains. That is a coverage observation, not an SDK parsing defect.
   if(normalized.length<2)console.warn(name+': third-party timetable has fewer than two usable direct schedules');
-  assert.ok(normalized.every(t=>t.l===line&&t.src==='trenalia-schedule-only'&&!t.n));
+  assert.ok(normalized.every(t=>(t.l===line||(t.l==='R2'&&t.r2_branch_unconfirmed&&['R2N','R2S'].includes(line)))&&t.src==='trenalia-schedule-only'&&!t.n));
   for(const t of normalized)assert.ok(t.s[1][1]>t.s[0][2]);
   console.log(name+': '+body.trains.length+' third-party rows / '+normalized.length+
     ' valid schedules for '+line);

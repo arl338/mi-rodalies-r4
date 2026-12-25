@@ -2828,5 +2828,14 @@
         ]
       ]
     }
+  ],
+  "seasonal_sources": [
+    {
+      "source": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R11_2026-A3-a-partir-22-12-26-NADAL.pdf",
+      "pdf_sha256": "001b23f32a04920a8db0352c91e7392a175315fcd992952a9b24f9176f7c5786",
+      "valid_from": "2026-12-22",
+      "valid_until": "2027-01-06",
+      "verified_scope": "page 2 exact 28-cell unmarked holiday rows: 15906,15910,15914,15918; not entire line"
+    }
   ]
 }

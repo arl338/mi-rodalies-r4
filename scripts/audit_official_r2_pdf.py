@@ -15,7 +15,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
-URL = "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/11_09_Gava_Castelldefels/R2_2026-A-partir-del12.11.26-Castelldefels-acaben-en-Gava-1.pdf"
+from extract_official_r2 import SOURCE as URL
 CLOCK = re.compile(r"^(?:[012]?\d)[.:][0-5]\d$")
 
 def analyze(raw: bytes) -> dict:

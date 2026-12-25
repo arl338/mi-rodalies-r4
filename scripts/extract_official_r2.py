@@ -18,10 +18,10 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-SOURCE = "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/11_09_Gava_Castelldefels/R2_2026-A-partir-del12.11.26-Castelldefels-acaben-en-Gava-1.pdf"
-ISSUED_ON = "2026-11-10"
-VALID_FROM = "2026-11-12"
-VALID_THROUGH = "2026-12-14"  # Dated R2 infrastructure alteration; review before renewing.
+SOURCE = "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R2_2026-a-partir-22.12.26-NADAL.pdf"
+ISSUED_ON = "2026-12-22"
+VALID_FROM = "2026-12-22"
+VALID_THROUGH = "2027-01-06"  # Official Christmas notice; review before renewing.
 # Verified ADIF station IDs, in exact official PDF order (left-to-right page 0).
 STATIONS = (
     "79200", "79107", "79106", "79105", "79104", "79103", "79102",
@@ -32,8 +32,7 @@ STATIONS = (
 )
 assert len(STATIONS)==34 and len(set(STATIONS))==34
 CLOCK=re.compile(r"^([0-2]?\d)[.:]([0-5]\d)$")
-COLUMN_ZERO=55.7
-COLUMN_STEP=26.365
+GRIDS=((56.1,26.365),(55.7,26.365),(71.23,24.203),(82.326,24.445))
 
 def clock(value: str) -> int:
     match=CLOCK.fullmatch(value)
@@ -51,6 +50,7 @@ def group_rows(cells):
     return rows
 
 def parse_row(page_index, row, highlighted=False):
+    COLUMN_ZERO,COLUMN_STEP=GRIDS[page_index]
     if len(row)<3 or highlighted:return None,"too_short_or_calendar_exception"
     order=STATIONS if page_index%2==0 else STATIONS[::-1]
     cells={}
@@ -89,64 +89,82 @@ def parse_row(page_index, row, highlighted=False):
             "printed_y":round(sum(x["y"] for x in row)/len(row),2),
             "stops":pairs},None
 
-def highlighted_row(pix,y) -> bool:
-    """Flag PDF rows highlighted for Sunday/holiday-specific operation.
-    Do not turn 'Sunday only' into Saturday service or vice versa.
-    """
-    # A bright non-neutral background at multiple cells denotes official
-    # salmon/lilac exception highlighting (not alternating grey columns).
-    matches=0
-    for x in (69,143,353,774,918):
-        iy=min(pix.height-1,max(0,round(y)+4))
-        ix=min(pix.width-1,max(0,x))
-        pos=iy*pix.stride+ix*pix.n
-        rgb=pix.samples[pos:pos+3]
-        if len(rgb)==3:
-            r,g,b=rgb
-            if min(rgb)>150 and ((r-g>16 and r-b>13) or (b-g>15 and r-g>7)):
-                matches+=1
-    return matches>=2
+def exception_rectangles(page):
+    """The PDF legend maps yellow to no service Dec 25; pink/lilac
+    designate Sunday/holiday patterns. Inspect individual cell rectangles,
+    never the enclosing rectangle of a compound drawing."""
+    output=[]
+    for d in page.get_drawings():
+        f=d.get("fill")
+        if not f: continue
+        r,g,b=f
+        label=("no_dec25" if r>.95 and g>.95 and .75<b<.9
+               else "sunday_holiday" if r>.8 and .65<g<.9 and .7<b<.9
+               else None)
+        if label:
+            output.extend((label,item[1]) for item in d["items"]
+                          if item[0]=="re" and item[1].y0>575 and item[1].y1<2410)
+    return output
+
+def row_exception(row,rects):
+    labels=[]
+    for cell in row:
+        labels.append({label for label,rect in rects
+                       if rect.x0<=cell["x"]<=rect.x1 and rect.y0<=cell["y"]<=rect.y1})
+    marked=set().union(*labels)
+    if not marked:return "none"
+    # Mixed markings could indicate part of a route runs differently;
+    # reject those rows rather than extrapolate.
+    if len(marked)!=1 or any(x!=marked for x in labels):return "ambiguous"
+    return next(iter(marked))
 
 def extract(raw:bytes):
     import fitz
     document=fitz.open(stream=raw,filetype="pdf")
     if len(document)!=4:
         raise ValueError("Expected 4 pages; official PDF was changed and needs re-audit")
+    if hashlib.sha256(raw).hexdigest() != "480763390eeed88c731752a99abb57079baa471fdfa27c5c383501bee677bca6":
+        raise ValueError("R2 PDF content changed; manual column/calendar audit required")
     services=[];stats={}
     for pageno,page in enumerate(document):
         if not 950<=page.rect.width<=1000 or not 2500<=page.rect.height<=2600:
             raise ValueError("Official R2 PDF grid geometry changed")
         cells=[]
-        for w in page.get_text("words"):
-            token=str(w[4]).strip()
-            if CLOCK.fullmatch(token):
-                x=(w[0]+w[2])/2;y=(w[1]+w[3])/2
-                if 575<=y<=page.rect.height-130:
-                    cells.append({"x":x,"y":y,"time":token})
+        # Tight weekend typography merges several clocks into a "word";
+        # recover each printed clock from its original glyph bounding boxes.
+        for block in page.get_text("rawdict")["blocks"]:
+            for line in block.get("lines",[]):
+                chars=[c for span in line["spans"] for c in span["chars"]]
+                txt="".join(c["c"] for c in chars)
+                for m in re.finditer(r"[0-2]?\d[.:][0-5]\d",txt):
+                    boxes=[c["bbox"] for c in chars[m.start():m.end()]]
+                    x=(min(b[0] for b in boxes)+max(b[2] for b in boxes))/2
+                    y=(min(b[1] for b in boxes)+max(b[3] for b in boxes))/2
+                    if 575<=y<=(2406 if pageno==3 else 2410):
+                        cells.append({"x":x,"y":y,"time":m.group()})
         groups=group_rows(cells)
-        # One rasterization per page rather than one per row.
-        pix=page.get_pixmap(matrix=fitz.Matrix(1,1),colorspace=fitz.csRGB,
-                           alpha=False) if pageno>=2 else None
+        rects=exception_rectangles(page) if pageno>=2 else []
         reasons=Counter()
         for row in groups:
             y=sum(x["y"] for x in row)/len(row)
-            # Exception markings appear only on weekend pages. Never infer
-            # Saturday vs Sunday/holiday for those highlighted services.
-            highlight=highlighted_row(pix,y) if pix is not None else False
-            record,error=parse_row(pageno,row,highlighted=highlight)
+            exception=row_exception(row,rects)
+            # Pink/lilac rows contain regional Sunday/holiday interleavings:
+            # never infer branch service in such rows.
+            record,error=parse_row(pageno,row,highlighted=exception in {"ambiguous","sunday_holiday"})
             if error:reasons[error]+=1;continue
             record["id"]=f'r2-{pageno+1}-{round(y*10)}'
+            record["exception"]=exception
             services.append(record)
         stats[pageno+1]={"raw_clock_cells":len(cells),"rows":len(groups),
                           "admitted":sum(x["source_page"]==pageno+1 for x in services),
                           "excluded":dict(reasons)}
     summary=Counter((x["line"],x["calendar"]) for x in services)
     result={"schema":1,"source":SOURCE,"issued_on":ISSUED_ON,
-            "verified_against_page_screenshots":"2026-11-15",
+            "verified_against_printed_column_headers":"2026-12-25",
             "valid_from":VALID_FROM,"valid_through":VALID_THROUGH,
             "document_sha256":hashlib.sha256(raw).hexdigest(),
             "station_columns_forward":list(STATIONS),
-            "calendar_caveat":"Workday/weekend templates only; special Sunday/holiday-highlighted rows excluded. Nov 17 strike service not confirmed.",
+            "calendar_caveat":"22/12/2026–06/01/2027 Christmas timetable. Yellow rows excluded December 25. Pink/lilac or mixed markings excluded.",
             "counts":{f"{line}:{cal}":count for (line,cal),count in summary.items()},
             "stats":stats,"services":services}
     return result
@@ -154,10 +172,14 @@ def extract(raw:bytes):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--out",required=True)
+    ap.add_argument("--pdf",help="Local copy of the exact reviewed source")
     args=ap.parse_args()
-    req=urllib.request.Request(SOURCE,headers={"User-Agent":"MiRodalies-R2-source-audit/1.0"})
-    with urllib.request.urlopen(req,timeout=45) as resp:
-        raw=resp.read(8*1024*1024)
+    if args.pdf:
+        raw=Path(args.pdf).read_bytes()
+    else:
+        req=urllib.request.Request(SOURCE,headers={"User-Agent":"MiRodalies-R2-source-audit/1.0"})
+        with urllib.request.urlopen(req,timeout=45) as resp:
+            raw=resp.read(8*1024*1024)
     if not raw.startswith(b"%PDF"):raise ValueError("Official R2 source not a PDF")
     result=extract(raw)
     output=Path(args.out);output.parent.mkdir(parents=True,exist_ok=True)

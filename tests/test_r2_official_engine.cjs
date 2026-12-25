@@ -3,8 +3,8 @@ const assert=require('node:assert/strict');
 const E=require('../engine.js');
 const source=require('../data/reference/r2_official_timetable.json');
 assert.equal(source.schema,1);
-assert.equal(source.services.length,423);
-const day='2026-11-16';
+assert.equal(source.services.length,413);
+const day='2026-12-28';
 const midnight=Date.parse(day+'T00:00:00+01:00')/1000;
 const verified={};
 for(const line of ['R2N','R2S']){

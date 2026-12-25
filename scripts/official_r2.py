@@ -11,6 +11,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from extract_official_r2 import SOURCE, STATIONS, VALID_FROM, VALID_THROUGH
+from service_calendar import weekend_template
 
 REFERENCE = Path(__file__).resolve().parents[1]/"data/reference/r2_official_timetable.json"
 TZ=ZoneInfo("Europe/Madrid")
@@ -21,7 +22,7 @@ def load_reference(path=REFERENCE):
     obj=json.loads(Path(path).read_text(encoding="utf8"))
     if (obj.get("schema")!=1 or obj.get("source")!=SOURCE
        or obj.get("valid_from")!=VALID_FROM or obj.get("valid_through")!=VALID_THROUGH
-       or len(obj.get("document_sha256",""))!=64
+       or obj.get("document_sha256")!="480763390eeed88c731752a99abb57079baa471fdfa27c5c383501bee677bca6"
        or tuple(obj.get("station_columns_forward",[]))!=STATIONS):
         raise ValueError("Official R2 source reference is absent, changed or unaudited")
     counts={("R2N","weekday"):0,("R2N","weekend"):0,
@@ -54,10 +55,12 @@ def load_reference(path=REFERENCE):
             raise ValueError("Unverified R2 Nord branch assignment")
         if line=="R2S" and ("79400" not in codes or "72400" in codes or not codes & SOUTH):
             raise ValueError("Unverified R2 Sud branch assignment")
+        if row.get("exception") not in {"none","no_dec25"} or (cal=="weekday" and row["exception"]!="none"):
+            raise ValueError("Invalid R2 PDF service exception")
         counts[line,cal]+=1
-    if (counts[("R2N","weekday")]<50 or counts[("R2N","weekend")]<40
-        or counts[("R2S","weekday")]<90 or counts[("R2S","weekend")]<80):
-        raise ValueError("R2 official timetable extraction incomplete; do not publish partial grid")
+    if counts!={("R2N","weekday"):74,("R2N","weekend"):71,
+               ("R2S","weekday"):135,("R2S","weekend"):133}:
+        raise ValueError("R2 official timetable extraction differs from reviewed grid")
     if sum(counts.values()) != len(obj["services"]):
         raise ValueError("R2 service count mismatch")
     return obj
@@ -65,11 +68,12 @@ def load_reference(path=REFERENCE):
 def materialize_day(day, ref):
     if not date.fromisoformat(ref["valid_from"])<=day<=date.fromisoformat(ref["valid_through"]):
         return []
-    cal="weekend" if day.weekday()>=5 or day.isoformat() in {'2026-12-08','2026-12-25','2026-12-26'} else "weekday"
+    cal=weekend_template(day)
     midnight=datetime.combine(day,time.min,tzinfo=TZ)
     output=[]
     for row in ref["services"]:
         if row["calendar"]!=cal:continue
+        if day.isoformat()=="2026-12-25" and row["exception"]=="no_dec25":continue
         stops=[]
         for code,minute in row["stops"]:
             ts=int((midnight+timedelta(minutes=minute)).timestamp())
@@ -77,28 +81,60 @@ def materialize_day(day, ref):
         output.append({"id":f"r2-official-{row['id']}-{day.isoformat()}",
                        "n":"","l":row["line"],"src":"official-r2-pdf",
                        "dest":stops[-1][0], "s":stops,
-                       "scope":"R2N/R2S: horario oficial PDF 10/11/2026, "
+                       "mode":"rail",
+                       "scope":"R2N/R2S: horario oficial PDF 22/12/2026, "
                                "sin confirmación de circulación ni cambios por huelga"})
     return output
 
 def same_service(pdf,other):
-    """Two corroborating station clock cells and consistent direction."""
-    if pdf["l"]!=other.get("l"):return False
-    expected={station:ts for station,_arr,ts in pdf["s"]}
-    matches=[(i,station) for i,(station,_arr,ts) in enumerate(other.get("s",[]))
-             if station in expected and abs(expected[station]-ts)<=60]
-    if len(matches)<2:return False
-    pdf_order={stop:i for i,(stop,_a,_d) in enumerate(pdf["s"])}
-    return all(pdf_order[matches[i][1]]<pdf_order[matches[i+1][1]]
-               for i in range(len(matches)-1))
+    """Match the entire ordered station list, and every printed clock.
+    The printed minute may be arrival or departure; reject >2 minute
+    discrepancies. No inferred stops, route or train numbers.
+    """
+    if other.get("mode")!="rail" or other.get("l") not in ("R2",pdf["l"]):
+        return False
+    if len(pdf["s"])!=len(other.get("s",[])):return False
+    return all(code==other_code and min(abs(ts-arr),abs(ts-dep))<=120
+               for (code,_a,ts),(other_code,arr,dep) in zip(pdf["s"],other["s"]))
+
+def reconcile_day(day,existing,ref):
+    """Relabel a *unique* GTFS match using a reviewed dated branch row.
+
+    Keep GTFS identifiers, arrivals/departures, source and all calls. A
+    PDF-only row is not added when the production GTFS does not corroborate
+    it (e.g. Christmas Eve has further reductions). Generic trips with no
+    unique match stay R2, preserving the complete feed without duplication.
+    """
+    candidates=[t for t in existing if t.get("l") in {"R2","R2N","R2S"}
+                and t.get("mode")=="rail"]
+    matches=[]
+    for pdf in materialize_day(day,ref):
+        eligible=[i for i,t in enumerate(candidates) if same_service(pdf,t)]
+        matches.append((pdf,eligible))
+    from collections import Counter
+    used=Counter(i for pdf,indices in matches for i in indices)
+    result=Counter()
+    for pdf,indices in matches:
+        if len(indices)!=1 or used[indices[0]]!=1:
+            result["unmatched_or_ambiguous"]+=1
+            continue
+        train=candidates[indices[0]]
+        train.setdefault("gtfs_label",train["l"])
+        train["l"]=pdf["l"]
+        train["r2_branch_source"]={"source":"official-r2-pdf","row":pdf["id"],
+                                   "valid_on":day.isoformat(),
+                                   "max_clock_difference_seconds":max(
+                                        min(abs(ts-arr),abs(ts-dep))
+                                        for (_code,_a,ts),(_code2,arr,dep)
+                                        in zip(pdf["s"],train["s"]))}
+        result[pdf["l"]]+=1
+    result["unclassified_R2"]=sum(t["l"]=="R2" for t in candidates)
+    return dict(result)
 
 def supplement_day(day,existing,ref):
-    added=[]
-    for pdf in materialize_day(day,ref):
-        if any(same_service(pdf,train) for train in existing+added):
-            continue
-        added.append(pdf)
-    return added
+    # Legacy builder API: no duplicate PDF rows are appended.
+    reconcile_day(day,existing,ref)
+    return []
 
 def metadata(ref,counts):
     return {"source":ref["source"],"document_sha256":ref["document_sha256"],
@@ -107,6 +143,7 @@ def metadata(ref,counts):
             "weekday_template_count":sum(x["calendar"]=="weekday" for x in ref["services"]),
             "weekend_template_count":sum(x["calendar"]=="weekend" for x in ref["services"]),
             "counts_by_day":counts, "source_cells_per_page":ref["stats"],
+            "matching_rule":"Unique full ordered stop list + every printed time within 120s of GTFS arrival or departure; both directions; rail only.",
             "note":"Printed Rodalies PDF calls, without guessed intermediate stops. "
-                   "Only unambiguous branch rows imported; special Sunday/holiday-highlighted "
-                   "rows excluded. Strike and service changes require separate verification."}
+                   "Branches assigned solely to unique complete GTFS/PDF matches during the reviewed Christmas window. "
+                   "Unmatched rows retain generic R2; PDF-only rows are not appended. Strike and service changes require separate verification."}

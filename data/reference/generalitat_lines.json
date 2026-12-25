@@ -45,11 +45,11 @@
           "aliases": []
         }
       ],
-      "timetable_pdf": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/11_09_Gava_Castelldefels/R2_2026-A-partir-del12.11.26-Castelldefels-acaben-en-Gava-1.pdf",
-      "timetable_effective_from": "2026-11-12",
+      "timetable_pdf": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R2_2026-a-partir-22.12.26-NADAL.pdf",
+      "timetable_effective_from": "2026-12-22",
       "service_alteration_url": "https://rodalies.gencat.cat/es/alteracions_del_servei/",
-      "timetable_note": "Cuadro oficial Rodalies de noviembre 2026, con laborables y fines de semana en páginas separadas. Vigente desde el 12/11 hasta el 14/12/2026. Los horarios son programados y no garantizan circulación durante huelgas y alteraciones. Los calendarios especiales quedan pendientes de contraste.",
-      "timetable_effective_through": "2026-12-14"
+      "timetable_note": "Cuadro oficial de Navidad Rodalies 22/12/2026–06/01/2027. Las ramas R2N/R2S se asignan solo cuando coincide el recorrido completo y los relojes impresos con el GTFS Renfe. El 25/12 se excluyen las celdas amarillas. Los horarios no garantizan la circulación.",
+      "timetable_effective_through": "2027-01-06"
     },
     {
       "id": "R2N",
@@ -77,11 +77,11 @@
           ]
         }
       ],
-      "timetable_pdf": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/11_09_Gava_Castelldefels/R2_2026-A-partir-del12.11.26-Castelldefels-acaben-en-Gava-1.pdf",
-      "timetable_effective_from": "2026-11-12",
+      "timetable_pdf": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R2_2026-a-partir-22.12.26-NADAL.pdf",
+      "timetable_effective_from": "2026-12-22",
       "service_alteration_url": "https://rodalies.gencat.cat/es/alteracions_del_servei/",
-      "timetable_note": "Cuadro oficial Rodalies de noviembre 2026, con laborables y fines de semana en páginas separadas. Vigente desde el 12/11 hasta el 14/12/2026. Los horarios son programados y no garantizan circulación durante huelgas y alteraciones. Los calendarios especiales quedan pendientes de contraste.",
-      "timetable_effective_through": "2026-12-14"
+      "timetable_note": "Cuadro oficial de Navidad Rodalies 22/12/2026–06/01/2027. Las ramas R2N/R2S se asignan solo cuando coincide el recorrido completo y los relojes impresos con el GTFS Renfe. El 25/12 se excluyen las celdas amarillas. Los horarios no garantizan la circulación.",
+      "timetable_effective_through": "2027-01-06"
     },
     {
       "id": "R2S",
@@ -110,11 +110,11 @@
           ]
         }
       ],
-      "timetable_pdf": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/11_09_Gava_Castelldefels/R2_2026-A-partir-del12.11.26-Castelldefels-acaben-en-Gava-1.pdf",
-      "timetable_effective_from": "2026-11-12",
+      "timetable_pdf": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R2_2026-a-partir-22.12.26-NADAL.pdf",
+      "timetable_effective_from": "2026-12-22",
       "service_alteration_url": "https://rodalies.gencat.cat/es/alteracions_del_servei/",
-      "timetable_note": "Cuadro oficial Rodalies de noviembre 2026, con laborables y fines de semana en páginas separadas. Vigente desde el 12/11 hasta el 14/12/2026. Los horarios son programados y no garantizan circulación durante huelgas y alteraciones. Los calendarios especiales quedan pendientes de contraste.",
-      "timetable_effective_through": "2026-12-14"
+      "timetable_note": "Cuadro oficial de Navidad Rodalies 22/12/2026–06/01/2027. Las ramas R2N/R2S se asignan solo cuando coincide el recorrido completo y los relojes impresos con el GTFS Renfe. El 25/12 se excluyen las celdas amarillas. Los horarios no garantizan la circulación.",
+      "timetable_effective_through": "2027-01-06"
     },
     {
       "id": "R3",

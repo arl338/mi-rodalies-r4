@@ -191,8 +191,10 @@ function sourceJobs(station){return [
  ];}
 function renderSourceSummary(res,jobs,mode,cat,timetable){const content=$('source-details');content.replaceChildren();
  const catalogRow=sourceRow('Horario Renfe GTFS','Cercanías / MD con línea Rodalies explícita',true,`${cat.stations.length} estaciones · ${cat.lines.filter(x=>Number(x.gtfs_trips_in_period)>0).length}/${cat.lines.length} líneas GTFS; horarios PDF complementarios`);content.append(catalogRow);
- if(cat.official_r2_pdf){content.append(sourceRow('Cuadro oficial R2 Nord / R2 Sud (PDF)','Horas verificadas por estación y sentido; no acredita circulación ni excepciones por huelga',true,
-  String(Object.values(cat.official_r2_pdf.counts_by_day||{}).reduce((x,y)=>x+y,0))+' servicios programados en el período'));}
+ if(cat.official_r2_pdf){const r2=cat.official_r2_pdf,counts=r2.reconciled_counts;
+  const n=counts?Object.values(counts).reduce((a,b)=>a+b,0):Object.values(r2.counts_by_day||{}).reduce((a,b)=>a+(Number.isFinite(b)?b:0),0);
+  content.append(sourceRow('Cuadro oficial R2 Nord / R2 Sud (PDF)','GTFS conciliado con cuadro oficial por estaciones y horas; no acredita circulación',n>0,
+   n+' servicios con ramal contrastado · vigente hasta '+r2.valid_through));}
  if(cat.regional_official_pdf){for(const [line,count] of Object.entries(cat.regional_official_pdf.counts||{})){content.append(sourceRow('Cuadro oficial '+line+' (PDF)','Servicios impresos verificables; cobertura parcial sin datos operativos',true,String(count)+' servicios añadidos en el período'));}}
  if(cat.additional_official_pdf){for(const [line,count] of Object.entries(cat.additional_official_pdf.counts||{})){content.append(sourceRow('Horario oficial '+line+' (PDF)','Horas directamente observadas por estación; calendario teórico',true,String(count)+' servicios añadidos durante el período'));}}
  if(cat.official_rl3_pdf){content.append(sourceRow('Horarios oficiales RL3 (PDF)',
@@ -257,7 +259,7 @@ function sourceRow(title,description,ok,value){const r=el('div','source-row'),l=
 function renderAlerts(list,live){const elmt=$('alerts');elmt.replaceChildren();if(!live){elmt.append(el('p','subtle','Para esa fecha todavía no hay avisos futuros contrastados. Consulta el estado del servicio el mismo día.'));return;}
  if(!list.length){elmt.append(el('p','subtle','No se han recuperado avisos específicos. Esto no garantiza que el servicio funcione normalmente.'));return;}
  for(const obj of list){const x=el('div','alert',obj.text);if(obj.lines.length)x.append(el('div','subtle','Líneas: '+obj.lines.join(', ')));if(obj.source)x.append(el('div','subtle','Fuente: '+obj.source));elmt.append(x);}}
-function buildWindow(dayTrains,range){const good=dayTrains.filter(t=>E.LINES.has(t.l)&&(selection.line==='ALL'||t.l===selection.line)&&Array.isArray(t.s)&&t.s.length>=2).map(t=>({...t,mode:E.serviceMode(t),day:t.day||''}));
+function buildWindow(dayTrains,range){const good=dayTrains.filter(t=>E.LINES.has(t.l)&&E.eligibleLine(t.l,selection.line)&&Array.isArray(t.s)&&t.s.length>=2).map(t=>({...t,mode:E.serviceMode(t),r2_branch_unconfirmed:t.l==='R2'&&(selection.line==='R2N'||selection.line==='R2S'),day:t.day||''}));
  const direct=E.direct(good,selection.from,selection.to,range.start,range.end);
  const trans=selection.line==='ALL'?E.transfers(good,selection.from,selection.to,range.start,range.end,32,leg=>E.suspendedR7Leg(leg)||E.cancelledChristmasLeg(leg)):[];
  const keys=new Set(direct.map(x=>x.key));return [...direct,...trans.filter(x=>!keys.has(x.key))].sort((a,b)=>a.depart-b.depart||a.arrive-b.arrive);
@@ -280,7 +282,7 @@ function renderResultList(){const root=$('results');root.replaceChildren();for(c
  if(hasEstimate&&Math.abs(j.estimated-j.depart)>=30){const delta=Math.round((j.estimated-j.depart)/60);time.append(el('div','train-delta',delta>=0?'Retraso estimado: +'+delta+' min':'Adelanto estimado: '+Math.abs(delta)+' min'));}
  time.append(el('div','train-end','Llegada programada '+timeFor(j.arrive)+' · Duración programada '+duration(j.depart,j.arrive)));top.append(time,right);panel.append(top);
  if(j.kind==='direct'){
-  const leg=j.legs[0],lineRow=el('div','train-line'),tag=el('span','line-pill '+(/^(R1[34567]|R11)/.test(leg.t.l)?'regional':''),leg.t.l);lineRow.append(tag,document.createTextNode(transportNumber(leg.t)+' · '+stationName(leg.to)));panel.append(lineRow);
+  const leg=j.legs[0],lineRow=el('div','train-line'),tag=el('span','line-pill '+(/^(R1[34567]|R11)/.test(leg.t.l)?'regional':''),leg.t.l+(leg.t.r2_branch_unconfirmed?' · ramal sin confirmar':''));lineRow.append(tag,document.createTextNode(transportNumber(leg.t)+' · '+stationName(leg.to)));panel.append(lineRow);
   panel.append(el('div','train-subline','Origen: '+stationName(leg.from)+' · destino: '+stationName(leg.to)));
  }else{
   panel.append(el('div','train-line','Conexión programada en '+stationName(j.transferAt)));
@@ -292,8 +294,8 @@ function renderResultList(){const root=$('results');root.replaceChildren();for(c
  const officialRL3=j.legs.some(l=>l.t.src==='official-rl3-pdf');
  const officialExtra=j.legs.some(l=>l.t.src==='official-supplement-pdf');
  const officialRegional=j.legs.some(l=>l.t.src==='official-regional-pdf');
- const officialR2=j.legs.some(l=>l.t.src==='official-r2-pdf');
- let notes=[officialR2?'Origen: cuadro oficial vigente R2 Nord / R2 Sud de Rodalies (noviembre de 2026). Solo horas de paso impresas, sin confirmación de circulación; servicio sujeto a cambios especiales y huelgas.':
+ const officialR2=j.legs.some(l=>l.t.src==='official-r2-pdf'||l.t.r2_branch_source);
+ let notes=[officialR2?'Origen: Renfe GTFS reconciliado con cuadro oficial R2 Nord / R2 Sud (22/12/2026–06/01/2027) por recorrido completo y tiempos publicados. Se mantienen ID, número y horarios GTFS; no confirma circulación.':
   officialRegional?'Origen: cuadro oficial de Rodalies regionales. Únicamente horarios y paradas verificadas; los trayectos parciales no incluyen transbordos a autobús ni suponen circulación confirmada.':
    officialExtra?'Origen: cuadro oficial Rodalies 2026 con horas impresas por parada. Horario programado; no confirma circulación, incidencias ni festivos especiales.':
    officialRL3?'Origen: cuadro horario oficial RL3/RL4 de Rodalies (06/07/2026); tiempos impresos por estación, sin confirmar circulación real.':
@@ -301,7 +303,7 @@ function renderResultList(){const root=$('results');root.replaceChildren();for(c
    officialPdf?'Origen: cuadro horario oficial R4 (PDF de Rodalies). Solo horario programado hasta que una fuente confirme una estimación para este servicio.':
    alternative?'Origen: Trenalia (horarios Renfe). Solo horario orientativo, sin número de tren ni horas de paradas intermedias confirmadas.':'Origen: Renfe GTFS oficial'];
  if(officialR2&&$('trip-date').value==='2026-11-17')notes.push('17/11: jornada de huelga anunciada. Este cuadro teórico NO acredita servicios mínimos ni circulación efectiva.');
- for(const l of j.legs){if(E.serviceMode(l.t)==='bus')notes.push('Autobús alternativo; consulta punto de recogida oficial, no el andén');if(E.serviceMode(l.t)==='unknown')notes.push('Modo no confirmado; consultar operador');if(l.t.scope)notes.push('Ámbito documentado: '+l.t.scope);if(l.proof.length)notes.push(l.proof.join('; '));if(l.platform)notes.push('Vía publicada: '+l.platform);}
+ for(const l of j.legs){if(l.t.r2_branch_unconfirmed)notes.push('R2 genérica · ramal Norte/Sur sin confirmar; compatible con las estaciones seleccionadas, no es un servicio de rama certificado');if(l.t.r2_branch_source)notes.push('Ramal contrastado con fila '+l.t.r2_branch_source.row+'; fecha '+l.t.r2_branch_source.valid_on);if(E.serviceMode(l.t)==='bus')notes.push('Autobús alternativo; consulta punto de recogida oficial, no el andén');if(E.serviceMode(l.t)==='unknown')notes.push('Modo no confirmado; consultar operador');if(l.t.scope)notes.push('Ámbito documentado: '+l.t.scope);if(l.proof.length)notes.push(l.proof.join('; '));if(l.platform)notes.push('Vía publicada: '+l.platform);}
  if(j.kind==='transfer')notes.push(j.connectionRisk?'ATENCIÓN: conexión en riesgo por retraso observado del primer tren; llegada no estimada':'Conexión teórica con margen programado; llegada y enlace no confirmados');
  if(catalog&&Date.now()-Date.parse(catalog.generated_at||'')>48*3600000)notes.push('Catálogo GTFS antiguo: comprobar el horario vigente en Renfe');
  // Dynamic nodes instead of innerHTML from external providers (XSS-safe).
@@ -309,9 +311,9 @@ function renderResultList(){const root=$('results');root.replaceChildren();for(c
  if(officialPdf){const ref=el('a','','Cuadro oficial R4');ref.href=safeOfficialUrl(catalog?.official_r4_pdf?.source||'https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R4.pdf');ref.target='_blank';ref.rel='noopener noreferrer';proof.append(document.createTextNode(' · '),ref);}
  if(officialRL3){const ref=el('a','','Cuadro oficial RL3/RL4');ref.href=safeOfficialUrl(catalog?.official_rl3_pdf?.source||'https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/RL3RL4.pdf');ref.target='_blank';ref.rel='noopener noreferrer';proof.append(document.createTextNode(' · '),ref);}
  if(officialR2){const ref=el('a','','Cuadro oficial R2 Nord / R2 Sud');ref.href=safeOfficialUrl(catalog?.official_r2_pdf?.source||'https://rodalies.gencat.cat/es/horaris/tots-els-horaris/');ref.target='_blank';ref.rel='noopener noreferrer';proof.append(document.createTextNode(' · '),ref);}
- if(officialRegional){for(const line of [...new Set(j.legs.filter(l=>l.t.src==='official-regional-pdf').map(l=>l.t.l))]){const url=catalog?.regional_official_pdf?.sources?.[line];if(url){const ref=el('a','','Cuadro oficial '+line);ref.href=url;ref.target='_blank';ref.rel='noopener noreferrer';proof.append(document.createTextNode(' · '),ref);}}}
- if(officialExtra){for(const line of [...new Set(j.legs.filter(l=>l.t.src==='official-supplement-pdf').map(l=>l.t.l))]){const url=catalog?.additional_official_pdf?.sources?.[line];if(url){const ref=el('a','','Cuadro oficial '+line);ref.href=url;ref.target='_blank';ref.rel='noopener noreferrer';proof.append(document.createTextNode(' · '),ref);}}}
- if(officialR1){const ref=el('a','','Cuadro oficial R1');ref.href=safeOfficialUrl(catalog?.official_r1_pdf?.source||'https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R1.pdf');ref.target='_blank';ref.rel='noopener noreferrer';proof.append(document.createTextNode(' · '),ref);}
+ if(officialRegional){for(const line of [...new Set(j.legs.filter(l=>l.t.src==='official-regional-pdf').map(l=>l.t.l))]){const url=j.legs.find(l=>l.t.l===line&&l.t.source_url)?.t.source_url||catalog?.regional_official_pdf?.sources?.[line];if(url){const ref=el('a','','Cuadro oficial '+line);ref.href=safeOfficialUrl(url);ref.target='_blank';ref.rel='noopener noreferrer';proof.append(document.createTextNode(' · '),ref);}}}
+ if(officialExtra){for(const line of [...new Set(j.legs.filter(l=>l.t.src==='official-supplement-pdf').map(l=>l.t.l))]){const url=catalog?.additional_official_pdf?.sources?.[line];if(url){const ref=el('a','','Cuadro oficial '+line);ref.href=safeOfficialUrl(url);ref.target='_blank';ref.rel='noopener noreferrer';proof.append(document.createTextNode(' · '),ref);}}}
+ if(officialR1){const ref=el('a','','Cuadro oficial R1');ref.href=safeOfficialUrl(j.legs.find(l=>l.t.src==='official-r1-pdf'&&l.t.source_url)?.t.source_url||catalog?.official_r1_pdf?.source||'https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R1.pdf');ref.target='_blank';ref.rel='noopener noreferrer';proof.append(document.createTextNode(' · '),ref);}
  panel.append(proof);root.append(panel);
  }
  $('load-more').hidden=results.length<=visible;
@@ -322,7 +324,9 @@ function gtfsCoverageGaps(range){
  const dates=[range.day,...(range.extra?[datePlus(range.day,1)]:[])];
  const lines=selection.line==='ALL'?[...E.LINES]:[selection.line];
  const quality=catalog?.source_quality?.by_line;
- return dates.flatMap(day=>lines.filter(line=>{const q=quality?.[line]?.by_date?.[day];return q?.active_trip_ids===0||q?.at_least_two_usable_stops===0||(!!quality&&Object.keys(quality).length>0&&!q);}).map(line=>({day,line})));
+ return dates.flatMap(day=>lines.filter(line=>{const r2=catalog?.official_r2_pdf?.counts_by_day?.[day];
+    if((line==='R2N'||line==='R2S')&&r2&&typeof r2==='object'&&r2[line]>0)return !!r2.unmatched_or_ambiguous;
+    const q=quality?.[line]?.by_date?.[day];return q?.active_trip_ids===0||q?.at_least_two_usable_stops===0||(!!quality&&Object.keys(quality).length>0&&!q);}).map(line=>({day,line})));
 }
 function showCastelldefelsNotice(show){
  const notice=$('castelldefels-notice');
@@ -349,6 +353,9 @@ function updateSummary(range,scheduleCount,live){const direct=results.filter(x=>
   st.textContent=direct+' directos · '+transfer+' con un transbordo · '+modes.rail+' ferroviarios · '+modes.bus+' autobús · '+modes.mixed+' mixtos · '+modes.unknown+' modo no confirmado · '+etaCount+' con hora estimada · '+pos+' con posición reciente · '+cancel+' cancelados. Sin observación válida se mantiene el horario programado.';}
  const gaps=gtfsCoverageGaps(range);
  if(gaps.length){st.className='notice warn';st.append(document.createTextNode(' · COBERTURA GTFS INCOMPLETA: '+gaps.map(g=>g.line+' '+g.day).join(', ')+'. Los horarios alternativos pueden ser parciales. No implica suspensión ni cancelación. Consulta el horario oficial.'));}
+ if(range.day==='2026-12-31'||range.day==='2027-01-01'||(range.extra&&datePlus(range.day,1)==='2027-01-01')){
+  st.className='notice warn';const holidayLink=el('a','','Consultar aviso oficial de Navidad');holidayLink.href='https://rodalies.gencat.cat/ca/detalls/article/12_17_Reduccio_Nadal';holidayLink.target='_blank';holidayLink.rel='noopener noreferrer';st.append(document.createTextNode(' · Horario base previsto; Rodalies anuncia cambios en los últimos trenes del 31 y los primeros del 1 de enero que requieren consulta por fecha. '),holidayLink);
+ }
  const age=Date.now()-Date.parse(catalog?.generated_at||'');
  $('updated').textContent=`Consulta ${fmtTime(Date.now()/1000)} · Datos operativos: ${live?'consultados en este momento':'solo horarios programados para fecha futura'}. ${Number.isFinite(age)&&age>48*3600000?'ATENCIÓN: GTFS sin regenerar desde hace más de 48 horas. ':''}Esta aplicación es orientativa.`;
 }
@@ -435,6 +442,7 @@ async function search(){if(!catalog){showToast('El catálogo todavía no está d
   results=scheduled.map(j=>E.enrichJourney(j,correlatedBoard,positions,cancellations,now));visible=12;latestSearch={range};
   renderResultList();updateSummary(range,trips.length+fallback.length,live);
   const lines=selection.line==='ALL'?new Set(E.LINES):new Set([selection.line]);
+  if(selection.line==='R2N'||selection.line==='R2S')lines.add('R2');
   // An incident can explain why no trips were found; do not use results to filter it.
   const alerts=live?[...E.alertsForLines(data(5),lines).map(a=>({...a,source:'Valfiguer'})),
     ...E.alertsForLines(data(7),lines,true).map(a=>({...a,source:'RadarDeTrenes'}))]:[];

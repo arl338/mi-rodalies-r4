@@ -20,7 +20,7 @@ from official_r1 import load_reference as load_official_r1, supplement_day as su
 from official_rl3 import load_reference as load_official_rl3, supplement_day as supplement_official_rl3, metadata as official_rl3_metadata
 from official_supplement import load_reference as load_official_supplement, supplement_day as supplement_official_supplement
 from official_regional import load_reference as load_official_regional, supplement_day as supplement_official_regional
-from official_r2 import load_reference as load_official_r2, supplement_day as supplement_official_r2, metadata as official_r2_metadata
+from official_r2 import load_reference as load_official_r2, reconcile_day as reconcile_official_r2, metadata as official_r2_metadata
 
 TZ = ZoneInfo('Europe/Madrid')
 REFERENCE_FILE = Path(__file__).resolve().parents[1] / 'data' / 'reference' / 'generalitat_lines.json'
@@ -151,6 +151,39 @@ def verified_rail_services(trains):
     """A rail PDF must never be suppressed by a coincident bus/unknown mode."""
     return [t for t in trains if t.get('mode') == 'rail'
             or (not t.get('mode') and t.get('src', '').startswith('official-'))]
+
+def reconcile_pdf_rail_duplicates(existing, additions):
+    """Match complete, uniquely corresponding rail itineraries, not just numbers.
+    Keep the canonical GTFS identity; preserve the printed number as evidence.
+    A bus, unknown mode, partial route or ambiguous match is never collapsed.
+    """
+    by_stops = defaultdict(list)
+    for old in existing:
+        if old.get('mode') == 'rail' and old.get('src') in ('cer','md'):
+            by_stops[(old['l'], tuple(s[0] for s in old['s']))].append(old)
+    matches = {}
+    reverse = Counter()
+    for i, candidate in enumerate(additions):
+        key = (candidate['l'], tuple(s[0] for s in candidate['s']))
+        found = [old for old in by_stops[key] if all(
+            min(abs(a-b) for a in c[1:3] for b in o[1:3]) <= 60
+            for c,o in zip(candidate['s'], old['s']))]
+        if len(found)==1:
+            matches[i] = found[0]
+            reverse[id(found[0])] += 1
+        else:
+            for old in found:
+                reverse[id(old)] += 1
+    remaining = []
+    for i, candidate in enumerate(additions):
+        old = matches.get(i)
+        if old is not None and reverse[id(old)] == 1:
+            old.setdefault('official_pdf_matches', []).append({
+                'source':candidate['src'], 'printed_number':candidate['n'],
+                'proof':'unique_full_stop_sequence_all_times_within_60_seconds'})
+        else:
+            remaining.append(candidate)
+    return remaining
 
 def load(z,name):
     with txt(z,name) as f: return list(normalized_csv_rows(f))
@@ -692,6 +725,7 @@ def build(cer,md,output,days,base=None):
             for d in dates:
                 key = d.isoformat()
                 extras = supplement(d, verified_rail_services(by_day[key]), ref)
+                extras = reconcile_pdf_rail_duplicates(by_day[key], extras)
                 for train in extras:
                     for code, _arrival, _departure in train['s']:
                         if code not in stations or train['l'] not in stations[code].get('reference_lines', []):
@@ -726,14 +760,11 @@ def build(cer,md,output,days,base=None):
     if production_feed:
         for d in dates:
             key = d.isoformat()
-            extras = supplement_official_r2(d, verified_rail_services(by_day[key]), r2_reference)
-            for train in extras:
-                for code, _arrival, _departure in train['s']:
-                    if code not in stations:
-                        raise ValueError('R2 official PDF call has no verified station code: '+code)
-                r2_counts[train['l']] += 1
-            r2_count_by_day[key] = len(extras)
-            by_day[key].extend(extras)
+            # Reassign only a unique, complete, positively matched official
+            # branch row. GTFS journey identity, clocks and stops remain intact.
+            report = reconcile_official_r2(d, by_day[key], r2_reference)
+            r2_count_by_day[key] = report
+            r2_counts.update({line: report.get(line, 0) for line in ('R2N','R2S')})
         # The source has a verified special R2 Nord service from Barcelona
         # Estació de França to Aeroport, beyond the usual 21-station corridor.
         # Include that stop in the selector only when the official PDF
@@ -745,16 +776,23 @@ def build(cer,md,output,days,base=None):
             refs=set(st.get("reference_lines",[]))
             refs.add("R2N")
             st["reference_lines"]=sorted(refs,key=LINES.index)
+            reference_inventory['line_station_counts']['R2N']=sum('R2N' in s.get('reference_lines',[]) for s in stations.values())
             st.setdefault("official_service_variants",[]).append(
                 "R2N: Estació de França → Aeroport (documented PDF special service)")
     pdf_r2_meta=official_r2_metadata(r2_reference,r2_count_by_day)
-    print('R2 Nord/Sud verified official PDF schedules:',dict(r2_counts),flush=True)
+    pdf_r2_meta['reconciled_counts'] = dict(r2_counts)
+    print('R2 Nord/Sud: unique GTFS journeys classified by reviewed PDF:',dict(r2_counts),flush=True)
 
     # Published stop-level schedules include verified official PDFs as well as
     # Renfe GTFS. Refresh the station-level coverage AFTER the PDF supplements;
     # otherwise RL3 (and PDF-only calls) appear as 'sin horario' in the UI.
     # This does not establish service for any other line sharing the station.
     mode_counts = defaultdict(Counter)
+    gtfs_station_lines = defaultdict(set)
+    by_line = Counter()
+    for station in stations.values():
+        station['schedule_lines'] = []
+        station['reference_only'] = True
     for daily_trains in by_day.values():
         for train in daily_trains:
             if train.get('src', '').startswith('official-'):
@@ -766,10 +804,14 @@ def build(cer,md,output,days,base=None):
             train['mode'] = mode
             line = train['l']
             mode_counts[line][mode] += 1
+            if train.get('src') in ('cer','md'):
+                by_line[line] += 1
             for code, _arrival, _departure in train['s']:
                 if code not in stations:
                     raise ValueError(f'Horario oficial {line} refiere a una parada no catalogada: {code}')
                 station = stations[code]
+                if train.get('src') in ('cer','md'):
+                    gtfs_station_lines[code].add(line)
                 station['lines'].add(line)
                 existing = set(station.get('schedule_lines', []))
                 if line not in existing:
@@ -799,7 +841,7 @@ def build(cer,md,output,days,base=None):
     reference=official_reference()
     # Compare Generalitat checkpoints against GTFS services, never against
     # the expanded static inventory (which may have no train times).
-    audit=validate_official_reference(reference,[dict(st,lines=list(st['schedule_lines'])) for st in stations.values()],
+    audit=validate_official_reference(reference,[dict(st,lines=list(gtfs_station_lines[st['id']])) for st in stations.values()],
                                      [{'id':line,'present':by_line[line]>0,'scheduled_trips_in_period':by_line[line]} for line in LINES])
     # Document age is not validity: flag references requiring renewed review.
     document_review = []
@@ -832,15 +874,12 @@ def build(cer,md,output,days,base=None):
        'official_rl3_pdf':pdf_rl3_meta,
        'official_r2_pdf':pdf_r2_meta,
        'regional_official_pdf':{'sources':regional_reference['sources'], 'counts':dict(regional_counts),
-             'notes':regional_reference['notes']},
+             'notes':regional_reference['notes'], 'seasonal_sources':regional_reference.get('seasonal_sources',[])},
        'additional_official_pdf':{'sources':supplementary_reference['sources'],
             'counts':dict(supplementary_counts), 'excluded':supplementary_reference['excluded'],
             'note':supplementary_reference['note']},
-       'lines':[{'id':line,'name':LINE_NAMES.get(line,line),'present':by_line[line]>0 or (line=='RL3' and bool(pdf_rl3_meta)) or supplementary_counts[line]>0 or regional_counts[line]>0 or r2_counts[line]>0,
-                 'scheduled_trips_in_period':by_line[line]+(sum(pdf_counts.values()) if line=='R4' and pdf_r4_meta else 0)+
-                  (sum(pdf_r1_counts.values()) if line=='R1' and pdf_r1_meta else 0)+
-                  (sum(pdf_rl3_counts.values()) if line=='RL3' and pdf_rl3_meta else 0)+
-                  supplementary_counts[line]+regional_counts[line]+r2_counts[line],
+       'lines':[{'id':line,'name':LINE_NAMES.get(line,line),'present':sum(mode_counts[line].values())>0,
+                 'scheduled_trips_in_period':sum(mode_counts[line].values()),
                  'gtfs_trips_in_period':by_line[line],
                  'rail_trips_in_period':mode_counts[line]['rail'],
                  'bus_trips_in_period':mode_counts[line]['bus'],

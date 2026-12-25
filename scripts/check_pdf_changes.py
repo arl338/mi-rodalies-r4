@@ -8,12 +8,15 @@ import sys
 import urllib.request
 from collections import Counter
 from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1] / "data/reference"
 OBSERVATIONS = ROOT / "pdf_review_observations.json"
 REFERENCES = {
     "r1_official_timetable.json": "pdf_sha256",
+    "r1_christmas_2026_timetable.json": "pdf_sha256",
     "r2_official_timetable.json": "document_sha256",
     "r4_official_timetable.json": "sha256",
     "rl3_official_timetable.json": "pdf_sha256",
@@ -37,19 +40,31 @@ class OfficialRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def load_sources(root=ROOT):
+def load_sources(root=ROOT, today=None):
     # A shared PDF can cover multiple references. A verified hash in one
     # (e.g. RL3) does NOT prove that another reference (RL4) was verified.
+    today = today or datetime.now(ZoneInfo("Europe/Madrid")).date()
+    today_str = today.isoformat()
     sources = {}
+    def add(filename, url, expected):
+        check_url(url)
+        if expected is not None and (not isinstance(expected, str) or not HASH.fullmatch(expected)):
+            raise ValueError(f"Invalid verified SHA-256 in {filename}")
+        sources.setdefault(url, {})[filename] = expected
     for filename, field in REFERENCES.items():
         doc = json.loads((root / filename).read_text(encoding="utf8"))
-        entries = [(doc["source"], doc[field])] if field else [
-            (url, None) for url in set(doc["sources"].values())]
-        for url, expected in entries:
-            check_url(url)
-            if field and (not isinstance(expected, str) or not HASH.fullmatch(expected)):
-                raise ValueError(f"Invalid verified SHA-256 in {filename}")
-            sources.setdefault(url, {})[filename] = expected
+        # Dated Christmas R1 PDF: once expired, the ordinary source remains
+        # monitored; avoid technical failures on withdrawn seasonal links.
+        if filename == "r1_christmas_2026_timetable.json" and not doc["valid_from"] <= today_str <= doc["valid_until"]:
+            continue
+        if field:
+            add(filename, doc["source"], doc[field])
+        else:
+            for url in set(doc["sources"].values()):
+                add(filename, url, None)
+        for i, seasonal in enumerate(doc.get("seasonal_sources", [])):
+            if seasonal["valid_from"] <= today_str <= seasonal["valid_until"]:
+                add(filename + f"#seasonal_subset_{i+1}", seasonal["source"], seasonal["pdf_sha256"])
     return sources
 
 

@@ -130,6 +130,13 @@ function direct(trains,from,to,start,end){const found=[];
  * programmed arrival can be treated as a duplicate. Nearby trains at +1 min
  * must stay visible: omission is worse than an occasional duplicate.
  */
+function r2Family(line){return line==='R2'||line==='R2N'||line==='R2S';}
+function r2Branch(line){return line==='R2N'||line==='R2S';}
+// A generic R2 fallback may be relevant on a verified branch station pair,
+// but is never silently relabelled as Nord/Sud.
+function eligibleLine(serviceLine, selectedLine){
+ return selectedLine==='ALL'||serviceLine===selectedLine||(r2Branch(selectedLine)&&serviceLine==='R2');
+}
 function mergeSupplementalJourneys(official,alternative){
  const merged=[...official];
  for(const journey of alternative){
@@ -137,7 +144,7 @@ function mergeSupplementalJourneys(official,alternative){
      journey.legs[0].t.src!=='trenalia-schedule-only')continue;
   const leg=journey.legs[0];
   const duplicate=merged.some(j=>j.kind==='direct'&&j.legs.length===1&&
-   j.legs[0].t.l===leg.t.l&&j.legs[0].from===leg.from&&j.legs[0].to===leg.to&&
+   (j.legs[0].t.l===leg.t.l||(leg.t.l==='R2'&&r2Branch(j.legs[0].t.l)&&j.legs[0].t.r2_branch_source&&(!leg.t.candidate_number||!j.legs[0].t.n||String(Number(leg.t.candidate_number))===String(Number(j.legs[0].t.n)))))&&j.legs[0].from===leg.from&&j.legs[0].to===leg.to&&
    Math.abs(j.depart-journey.depart)<=30&&Math.abs(j.arrive-journey.arrive)<=60);
   if(!duplicate)merged.push(journey);
  }
@@ -187,6 +194,11 @@ function transfers(trains,from,to,start,end,limit=32,excludeLeg=()=>false){
 function normalizeTrenaliaTimetable(payload,from,to,day,requestedLine){
  if(!payload||payload.date!==day||!Array.isArray(payload.trains))return [];
  if(!/^[0-9]{5}$/.test(String(from))||!/^[0-9]{5}$/.test(String(to))||from===to)return [];
+ // Verify returned station identifiers when the provider supplies them;
+ // do not assign their times to a different requested station pair.
+ const endpointMatches=(record,code)=>record===undefined||
+  (record&&/^\d{1,5}$/.test(String(record.code))&&String(record.code).padStart(5,'0')===String(code));
+ if(!endpointMatches(payload.from,from)||!endpointMatches(payload.to,to))return [];
  const total=payload.total;
  if(total!==undefined&&(!Number.isInteger(total)||total<payload.trains.length))return [];
  const chosen=String(requestedLine||'');
@@ -197,7 +209,7 @@ function normalizeTrenaliaTimetable(payload,from,to,day,requestedLine){
   const label=String(r.product||'');
   const match=/^Cercan[ií]as\s+(R2N|R2S|RG1|RT1|RT2|RL3|RL4|R1[134567]|R[123478])$/i.exec(label);
   if(!match)continue;
-  const lid=line(match[1]);if(!lid||chosen!=='ALL'&&lid!==chosen)continue;
+  const lid=line(match[1]);if(!lid||!eligibleLine(lid,chosen))continue;
   const startMs=n(r.depMs),endMs=n(r.arrMs);
   if(startMs===null||endMs===null||!Number.isSafeInteger(startMs)||!Number.isSafeInteger(endMs))continue;
   const dep=Math.floor(startMs/1000),arr=Math.floor(endMs/1000);
@@ -211,7 +223,7 @@ function normalizeTrenaliaTimetable(payload,from,to,day,requestedLine){
   const id='trenalia:'+lid+':'+from+':'+to+':'+day+':'+dep;
   if(seen.has(id))continue;seen.add(id);
   out.push({id,n:'',l:lid,day,src:'trenalia-schedule-only',
-    dest:to,mode:'unknown',s:[[from,dep,dep],[to,arr,arr]],intermediate_stop_count:r.stops});
+    dest:to,mode:'unknown',r2_branch_unconfirmed:r2Branch(chosen)&&lid==='R2',candidate_number:number(r.cercNum),s:[[from,dep,dep],[to,arr,arr]],intermediate_stop_count:r.stops});
  }
  return out.sort((a,b)=>a.s[0][2]-b.s[0][2]);
 }
@@ -318,7 +330,7 @@ function matchExact(leg,item){
  const t=leg.t;
  if(t.mode==='bus'||t.mode==='unknown')return false;
  if(anonymousSchedule(t))return !!(item.linkedScheduleKey&&item.linkedScheduleKey===t.id+'|'+leg.from+'|'+leg.depart);
- if(item.line&&item.line!==t.l)return false;
+ if(item.line&&item.line!==t.l&&!(r2Branch(t.l)&&t.gtfs_label==='R2'&&item.line==='R2'&&item.trip&&serviceIds(t).includes(String(item.trip))))return false;
  if(item.day&&t.day&&item.day!==t.day)return false;
  if(item.station&&item.station!==leg.from)return false;
  if(item.number&&t.n&&String(Number(item.number))!==String(Number(t.n)))return false;
@@ -333,7 +345,7 @@ function matchPosition(leg,item){
  if(item.stale||item.age===null||item.age<0||item.age>90)return false;
  if(item.category==='ld'||item.category==='long_distance')return false;
  if(item.day&&t.day&&item.day!==t.day)return false;
- if(item.line&&item.line!==t.l)return false;
+ if(item.line&&item.line!==t.l&&!(r2Branch(t.l)&&t.gtfs_label==='R2'&&item.line==='R2'&&item.trip&&serviceIds(t).includes(String(item.trip))))return false;
  if(item.number&&t.n&&String(Number(item.number))!==String(Number(t.n)))return false;
  return !!(item.trip&&serviceIds(t).includes(String(item.trip)));
 }
@@ -545,5 +557,5 @@ function cancelledChristmasLeg(leg){
    leg.to===id&&Math.abs(leg.arrive-arr)<=120));
 }
 
-return {LINES,serviceMode,journeyMode,cancelledChristmasLeg,suspendedR7Leg,r7SuspensionNotice,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
+return {LINES,serviceMode,journeyMode,eligibleLine,cancelledChristmasLeg,suspendedR7Leg,r7SuspensionNotice,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
 });

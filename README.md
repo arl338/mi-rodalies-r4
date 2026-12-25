@@ -1,4 +1,4 @@
-# Mi Rodalies Catalunya · V2.1.0
+# Mi Rodalies Catalunya · V2.3.3
 
 PWA gratuita para consultar horarios **programados** Renfe GTFS y contrastar observaciones operativas a través de Valfiguer y RadarDeTrenes. No confirma que un tren esté circulando.
 
@@ -62,3 +62,11 @@ Aquesta versió incorpora al catàleg els **16 serveis RL3** del [PDF oficial de
 Les ETA continuen sent conservadores: per vincular una observació a un servei PDF, cal número, estació, línia i sentit coherent. Quan falta aquesta evidència, la sortida es manté com a **«Solo horario»**. Les alteracions, els dies festius i les vagues poden modificar els serveis efectius.
 
 **Prova:** reconstrucció real amb GTFS auditat i Chromium Android amb les dues API externes simulades fora de servei: la consulta exacta d'Anglesola mostra **15:58 i 19:31** com a horari programat. La cobertura de la RL4 continua pendent de revisió específica, sense extreure conclusions de la RL3.
+
+
+## V2.3.3 — corrections P0, 25/12/2026
+
+- GTFS route IDs normalized; route_type 2=rail, 3=bus, unknown explicit. Replacement buses keep their timetable but never receive railway live evidence. Per-line mode counts are audited.
+- R2 Nord/Sud recovered only by matching every published ordered station/time cell in the dated 22/12–06/01 official PDF to a unique rail GTFS trip (arrival or departure within 120s). Original identity and GTFS clocks retained; ambiguous or out-of-period rows keep generic R2.
+- Shared official holiday templates for 1 and 6 January; dated Christmas R1 source and documented Dec25 exceptions; four exact R11 holiday rows; R7 bus suspension through Jan6. No assumed exact Dec31/Jan1 early/late suppression.
+- All time data are planned. For holiday exceptional first/last trains or unclassified branch, consult operator/date-specific planner.

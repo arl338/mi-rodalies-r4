@@ -39,9 +39,11 @@ class PdfMonitor(unittest.TestCase):
         self.assertEqual(exit_status([{'status':'UNCHANGED'}, {'status':'KNOWN_REVIEW_PENDING'}]), 0)
 
     def test_real_config_and_source_allowlist(self):
-        sources = load_sources()
+        from datetime import date
+        sources = load_sources(today=date(2026,12,25))
         observed = load_observations()
-        self.assertEqual(len(sources), 11)
+        self.assertEqual(len(sources), 13)
+        self.assertEqual(len(load_sources(today=date(2027,1,7))),11)
         self.assertTrue(set(observed) <= set(sources))
         shared = next(v for k,v in sources.items() if k.endswith('RL3RL4.pdf'))
         self.assertIsNone(shared['additional_official_timetables.json'])
