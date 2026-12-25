@@ -312,6 +312,21 @@ def in_catalonia(stop):
     except (TypeError,ValueError):return True # only allowed when service itself is verified
     return 40.45<=lat<=42.90 and 0.05<=lon<=3.55
 
+# Two cross-border termini explicitly belong to the commercial network.
+# Exact GTFS/ADIF identifiers and normalized names, never a broad geography bypass.
+VERIFIED_BORDER_STATIONS = {
+    "77310": ("R3", "la tor de querol enveig"),
+    "79316": ("R11", "cerbere"),
+}
+
+def verified_border_station(code, stop, line=None):
+    ref = VERIFIED_BORDER_STATIONS.get(str(code))
+    return bool(ref and norm(stop.get("stop_name")) == ref[1]
+                and (line is None or line == ref[0]))
+
+def valid_line_stop(code, stop, line):
+    return in_catalonia(stop) or verified_border_station(code, stop, line)
+
 def number(trip):
     short=str(trip.get('trip_short_name') or '').strip()
     if re.fullmatch(r'\d{3,6}',short):return short
@@ -493,7 +508,7 @@ def parse_archive(raw,source,dates):
                 sid=r.get('stop_id')
                 if sid not in stop_index:continue
                 code,stop=canonical(sid)
-                if not in_catalonia(stop):continue
+                if not valid_line_stop(code,stop,all_recognized[tid]):continue
                 if code not in catalog_candidates:
                     catalog_candidates[code]={'name':stop.get('stop_name','').strip(),'lat':stop.get('stop_lat',''),'lon':stop.get('stop_lon',''),'lines':set()}
                 catalog_candidates[code]['lines'].add(all_recognized[tid])
@@ -544,6 +559,65 @@ def dedupe(records):
         if not old or len(stops)>len(old['s']) or (len(stops)==len(old['s']) and r['id']>old['id']):unique[key]=r
     return list(unique.values())
 
+def reconcile_rl4_fragments(records, reference):
+    """Preserve both raw fragments of an exactly corroborated RL4 service.
+    Do not merge on train number alone: require unique same-day typed rail
+    pieces, exact shared call, full printed station sequence and every clock.
+    No times are created or interpolated. Unmatched records remain intact.
+    """
+    refs = defaultdict(list)
+    for row in reference.get("services", []):
+        if row.get("line") == "RL4":
+            refs[row.get("train_number")].append(row)
+    by_day_number = defaultdict(list)
+    for r in records:
+        if r.get("l") == "RL4" and r.get("mode") == "rail":
+            by_day_number[(r["day"],r["n"])].append(r)
+    proposals = defaultdict(list)
+    for frag in records:
+        if not (frag.get("l") == "R4" and frag.get("mode") == "rail"
+                and len(frag.get("s", [])) == 2
+                and [x[0] for x in frag["s"]] == ["78600", "78506"]):
+            continue
+        targets = by_day_number[(frag["day"],frag["n"])]
+        if len(targets) != 1:
+            continue
+        target = targets[0]
+        if frag["src"] != target["src"] or frag["s"][-1] != target["s"][0]:
+            continue
+        merged = frag["s"][:-1] + target["s"]
+        if len({x[0] for x in merged}) != len(merged):
+            continue
+        day = date.fromisoformat(frag["day"])
+        template = weekend_template(day)
+        proof = []
+        for row in refs[frag["n"]]:
+            if row["calendar"] not in (template, "daily"):
+                continue
+            if [x[0] for x in merged] != [p[0] for p in row["stops"]]:
+                continue
+            # Departure minutes must equal printed cells; require same
+            # civil service day. Source timestamps remain byte-for-byte.
+            if all(datetime.fromtimestamp(call[2],TZ).date()==day and
+                   datetime.fromtimestamp(call[2],TZ).hour*60+datetime.fromtimestamp(call[2],TZ).minute==p[1]
+                   for call,p in zip(merged,row["stops"])):
+                proof.append(row)
+        if len(proof)==1:
+            proposals[id(target)].append((frag,target,merged))
+    consumed=set(); joins=0
+    for candidates in proposals.values():
+        if len(candidates)!=1:
+            continue
+        frag,target,merged=candidates[0]
+        # Audit provenance only, never promote the R4 ID to RL4 live evidence.
+        target["s"]=merged
+        target["stations"]={**frag["stations"],**target["stations"]}
+        target["rl4_fragment_proof"]={"source_fragment_id":frag["id"], "source_fragment_line":"R4",
+            "source":"https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/RL3RL4.pdf",
+            "proof":"unique_same_number_service_day_exact_shared_call_all_printed_cells"}
+        consumed.add(id(frag));joins+=1
+    return [r for r in records if id(r) not in consumed], joins
+
 def build(cer,md,output,days,base=None):
     base=base or datetime.now(TZ).date()
     # Include the previous service day for GTFS trips with 24:xx–29:xx times.
@@ -568,7 +642,7 @@ def build(cer,md,output,days,base=None):
                     parent=raw_stops.get(str(raw_stop.get('parent_station')))
                     st=parent or raw_stop
                     code=stop_key(st.get('stop_id'))
-                    if not re.fullmatch(r'\d{5}',code) or not in_catalonia(st):
+                    if not re.fullmatch(r'\d{5}',code) or not (in_catalonia(st) or verified_border_station(code,st)):
                         continue
                     if code not in all_stop_candidates:
                         try:
@@ -594,41 +668,12 @@ def build(cer,md,output,days,base=None):
                          'viajes reconocidos, calendario, paradas y errores de parseo. ' +
                          'No se publican datos ficticios.')
     rows=dedupe(results)
-    # Renfe's legacy GTFS may label the initial Manresa-Rajadell segment
-    # of an official RL4 service as R4 (e.g. 33521). Require BOTH exact
-    # stop/time cells and the commercial train number from the official
-    # RL4 publication before suppressing the incorrectly labelled R4
-    # fragment. The full official RL4 journey is imported below.
-    rl4_verified = load_official_supplement()
-    rl4_rows = defaultdict(list)
-    for item in rl4_verified["services"]:
-        if item["line"] == "RL4":
-            rl4_rows[item["train_number"]].append(item)
-    filtered = []
-    corrected_rl4_fragments = 0
-    for train in rows:
-        mismatch = False
-        if (train["l"] == "R4" and train.get("mode") == "rail" and len(train["s"]) == 2
-                and train.get("n") in rl4_rows):
-            service_day = date.fromisoformat(train["day"])
-            calendar = weekend_template(service_day)
-            actual = [(stop[0], datetime.fromtimestamp(stop[2], TZ).hour * 60
-                       + datetime.fromtimestamp(stop[2], TZ).minute) for stop in train["s"]]
-            for official in rl4_rows[train["n"]]:
-                if official["calendar"] not in (calendar, "daily"):
-                    continue
-                expected = dict(official["stops"])
-                if all(code in expected and minute == expected[code]
-                       for code, minute in actual):
-                    mismatch = True
-                    corrected_rl4_fragments += 1
-                    break
-        if not mismatch:
-            filtered.append(train)
-    rows = filtered
-    if corrected_rl4_fragments:
-        print("CORRECCION ETIQUETADO GTFS: excluidos", corrected_rl4_fragments,
-              "fragmentos RL4 rotulados R4; recorrido RL4 oficial importado", flush=True)
+    # Renfe currently splits the first two RL4 calls into an R4-labelled
+    # fragment. Do not discard either call: join a uniquely concordant pair
+    # only when the reviewed official full row proves every call.
+    rows, rl4_joined = reconcile_rl4_fragments(rows, load_official_supplement())
+    if rl4_joined:
+        print("RL4: fragmentos R4 unidos con recorrido RL4 completo y prueba PDF:", rl4_joined, flush=True)
     stations={};by_day=defaultdict(list);by_line=Counter()
     for code,stop in static_catalog.items():
         stations[code]={'id':code,'name':stop['name'] or code,'lat':float(stop['lat']) if stop['lat'] else None,'lon':float(stop['lon']) if stop['lon'] else None,'lines':set(stop['lines'])}

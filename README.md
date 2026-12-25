@@ -1,4 +1,4 @@
-# Mi Rodalies Catalunya · V2.3.4
+# Mi Rodalies Catalunya · V2.3.5
 
 PWA gratuita para consultar horarios **programados** Renfe GTFS y contrastar observaciones operativas a través de Valfiguer y RadarDeTrenes. No confirma que un tren esté circulando.
 
@@ -89,3 +89,11 @@ node tests/test_reliability.cjs
 node tests/test_realtime_evidence.cjs
 node tests/test_alert_freshness.cjs
 ```
+
+
+## V2.3.5 — Correcciones de cierre, 25/12/2026
+
+- **RL4**: Renfe publica Manresa–Rajadell con etiqueta R4 y la continuación RL4 con el mismo número. Solo se unen franjas del mismo día, modo ferroviario, número y parada común exacta, cuando toda la secuencia y horas de salida coinciden con la fila del PDF oficial RL3/RL4. Se conserva el identificador original RL4, las horas GTFS y el identificador del fragmento como evidencia documental (no como identificador alternativo de circulación). Se recuperaron 61 llamadas de Manresa en el lote auditado.
+- **R3 y R11**: los terminales fronterizos La Tor de Querol–Enveig (77310, R3) y Cerbère (79316, R11) se aceptan mediante correspondencias exactas de código/nombre/línea. La regla de exclusión geográfica se conserva para el resto. Se recuperaron 123 y 77 llamadas GTFS, respectivamente.
+- Contraste local frente al lote 58ff01d43b9d4780edf4: 18.277 servicios programados, 19 líneas, 203 estaciones, 261 llamadas recuperadas y ninguna llamada anterior perdida. La cobertura de inventario pasó de 4.289 a 4.317 de 5.292 combinaciones línea-estación-fecha; es cobertura, no puntualidad. El 28/12/2026 Manresa–Lleida vuelve a mostrar 5 servicios; los trayectos habituales R4 no cambian.
+- Pruebas de regresión: uniones ambiguas, fechas/números/modos incompatibles, diferenciales de tiempo y estaciones fronterizas fuera de la lista explícita nunca se completan por inferencia.

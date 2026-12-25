@@ -115,8 +115,8 @@ const scheduleLabels=Object.freeze({
 });
 function scheduleEvidence(j){
  const st=j.scheduleContrast?.status||'unavailable';
- const officialProof=j.legs.every(l=>l.t.r2_branch_source||Array.isArray(l.t.official_pdf_matches)&&l.t.official_pdf_matches.length>0);
- const proofCount=j.legs.filter(l=>l.t.r2_branch_source||Array.isArray(l.t.official_pdf_matches)&&l.t.official_pdf_matches.length>0).length;
+ const officialProof=j.legs.every(l=>l.t.r2_branch_source||l.t.rl4_fragment_proof||Array.isArray(l.t.official_pdf_matches)&&l.t.official_pdf_matches.length>0);
+ const proofCount=j.legs.filter(l=>l.t.r2_branch_source||l.t.rl4_fragment_proof||Array.isArray(l.t.official_pdf_matches)&&l.t.official_pdf_matches.length>0).length;
  return {status:st,label:scheduleLabels[st]||scheduleLabels.unavailable,problem:['discrepant_times','identity_conflict','ambiguous'].includes(st),officialProof,proofCount};
 }
 function validQuality(data,catalog){

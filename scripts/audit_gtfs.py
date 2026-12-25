@@ -81,7 +81,7 @@ def analyze(raw,days=14):
                 sid=row.get('stop_id');stop=stops.get(sid)
                 if not stop:discarded['unknown_stop']+=1;continue
                 if stop.get('parent_station') in stops:stop=stops[stop['parent_station']]
-                if not B.in_catalonia(stop):discarded['outside_catalonia']+=1;continue
+                if not B.valid_line_stop(B.stop_key(stop.get('stop_id')),stop,selected[tid][0]):discarded['outside_catalonia']+=1;continue
                 if B.hms(row.get('arrival_time')) is None and B.hms(row.get('departure_time')) is None:
                     discarded['invalid_time']+=1;continue
                 try:int(row.get('stop_sequence') or 0)
