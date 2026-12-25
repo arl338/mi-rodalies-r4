@@ -6,7 +6,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT=Path(__file__).resolve().parents[1]
 DAY='2026-12-28'
@@ -54,7 +54,7 @@ def run():
     return fulfill({'generated_ts':NOW,'trains':[]})
    page.route('**/*',respond)
    page.goto('https://rodalies.test/',wait_until='domcontentloaded')
-   page.wait_for_function("document.querySelectorAll('#results .train-card').length === 2",timeout=20000)
+   expect(page.locator("#results .train-card")).to_have_count(2,timeout=20000)
    assert page.locator('#results .train-card').count()==2
    assert 'Horario contrastado' in page.locator('#results .train-card').nth(0).inner_text()
    assert '08:04' in page.locator('#results .train-card').nth(0).inner_text()
@@ -62,9 +62,9 @@ def run():
    assert '08:20' in page.locator('#results .train-card').nth(1).inner_text()
    assert 'Cancelado' not in page.locator('#results .train-card').nth(1).inner_text()
    page.locator('#quality-panel summary').first.click()
-   page.wait_for_function("document.querySelector('#quality-content').textContent.includes('2/2 estaciones')",timeout=10000)
+   expect(page.locator("#quality-content")).to_contain_text("2/2 estaciones",timeout=10000)
    assert 'Terrassa Est: 2 salidas' in page.locator('#quality-content').inner_text()
-   assert page.evaluate('document.documentElement.scrollWidth')<=width+2,width
+   assert page.locator('html').evaluate('(element) => element.scrollWidth')<=width+2,width
    assert not errors,errors
    print('PASS',width,'px: exact and discrepant schedules, real ETA, stale cancel refused, batch coverage')
    page.close()

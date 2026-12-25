@@ -105,14 +105,30 @@ jobs:
         if: steps.freshness.outputs.refresh == 'true'
         shell: bash
         run: |
-          # Evitar consultas repetidas a terceros en cada push de código. La
-          # primera ejecución programada válida de cada día obtiene la muestra.
+          # No sustituir una muestra ya obtenida por una comparación offline
+          # en pushes del mismo lote; consultar terceros una vez por lote/día.
           TODAY=$(python -c 'import json; print(json.load(open("data/v2/catalog.json"))["coverage_start"])')
-          args=(--data-dir data/v2 --date "$TODAY" --out data/v2/schedule_comparison.json)
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ ! -f /tmp/rodalies-previous-quality.json ]; then
-            args+=(--fetch-trenalia)
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && python - <<'PY'
+          import json,sys
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          try:
+              cat=json.loads(Path("data/v2/catalog.json").read_text())
+              sample=json.loads(Path("data/v2/schedule_comparison.json").read_text())
+              valid=(sample.get("schema")==1 and sample.get("batch_id")==cat["batch_id"]
+                    and sample.get("date")==cat["coverage_start"]
+                    and sample.get("external_fetch_attempted") is True
+                    and datetime.fromisoformat(sample["checked_at"]).astimezone(ZoneInfo("Europe/Madrid")).date().isoformat()==cat["coverage_start"])
+          except (ValueError,KeyError,TypeError,OSError):
+              valid=False
+          sys.exit(0 if valid else 1)
+          PY
+          then
+            echo "Conservada la muestra externa del mismo lote y fecha."
+          else
+            python scripts/compare_schedule_sources.py --data-dir data/v2 --date "$TODAY" --out data/v2/schedule_comparison.json --fetch-trenalia
           fi
-          python scripts/compare_schedule_sources.py "${args[@]}"
       - name: Capturar diagnóstico de fuentes oficiales de tiempo real
         if: steps.freshness.outputs.refresh == 'true'
         run: python scripts/snapshot_realtime.py --output data/v2/realtime.json --data-dir data/v2
