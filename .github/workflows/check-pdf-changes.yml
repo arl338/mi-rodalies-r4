@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - 'scripts/check_pdf_changes.py'
+      - 'tests/test_check_pdf_changes.py'
+      - 'data/reference/pdf_review_observations.json'
       - '.github/workflows/check-pdf-changes.yml'
 permissions:
   contents: read
@@ -19,4 +21,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m py_compile scripts/check_pdf_changes.py
-      - run: python scripts/check_pdf_changes.py
+      - run: python -m unittest discover -s tests -p test_check_pdf_changes.py -v
+      - name: Compare verified and observed PDF fingerprints
+        run: python scripts/check_pdf_changes.py
+      - name: Preserve audit report, including pending and failed reviews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-pdf-monitor
+          path: pdf-monitor-report.json
+          if-no-files-found: warn
+          retention-days: 7

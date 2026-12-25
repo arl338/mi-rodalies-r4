@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "note": "Observed official PDFs downloaded and opened on 2026-12-25. This ledger records known review work, not validated timetable hashes, validity dates, or approval to import. Verified references remain unchanged. A new hash raises a fresh review alert.",
+  "sources": {
+    "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R1.pdf": {
+      "observed_on": "2026-12-25",
+      "observed_sha256": "1f2506688d053ef696a80b43ac7fee82dc21042c8e917aca6958738f96829876",
+      "review_status": "pending",
+      "review_note": "4 pages extracted; 321 identical service sequences, 7 old absent and 6 new/modified (327 versus 328). GTFS cross-check partial: only one of six new sequences matched every observed cell. Candidate not applied; timetable reconciliation required."
+    },
+    "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf": {
+      "observed_on": "2026-12-25",
+      "observed_sha256": "af4bca7bc8901f1531f00b4eb44b1f5a0ef5c9526651d0ca1e9a63bcdba1950d",
+      "review_status": "pending",
+      "review_note": "11/12 existing numbered service time sequences matched; weekday 15918 shows Portbou 17:52 instead of 17:51. Station/calendar review and correction pending."
+    },
+    "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf": {
+      "observed_on": "2026-12-25",
+      "observed_sha256": "63cc9fbdbbf3b864bc2756243f43a78ea10370fc5266dcc32c8a28b2ff2eaf7a",
+      "review_status": "pending",
+      "review_note": "New hash since 25 November. The road-replacement layout and split numbered rows require station/leg/calendar reconciliation; R13 sequences not automatically accepted. R14 15051 time sequence matched."
+    },
+    "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf": {
+      "observed_on": "2026-12-25",
+      "observed_sha256": "eb2395f2faf1ae0b21a3185f20f0dca8b16e859fbcfb7e387136da8759745444",
+      "review_status": "pending",
+      "review_note": "14/14 existing numbered service time sequences found; complete station mapping and service calendar/footnotes not independently validated."
+    },
+    "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R16.pdf": {
+      "observed_on": "2026-12-25",
+      "observed_sha256": "f9c78102c50532bff65cf20e1d4bf1db46fbf150657ba5ca351c71d907586c83",
+      "review_status": "pending",
+      "review_note": "8/8 existing numbered service time sequences found; complete station mapping and service calendar/footnotes not independently validated."
+    },
+    "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf": {
+      "observed_on": "2026-12-25",
+      "observed_sha256": "8d2e48e8cb081779bffd42b99328f480ea4524ccdf5f1b84c34632a1261c5677",
+      "review_status": "pending",
+      "review_note": "6/6 existing R17 numbered time sequences found; full station and calendar exceptions not independently validated."
+    },
+    "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/RG1.pdf": {
+      "observed_on": "2026-12-25",
+      "observed_sha256": "335b5d62e0d8d80ee931465f637eff166ff4bbaff953c64c123cd92da6cc55f9",
+      "review_status": "pending",
+      "review_note": "17/17 existing numbered service time sequences found; full station and calendar exceptions not independently validated."
+    },
+    "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/RT1RT2.pdf": {
+      "observed_on": "2026-12-25",
+      "observed_sha256": "34aa2cc379e0b9cbca3c3807aab0aceda6eb32580e8fa2dd3ea5a41553965f09",
+      "review_status": "pending",
+      "review_note": "10/10 RT1 and 16/16 RT2 existing numbered service time sequences found; full station/calendar mapping still pending."
+    },
+    "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/RL3RL4.pdf": {
+      "observed_on": "2026-12-25",
+      "observed_sha256": "9128943cecf9cf5d5ac8c5b1a45a3df452f55735692d42b98b2a8db5badfc3ef",
+      "review_status": "pending",
+      "review_note": "RL3 verified hash matches; separate RL4 reference requires review (15/16 numbered sequences matched; weekend 33528 sequence appears under 33518, not verified as same service)."
+    }
+  }
+}

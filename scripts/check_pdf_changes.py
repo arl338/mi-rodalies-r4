@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Detect changes to verified PDF sources without importing unverified times."""
+"""Monitor official PDF revisions; never promote an observed hash to verified."""
 import hashlib
 import json
+import os
+import re
+import sys
 import urllib.request
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1] / "data/reference"
+OBSERVATIONS = ROOT / "pdf_review_observations.json"
 REFERENCES = {
     "r1_official_timetable.json": "pdf_sha256",
     "r2_official_timetable.json": "document_sha256",
@@ -15,39 +20,138 @@ REFERENCES = {
     "additional_official_timetables.json": None,
     "official_regional_verified.json": None,
 }
+HASH = re.compile(r"[0-9a-f]{64}")
+HOST = "rodalies.gencat.cat"
 
-def main():
+
+def check_url(url):
+    parsed = urlparse(url)
+    if (parsed.scheme != "https" or parsed.hostname != HOST
+            or parsed.username or parsed.password or parsed.port not in (None, 443)):
+        raise ValueError("Unexpected official source URL")
+
+
+class OfficialRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def load_sources(root=ROOT):
+    # A shared PDF can cover multiple references. A verified hash in one
+    # (e.g. RL3) does NOT prove that another reference (RL4) was verified.
     sources = {}
     for filename, field in REFERENCES.items():
-        doc = json.loads((ROOT / filename).read_text(encoding="utf8"))
-        urls = [doc["source"]] if field else doc["sources"].values()
-        for url in urls:
-            expected = doc[field] if field else None
-            if url not in sources or expected:
-                sources[url] = expected
-    issues = []
-    for url, expected in sorted(sources.items()):
+        doc = json.loads((root / filename).read_text(encoding="utf8"))
+        entries = [(doc["source"], doc[field])] if field else [
+            (url, None) for url in set(doc["sources"].values())]
+        for url, expected in entries:
+            check_url(url)
+            if field and (not isinstance(expected, str) or not HASH.fullmatch(expected)):
+                raise ValueError(f"Invalid verified SHA-256 in {filename}")
+            sources.setdefault(url, {})[filename] = expected
+    return sources
+
+
+def load_observations(path=OBSERVATIONS):
+    doc = json.loads(path.read_text(encoding="utf8"))
+    if doc.get("schema") != 1:
+        raise ValueError("Invalid PDF observations schema")
+    for url, entry in doc["sources"].items():
+        check_url(url)
+        if (not HASH.fullmatch(entry["observed_sha256"])
+                or entry.get("review_status") != "pending"
+                or not entry.get("review_note") or not entry.get("observed_on")):
+            raise ValueError("Invalid pending PDF observation")
+    return doc["sources"]
+
+
+def fetch_hash(url):
+    check_url(url)
+    req = urllib.request.Request(url, headers={"User-Agent": "MiRodalies PDF audit"})
+    opener = urllib.request.build_opener(OfficialRedirect)
+    with opener.open(req, timeout=30) as response:
+        check_url(response.geturl())
+        raw = response.read(15_000_001)
+    if len(raw) > 15_000_000 or not raw.startswith(b"%PDF") or b"%%EOF" not in raw[-4096:]:
+        raise ValueError("Invalid, truncated or oversized PDF")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def classify(actual, refs, observation):
+    pending = {name: expected for name, expected in refs.items() if expected != actual}
+    if not pending:
+        return "UNCHANGED", []
+    if observation and actual == observation["observed_sha256"]:
+        return "KNOWN_REVIEW_PENDING", sorted(pending)
+    if observation:
+        return "NEW_REVISION", sorted(pending)
+    if any(expected and expected != actual for expected in pending.values()):
+        return "NEW_REVISION", sorted(pending)
+    return "NO_VERIFIED_BASELINE", sorted(pending)
+
+
+def scan(sources, observations, fetch=fetch_hash):
+    results = []
+    for url, refs in sorted(sources.items()):
         try:
-            parsed = urlparse(url)
-            if parsed.scheme != "https" or parsed.hostname != "rodalies.gencat.cat":
-                raise ValueError("Unexpected source host")
-            req = urllib.request.Request(url, headers={"User-Agent": "MiRodalies PDF audit"})
-            with urllib.request.urlopen(req, timeout=30) as response:
-                if urlparse(response.geturl()).hostname != "rodalies.gencat.cat":
-                    raise ValueError("Unexpected redirect host")
-                raw = response.read(15_000_001)
-            if len(raw) > 15_000_000 or not raw.startswith(b"%PDF"):
-                raise ValueError("Invalid or oversized PDF")
-            actual = hashlib.sha256(raw).hexdigest()
-            status = "UNCHANGED" if actual == expected else "CHANGED" if expected else "NO_VERIFIED_BASELINE"
-            print(status, url, actual, flush=True)
-            if status != "UNCHANGED":
-                issues.append((status, url))
+            actual = fetch(url)
+            status, pending = classify(actual, refs, observations.get(url))
+            row = {"url": url, "status": status, "actual_sha256": actual,
+                   "verified_sha256_by_reference": refs, "pending_references": pending}
+            if url in observations:
+                row["last_observed_sha256"] = observations[url]["observed_sha256"]
+                row["observed_on"] = observations[url].get("observed_on")
+                row["review_note"] = observations[url]["review_note"]
         except (OSError, ValueError) as exc:
-            print("UNAVAILABLE", url, str(exc), flush=True)
-            issues.append(("UNAVAILABLE", url))
-    if issues:
-        raise SystemExit("PDF review required: " + str(len(issues)) + " sources")
+            row = {"url": url, "status": "UNAVAILABLE", "error": str(exc)}
+        results.append(row)
+    return results
+
+
+def exit_status(results):
+    statuses = {row["status"] for row in results}
+    if "UNAVAILABLE" in statuses:
+        return 1  # technical failure
+    if statuses & {"NEW_REVISION", "NO_VERIFIED_BASELINE"}:
+        return 2  # actionable new review, not a technical failure
+    return 0  # previously documented pending reviews still visible
+
+
+def report(results, output, summary=None):
+    counts = dict(Counter(row["status"] for row in results))
+    output.write_text(json.dumps({"schema": 1, "counts": counts, "sources": results},
+                                 ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    lines = ["## Official PDF monitoring", "",
+             "Observed hashes do not validate or update the timetable.", "",
+             "| PDF | Status | Pending review |", "| --- | --- | --- |"]
+    for row in results:
+        status = row["status"]
+        name = row["url"].rsplit("/", 1)[-1]
+        print(status, row["url"], row.get("actual_sha256", row.get("error", "")), flush=True)
+        if status != "UNCHANGED":
+            level = "error" if status == "UNAVAILABLE" else "warning"
+            print(f"::{level}::{status}: {name}", flush=True)
+        pending = ", ".join(row.get("pending_references", []))
+        lines.append(f"| {name} | {status} | {pending} |")
+    lines.extend(["", f"Summary: {counts}", ""])
+    print("PDF monitor summary:", counts, flush=True)
+    if summary:
+        with summary.open("a", encoding="utf8") as handle:
+            handle.write("\n".join(lines))
+
+
+def main():
+    results = scan(load_sources(), load_observations())
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    report(results, Path("pdf-monitor-report.json"), Path(summary) if summary else None)
+    code = exit_status(results)
+    if code == 1:
+        print("PDF monitor technical failure: unavailable or invalid source", file=sys.stderr)
+    elif code == 2:
+        print("PDF monitor new revision/baseline: review required", file=sys.stderr)
+    return code
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
