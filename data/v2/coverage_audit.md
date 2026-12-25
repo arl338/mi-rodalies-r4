@@ -1,7 +1,7 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-12-25T19:58:27.429354+01:00  
-**Lote:** \`58ff01d43b9d4780edf4\`  
+**Generado:** 2026-12-25T20:31:40.611055+01:00  
+**Lote:** \`b49c243e370e5833e37f\`  
 **Días publicados:** 15; 2026-12-24 a 2027-01-07  
 **Instancias de tren:** 18277
 
@@ -14,7 +14,7 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 | R2 | 14 | 14 | 0 | 381 | 0 | 0 | 0 |
 | R2N | 22 | 22 | 0 | 1005 | 0 | 0 | 0 |
 | R2S | 17 | 17 | 0 | 1865 | 0 | 0 | 0 |
-| R3 | 35 | 28 | 7 | 526 | 6645 | 0 | 3255 |
+| R3 | 35 | 29 | 6 | 526 | 6645 | 0 | 3240 |
 | R4 | 40 | 40 | 0 | 2041 | 8 | 0 | 28 |
 | R7 | 7 | 5 | 2 | 65 | 0 | 0 | 0 |
 | R8 | 9 | 9 | 0 | 481 | 0 | 0 | 0 |
@@ -23,7 +23,7 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 | RT2 | 7 | 2 | 5 | 240 | 0 | 0 | 240 |
 | RL3 | 9 | 9 | 0 | 124 | 0 | 0 | 0 |
 | RL4 | 18 | 16 | 2 | 150 | 0 | 0 | 0 |
-| R11 | 28 | 27 | 1 | 614 | 0 | 0 | 0 |
+| R11 | 28 | 28 | 0 | 614 | 0 | 0 | 0 |
 | R13 | 21 | 21 | 0 | 271 | 336 | 0 | 0 |
 | R14 | 23 | 23 | 0 | 76 | 0 | 0 | 0 |
 | R15 | 20 | 20 | 0 | 530 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 
 **R1**: Cornellà, Molins de Rei, Sant Feliu de Llobregat, Sant Joan Despí
 
-**R3**: Barcelona Arc de Triomf, Barcelona La Sagrera-Meridiana, Barcelona Torre Baró-Vallbona, Barcelona-Plaça de Catalunya, Barcelona-Sants, L'Hospitalet de Llobregat, La Tor de Querol-Enveig
+**R3**: Barcelona Arc de Triomf, Barcelona La Sagrera-Meridiana, Barcelona Torre Baró-Vallbona, Barcelona-Plaça de Catalunya, Barcelona-Sants, L'Hospitalet de Llobregat
 
 **R7**: Barcelona Torre Baró-Vallbona, Barcelona-Fabra i Puig
 
@@ -43,8 +43,6 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 **RT2**: Altafulla-Tamarit, El Vendrell, L'Arboç, Sant Vicenç de Calders, Torredembarra
 
 **RL4**: Sant Vicenç de Castellet, Terrassa Estació del Nord
-
-**R11**: Cerbère
 
 ## Horarios fuera del inventario comercial
 

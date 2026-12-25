@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-25",
-  "batch_id": "58ff01d43b9d4780edf4",
-  "checked_at": "2026-12-25T18:55:52.276566+00:00",
+  "batch_id": "b49c243e370e5833e37f",
+  "checked_at": "2026-12-25T19:32:09.036113+00:00",
   "external_fetch_attempted": true,
   "input_provenance": {
     "reference/additional_official_timetables.json": "c7ddf7d363a292e3b94e545f8e007f050c098969565ae0089c28246f31ea2188",
@@ -18,12 +18,12 @@
     "reference/rl3_official_timetable.json": "b9b95e9c86bb9f66609b1ed813bc076d88c146b13aa4ffaa4929114a54415af2",
     "reference/schedule_comparison_probes.json": "06d65e6c6cbb0b23185105237d814ceab174977173d8e640c337e65e93f1227f",
     "reference/station_aliases.json": "92be95a67d0d3c05af611a6bc95fffdfca9c880c0a496deae916c6a22b47f4ae",
-    "scripts/audit_gtfs.py": "0094dc1b1acbcb6a4c1b46e0c58877c9fdc7ff88d6913616c81a62c49dee28cf",
+    "scripts/audit_gtfs.py": "87176675f810ddb4ac133ce6981ac979c1095587c824cfc67ad6f846a5df06f9",
     "scripts/audit_line_station_coverage.py": "c623014a2352b5857013599f57a2f2d5a1e7cb2b8bc9fb6241ec79e037a8210c",
     "scripts/audit_official_pdfs.py": "deb943ca9c90db1bb2db16adf08f0952207b73bb2ccd5c721a496da0f60c8115",
     "scripts/audit_official_r2_pdf.py": "6050c97dbdc93bc0411ac18ae23dabaca21fd74eee18d4a283cff27e8a7c4427",
     "scripts/build_gtfs.py": "43f63a5d601ef69a99bd8020fd73f4eb8c81a86a9d2e1f03887be554dd20faf1",
-    "scripts/build_network.py": "6e35046c7b119e67eaadfd18a6107086589b729f5fe82821115c0ca6abd2b645",
+    "scripts/build_network.py": "bb6d8609d74b03dcf70a9fac45d9abfe49be5d315614fbce9ec0d14c7fb18d50",
     "scripts/build_quality_report.py": "533927ffd5bc57c585469ba3c200de3d66c0c8d62528e79991cb618269ef993f",
     "scripts/check_daily_refresh.py": "21d030287d92c0fe537fe147d5cf2a08290fe47728e1c2380f4f4b1fc3e4f646",
     "scripts/check_pdf_changes.py": "9e46e90ecebc3a34febe90a03aacfb8d23b49dc3a94180e7e9ccebcf5c6e5663",
@@ -52,9 +52,9 @@
   "summary": {
     "lines": 19,
     "gtfs_trips": 1125,
-    "gtfs_calls": 13204,
+    "gtfs_calls": 13219,
     "official_reference_rows": 421,
-    "official_reference_matched": 379,
+    "official_reference_matched": 382,
     "trenalia_queries": 38,
     "trenalia_status": {
       "compared": 33,
@@ -2882,7 +2882,7 @@
       "line": "R3",
       "gtfs": {
         "trips": 477,
-        "calls": 2552,
+        "calls": 2560,
         "trips_by_mode": {
           "bus": 443,
           "rail": 34
@@ -2914,6 +2914,7 @@
           "77306",
           "77307",
           "77309",
+          "77310",
           "78800",
           "78802"
         ],
@@ -3016,6 +3017,10 @@
             "rail": 10,
             "bus": 3
           },
+          "77310": {
+            "rail": 5,
+            "bus": 3
+          },
           "78800": {
             "bus": 55
           },
@@ -3029,8 +3034,7 @@
           "78801",
           "78804",
           "78805",
-          "78806",
-          "ref:3a176326b5a03797"
+          "78806"
         ],
         "directions": [
           {
@@ -3143,28 +3147,57 @@
             "from": "77102",
             "to": "77309",
             "mode": "rail",
-            "trips": 5,
+            "trips": 2,
             "station_calls": {
-              "77102": 5,
-              "77103": 5,
-              "77104": 5,
-              "77105": 5,
-              "77106": 5,
-              "77107": 5,
-              "77109": 5,
-              "77110": 5,
-              "77111": 5,
-              "77112": 5,
-              "77113": 5,
-              "77114": 5,
-              "77200": 5,
-              "77301": 5,
-              "77303": 5,
-              "77304": 5,
-              "77305": 5,
-              "77306": 5,
-              "77307": 5,
-              "77309": 5
+              "77102": 2,
+              "77103": 2,
+              "77104": 2,
+              "77105": 2,
+              "77106": 2,
+              "77107": 2,
+              "77109": 2,
+              "77110": 2,
+              "77111": 2,
+              "77112": 2,
+              "77113": 2,
+              "77114": 2,
+              "77200": 2,
+              "77301": 2,
+              "77303": 2,
+              "77304": 2,
+              "77305": 2,
+              "77306": 2,
+              "77307": 2,
+              "77309": 2
+            }
+          },
+          {
+            "from": "77102",
+            "to": "77310",
+            "mode": "rail",
+            "trips": 3,
+            "station_calls": {
+              "77102": 3,
+              "77103": 3,
+              "77104": 3,
+              "77105": 3,
+              "77106": 3,
+              "77107": 3,
+              "77109": 3,
+              "77110": 3,
+              "77111": 3,
+              "77112": 3,
+              "77113": 3,
+              "77114": 3,
+              "77200": 3,
+              "77301": 3,
+              "77303": 3,
+              "77304": 3,
+              "77305": 3,
+              "77306": 3,
+              "77307": 3,
+              "77309": 3,
+              "77310": 3
             }
           },
           {
@@ -3326,12 +3359,13 @@
           },
           {
             "from": "77304",
-            "to": "77305",
+            "to": "77310",
             "mode": "bus",
             "trips": 1,
             "station_calls": {
               "77304": 1,
-              "77305": 1
+              "77305": 1,
+              "77310": 1
             }
           },
           {
@@ -3349,36 +3383,66 @@
             "from": "77309",
             "to": "77102",
             "mode": "rail",
-            "trips": 5,
+            "trips": 3,
             "station_calls": {
-              "77309": 5,
-              "77307": 5,
-              "77306": 5,
-              "77305": 5,
-              "77304": 5,
-              "77303": 5,
-              "77301": 5,
-              "77200": 5,
-              "77114": 5,
-              "77113": 5,
-              "77112": 5,
-              "77111": 5,
-              "77110": 5,
-              "77109": 5,
-              "77107": 5,
-              "77106": 5,
-              "77105": 5,
-              "77104": 5,
-              "77103": 5,
-              "77102": 5
+              "77309": 3,
+              "77307": 3,
+              "77306": 3,
+              "77305": 3,
+              "77304": 3,
+              "77303": 3,
+              "77301": 3,
+              "77200": 3,
+              "77114": 3,
+              "77113": 3,
+              "77112": 3,
+              "77111": 3,
+              "77110": 3,
+              "77109": 3,
+              "77107": 3,
+              "77106": 3,
+              "77105": 3,
+              "77104": 3,
+              "77103": 3,
+              "77102": 3
             }
           },
           {
-            "from": "77309",
+            "from": "77310",
+            "to": "77102",
+            "mode": "rail",
+            "trips": 2,
+            "station_calls": {
+              "77310": 2,
+              "77309": 2,
+              "77307": 2,
+              "77306": 2,
+              "77305": 2,
+              "77304": 2,
+              "77303": 2,
+              "77301": 2,
+              "77200": 2,
+              "77114": 2,
+              "77113": 2,
+              "77112": 2,
+              "77111": 2,
+              "77110": 2,
+              "77109": 2,
+              "77107": 2,
+              "77106": 2,
+              "77105": 2,
+              "77104": 2,
+              "77103": 2,
+              "77102": 2
+            }
+          },
+          {
+            "from": "77310",
             "to": "77109",
             "mode": "bus",
             "trips": 1,
             "station_calls": {
+              "77310": 1,
               "77309": 1,
               "77307": 1,
               "77306": 1,
@@ -3390,11 +3454,12 @@
             }
           },
           {
-            "from": "77309",
+            "from": "77310",
             "to": "77200",
             "mode": "bus",
             "trips": 1,
             "station_calls": {
+              "77310": 1,
               "77309": 1,
               "77307": 1,
               "77306": 1,
@@ -8328,7 +8393,7 @@
       "line": "RL4",
       "gtfs": {
         "trips": 8,
-        "calls": 124,
+        "calls": 127,
         "trips_by_mode": {
           "rail": 8
         },
@@ -8397,7 +8462,7 @@
             "rail": 8
           },
           "78600": {
-            "rail": 4
+            "rail": 7
           }
         },
         "reference_station_codes_without_gtfs_calls": [
@@ -8433,23 +8498,47 @@
             "from": "78506",
             "to": "78400",
             "mode": "rail",
-            "trips": 4,
+            "trips": 1,
             "station_calls": {
-              "78506": 4,
-              "78505": 4,
-              "78504": 4,
-              "78503": 4,
-              "78502": 4,
-              "78501": 4,
-              "78500": 4,
-              "78408": 4,
-              "78407": 4,
-              "78406": 4,
-              "78405": 4,
-              "78404": 4,
-              "78403": 4,
-              "78402": 4,
-              "78400": 4
+              "78506": 1,
+              "78505": 1,
+              "78504": 1,
+              "78503": 1,
+              "78502": 1,
+              "78501": 1,
+              "78500": 1,
+              "78408": 1,
+              "78407": 1,
+              "78406": 1,
+              "78405": 1,
+              "78404": 1,
+              "78403": 1,
+              "78402": 1,
+              "78400": 1
+            }
+          },
+          {
+            "from": "78600",
+            "to": "78400",
+            "mode": "rail",
+            "trips": 3,
+            "station_calls": {
+              "78600": 3,
+              "78506": 3,
+              "78505": 3,
+              "78504": 3,
+              "78503": 3,
+              "78502": 3,
+              "78501": 3,
+              "78500": 3,
+              "78408": 3,
+              "78407": 3,
+              "78406": 3,
+              "78405": 3,
+              "78404": 3,
+              "78403": 3,
+              "78402": 3,
+              "78400": 3
             }
           }
         ]
@@ -8462,95 +8551,95 @@
         },
         "reference_rows": 7,
         "reference_calls": 112,
-        "full_row_matches": 1,
+        "full_row_matches": 4,
         "matched_segments": 0,
-        "matched_reference_rows": 1,
-        "unmatched_reference_rows": 6,
+        "matched_reference_rows": 4,
+        "unmatched_reference_rows": 3,
         "ambiguous_reference_rows": 0,
         "different_number_same_printed_calls": 1,
-        "same_number_different_calls_or_clock_or_mode": 5,
-        "matched_cells": 16,
-        "exact_printed_cells": 16,
+        "same_number_different_calls_or_clock_or_mode": 2,
+        "matched_cells": 64,
+        "exact_printed_cells": 64,
         "station_calls": {
           "78400": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78402": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78403": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78404": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78405": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78406": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78407": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78408": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78500": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78501": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78502": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78503": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78504": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78505": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78506": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           },
           "78600": {
             "reference_calls": 7,
-            "unmatched_calls": 6,
-            "matched_calls": 1
+            "unmatched_calls": 3,
+            "matched_calls": 4
           }
         },
         "directions": [
@@ -8646,72 +8735,89 @@
           {
             "from": "78600",
             "to": "78400",
-            "unmatched": 4,
+            "unmatched": 1,
             "reference_calls": 64,
+            "matched": 3,
             "station_calls": {
               "78400": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78402": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78403": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78404": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78405": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78406": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78407": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78408": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78500": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78501": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78502": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78503": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78504": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78505": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78506": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               },
               "78600": {
                 "reference_calls": 4,
-                "unmatched_calls": 4
+                "unmatched_calls": 1,
+                "matched_calls": 3
               }
             }
           }
@@ -8720,36 +8826,6 @@
           {
             "id": "official-rl4-33533-2026-12-25",
             "train_number": "33533",
-            "from": "78600",
-            "to": "78400",
-            "status": "unmatched",
-            "reason": "same_number_different_calls_or_clock_or_mode",
-            "candidate_count": 0,
-            "renumber_candidate": null
-          },
-          {
-            "id": "official-rl4-33535-2026-12-25",
-            "train_number": "33535",
-            "from": "78600",
-            "to": "78400",
-            "status": "unmatched",
-            "reason": "same_number_different_calls_or_clock_or_mode",
-            "candidate_count": 0,
-            "renumber_candidate": null
-          },
-          {
-            "id": "official-rl4-33527-2026-12-25",
-            "train_number": "33527",
-            "from": "78600",
-            "to": "78400",
-            "status": "unmatched",
-            "reason": "same_number_different_calls_or_clock_or_mode",
-            "candidate_count": 0,
-            "renumber_candidate": null
-          },
-          {
-            "id": "official-rl4-33529-2026-12-25",
-            "train_number": "33529",
             "from": "78600",
             "to": "78400",
             "status": "unmatched",
@@ -8830,7 +8906,7 @@
       "line": "R11",
       "gtfs": {
         "trips": 34,
-        "calls": 581,
+        "calls": 585,
         "trips_by_mode": {
           "rail": 34
         },
@@ -8861,7 +8937,8 @@
           "79311",
           "79312",
           "79314",
-          "79315"
+          "79315",
+          "79316"
         ],
         "station_calls": {
           "71801": {
@@ -8944,11 +9021,12 @@
           },
           "79315": {
             "rail": 28
+          },
+          "79316": {
+            "rail": 4
           }
         },
-        "reference_station_codes_without_gtfs_calls": [
-          "ref:c15878e8005fc4f8"
-        ],
+        "reference_station_codes_without_gtfs_calls": [],
         "directions": [
           {
             "from": "71801",
@@ -9016,7 +9094,8 @@
               "79306": 6,
               "79308": 6,
               "79311": 6,
-              "79314": 6
+              "79314": 6,
+              "79316": 4
             }
           },
           {

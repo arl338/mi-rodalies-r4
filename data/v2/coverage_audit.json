@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "batch_id": "58ff01d43b9d4780edf4",
-  "generated_at": "2026-12-25T19:58:27.429354+01:00",
+  "batch_id": "b49c243e370e5833e37f",
+  "generated_at": "2026-12-25T20:31:40.611055+01:00",
   "dates": [
     "2026-12-24",
     "2026-12-25",
@@ -3149,15 +3149,14 @@
     {
       "line": "R3",
       "reference_stations": 35,
-      "stations_with_published_calls": 28,
+      "stations_with_published_calls": 29,
       "missing_station_ids": [
         "78804",
         "78806",
         "78801",
         "78805",
         "71801",
-        "72305",
-        "ref:3a176326b5a03797"
+        "72305"
       ],
       "missing_station_names": [
         "Barcelona Arc de Triomf",
@@ -3165,8 +3164,7 @@
         "Barcelona Torre Baró-Vallbona",
         "Barcelona-Plaça de Catalunya",
         "Barcelona-Sants",
-        "L'Hospitalet de Llobregat",
-        "La Tor de Querol-Enveig"
+        "L'Hospitalet de Llobregat"
       ],
       "out_of_inventory_calls": [],
       "services_by_day": {
@@ -3196,8 +3194,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -3222,7 +3220,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -3266,7 +3269,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -3277,15 +3280,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -3321,8 +3329,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -3347,7 +3355,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -3391,7 +3404,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -3402,15 +3415,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -3446,8 +3464,8 @@
             "bus": 443,
             "rail": 50
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -3472,7 +3490,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -3511,7 +3534,7 @@
             },
             {
               "from": "77113",
-              "to": "77309",
+              "to": "77310",
               "services": 2
             },
             {
@@ -3541,7 +3564,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -3552,20 +3575,30 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
-            },
-            {
-              "from": "77309",
-              "to": "77109",
-              "services": 1
-            },
-            {
-              "from": "77309",
-              "to": "77113",
               "services": 3
             },
             {
               "from": "77309",
+              "to": "77113",
+              "services": 2
+            },
+            {
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
+              "to": "77109",
+              "services": 1
+            },
+            {
+              "from": "77310",
+              "to": "77113",
+              "services": 1
+            },
+            {
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -3601,8 +3634,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -3627,7 +3660,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -3671,7 +3709,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -3682,15 +3720,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -3726,8 +3769,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -3752,7 +3795,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -3796,7 +3844,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -3807,15 +3855,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -3851,8 +3904,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -3877,7 +3930,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -3921,7 +3979,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -3932,15 +3990,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -3976,8 +4039,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -4002,7 +4065,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -4046,7 +4114,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -4057,15 +4125,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -4101,8 +4174,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -4127,7 +4200,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -4171,7 +4249,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -4182,15 +4260,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -4226,8 +4309,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -4252,7 +4335,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -4296,7 +4384,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -4307,15 +4395,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -4351,8 +4444,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -4377,7 +4470,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -4421,7 +4519,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -4432,15 +4530,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -4476,8 +4579,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -4502,7 +4605,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -4546,7 +4654,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -4557,15 +4665,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -4601,8 +4714,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -4627,7 +4740,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -4671,7 +4789,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -4682,15 +4800,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -4726,8 +4849,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -4752,7 +4875,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -4796,7 +4924,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -4807,15 +4935,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -4851,8 +4984,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -4877,7 +5010,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -4921,7 +5059,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -4932,15 +5070,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -4976,8 +5119,8 @@
             "bus": 443,
             "rail": 34
           },
-          "stations_with_calls": 28,
-          "direct_ordered_station_pairs": 466,
+          "stations_with_calls": 29,
+          "direct_ordered_station_pairs": 506,
           "terminal_pairs": [
             {
               "from": "77006",
@@ -5002,7 +5145,12 @@
             {
               "from": "77102",
               "to": "77309",
-              "services": 5
+              "services": 2
+            },
+            {
+              "from": "77102",
+              "to": "77310",
+              "services": 3
             },
             {
               "from": "77102",
@@ -5046,7 +5194,7 @@
             },
             {
               "from": "77304",
-              "to": "77305",
+              "to": "77310",
               "services": 1
             },
             {
@@ -5057,15 +5205,20 @@
             {
               "from": "77309",
               "to": "77102",
-              "services": 5
+              "services": 3
             },
             {
-              "from": "77309",
+              "from": "77310",
+              "to": "77102",
+              "services": 2
+            },
+            {
+              "from": "77310",
               "to": "77109",
               "services": 1
             },
             {
-              "from": "77309",
+              "from": "77310",
               "to": "77200",
               "services": 1
             },
@@ -5100,7 +5253,7 @@
         "bus": 6645,
         "rail": 526
       },
-      "two_stop_trips_in_period": 3255,
+      "two_stop_trips_in_period": 3240,
       "coverage_complete": false
     },
     {
@@ -9122,7 +9275,7 @@
             "rail": 10
           },
           "stations_with_calls": 16,
-          "direct_ordered_station_pairs": 225,
+          "direct_ordered_station_pairs": 240,
           "terminal_pairs": [
             {
               "from": "78400",
@@ -9130,7 +9283,7 @@
               "services": 5
             },
             {
-              "from": "78506",
+              "from": "78600",
               "to": "78400",
               "services": 5
             }
@@ -9157,12 +9310,12 @@
             {
               "from": "78506",
               "to": "78400",
-              "services": 4
+              "services": 1
             },
             {
               "from": "78600",
               "to": "78400",
-              "services": 1
+              "services": 4
             }
           ],
           "status": "published_not_exhaustively_verified"
@@ -9187,12 +9340,12 @@
             {
               "from": "78506",
               "to": "78400",
-              "services": 4
+              "services": 1
             },
             {
               "from": "78600",
               "to": "78400",
-              "services": 1
+              "services": 4
             }
           ],
           "status": "published_not_exhaustively_verified"
@@ -9217,12 +9370,12 @@
             {
               "from": "78506",
               "to": "78400",
-              "services": 4
+              "services": 1
             },
             {
               "from": "78600",
               "to": "78400",
-              "services": 1
+              "services": 4
             }
           ],
           "status": "published_not_exhaustively_verified"
@@ -9236,7 +9389,7 @@
             "rail": 10
           },
           "stations_with_calls": 16,
-          "direct_ordered_station_pairs": 225,
+          "direct_ordered_station_pairs": 240,
           "terminal_pairs": [
             {
               "from": "78400",
@@ -9244,7 +9397,7 @@
               "services": 5
             },
             {
-              "from": "78506",
+              "from": "78600",
               "to": "78400",
               "services": 5
             }
@@ -9260,7 +9413,7 @@
             "rail": 10
           },
           "stations_with_calls": 16,
-          "direct_ordered_station_pairs": 225,
+          "direct_ordered_station_pairs": 240,
           "terminal_pairs": [
             {
               "from": "78400",
@@ -9268,7 +9421,7 @@
               "services": 5
             },
             {
-              "from": "78506",
+              "from": "78600",
               "to": "78400",
               "services": 5
             }
@@ -9284,7 +9437,7 @@
             "rail": 10
           },
           "stations_with_calls": 16,
-          "direct_ordered_station_pairs": 225,
+          "direct_ordered_station_pairs": 240,
           "terminal_pairs": [
             {
               "from": "78400",
@@ -9292,7 +9445,7 @@
               "services": 5
             },
             {
-              "from": "78506",
+              "from": "78600",
               "to": "78400",
               "services": 5
             }
@@ -9308,7 +9461,7 @@
             "rail": 10
           },
           "stations_with_calls": 16,
-          "direct_ordered_station_pairs": 225,
+          "direct_ordered_station_pairs": 240,
           "terminal_pairs": [
             {
               "from": "78400",
@@ -9316,7 +9469,7 @@
               "services": 5
             },
             {
-              "from": "78506",
+              "from": "78600",
               "to": "78400",
               "services": 5
             }
@@ -9343,12 +9496,12 @@
             {
               "from": "78506",
               "to": "78400",
-              "services": 4
+              "services": 1
             },
             {
               "from": "78600",
               "to": "78400",
-              "services": 1
+              "services": 4
             }
           ],
           "status": "published_not_exhaustively_verified"
@@ -9373,12 +9526,12 @@
             {
               "from": "78506",
               "to": "78400",
-              "services": 4
+              "services": 1
             },
             {
               "from": "78600",
               "to": "78400",
-              "services": 1
+              "services": 4
             }
           ],
           "status": "published_not_exhaustively_verified"
@@ -9403,12 +9556,12 @@
             {
               "from": "78506",
               "to": "78400",
-              "services": 4
+              "services": 1
             },
             {
               "from": "78600",
               "to": "78400",
-              "services": 1
+              "services": 4
             }
           ],
           "status": "published_not_exhaustively_verified"
@@ -9422,7 +9575,7 @@
             "rail": 10
           },
           "stations_with_calls": 16,
-          "direct_ordered_station_pairs": 225,
+          "direct_ordered_station_pairs": 240,
           "terminal_pairs": [
             {
               "from": "78400",
@@ -9430,7 +9583,7 @@
               "services": 5
             },
             {
-              "from": "78506",
+              "from": "78600",
               "to": "78400",
               "services": 5
             }
@@ -9446,7 +9599,7 @@
             "rail": 10
           },
           "stations_with_calls": 16,
-          "direct_ordered_station_pairs": 225,
+          "direct_ordered_station_pairs": 240,
           "terminal_pairs": [
             {
               "from": "78400",
@@ -9454,7 +9607,7 @@
               "services": 5
             },
             {
-              "from": "78506",
+              "from": "78600",
               "to": "78400",
               "services": 5
             }
@@ -9481,12 +9634,12 @@
             {
               "from": "78506",
               "to": "78400",
-              "services": 4
+              "services": 1
             },
             {
               "from": "78600",
               "to": "78400",
-              "services": 1
+              "services": 4
             }
           ],
           "status": "published_not_exhaustively_verified"
@@ -9500,7 +9653,7 @@
             "rail": 10
           },
           "stations_with_calls": 16,
-          "direct_ordered_station_pairs": 225,
+          "direct_ordered_station_pairs": 240,
           "terminal_pairs": [
             {
               "from": "78400",
@@ -9508,7 +9661,7 @@
               "services": 5
             },
             {
-              "from": "78506",
+              "from": "78600",
               "to": "78400",
               "services": 5
             }
@@ -9529,13 +9682,9 @@
     {
       "line": "R11",
       "reference_stations": 28,
-      "stations_with_published_calls": 27,
-      "missing_station_ids": [
-        "ref:c15878e8005fc4f8"
-      ],
-      "missing_station_names": [
-        "Cerbère"
-      ],
+      "stations_with_published_calls": 28,
+      "missing_station_ids": [],
+      "missing_station_names": [],
       "out_of_inventory_calls": [],
       "services_by_day": {
         "2026-12-24": 47,
@@ -9563,8 +9712,8 @@
           "modes": {
             "rail": 47
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -9607,8 +9756,8 @@
           "modes": {
             "rail": 34
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -9651,8 +9800,8 @@
           "modes": {
             "rail": 35
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -9695,8 +9844,8 @@
           "modes": {
             "rail": 35
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -9739,8 +9888,8 @@
           "modes": {
             "rail": 46
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -9783,8 +9932,8 @@
           "modes": {
             "rail": 46
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -9827,8 +9976,8 @@
           "modes": {
             "rail": 46
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -9871,8 +10020,8 @@
           "modes": {
             "rail": 48
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -9915,8 +10064,8 @@
           "modes": {
             "rail": 35
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -9959,8 +10108,8 @@
           "modes": {
             "rail": 32
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -9998,8 +10147,8 @@
           "modes": {
             "rail": 35
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -10042,8 +10191,8 @@
           "modes": {
             "rail": 46
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -10086,8 +10235,8 @@
           "modes": {
             "rail": 48
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -10130,8 +10279,8 @@
           "modes": {
             "rail": 35
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -10174,8 +10323,8 @@
           "modes": {
             "rail": 46
           },
-          "stations_with_calls": 27,
-          "direct_ordered_station_pairs": 702,
+          "stations_with_calls": 28,
+          "direct_ordered_station_pairs": 730,
           "terminal_pairs": [
             {
               "from": "71801",
@@ -10218,7 +10367,7 @@
         "rail": 614
       },
       "two_stop_trips_in_period": 0,
-      "coverage_complete": false
+      "coverage_complete": true
     },
     {
       "line": "R13",
@@ -16783,30 +16932,30 @@
     },
     {
       "line": "R3",
-      "station_id": "ref:3a176326b5a03797",
+      "station_id": "77310",
       "station": "La Tor de Querol-Enveig",
-      "calls_total": 0,
-      "days_with_calls": 0,
+      "calls_total": 123,
+      "days_with_calls": 15,
       "published_days": 15,
-      "minimum_calls_on_any_day": 0,
-      "maximum_calls_on_any_day": 0,
-      "source_status": "inventory_only",
+      "minimum_calls_on_any_day": 8,
+      "maximum_calls_on_any_day": 11,
+      "source_status": "timetable_calls",
       "per_day": {
-        "2026-12-24": 0,
-        "2026-12-25": 0,
-        "2026-12-26": 0,
-        "2026-12-27": 0,
-        "2026-12-28": 0,
-        "2026-12-29": 0,
-        "2026-12-30": 0,
-        "2026-12-31": 0,
-        "2027-01-01": 0,
-        "2027-01-02": 0,
-        "2027-01-03": 0,
-        "2027-01-04": 0,
-        "2027-01-05": 0,
-        "2027-01-06": 0,
-        "2027-01-07": 0
+        "2026-12-24": 8,
+        "2026-12-25": 8,
+        "2026-12-26": 11,
+        "2026-12-27": 8,
+        "2026-12-28": 8,
+        "2026-12-29": 8,
+        "2026-12-30": 8,
+        "2026-12-31": 8,
+        "2027-01-01": 8,
+        "2027-01-02": 8,
+        "2027-01-03": 8,
+        "2027-01-04": 8,
+        "2027-01-05": 8,
+        "2027-01-06": 8,
+        "2027-01-07": 8
       }
     },
     {
@@ -20957,28 +21106,28 @@
       "line": "RL4",
       "station_id": "78600",
       "station": "Manresa",
-      "calls_total": 82,
+      "calls_total": 143,
       "days_with_calls": 15,
       "published_days": 15,
-      "minimum_calls_on_any_day": 5,
-      "maximum_calls_on_any_day": 6,
+      "minimum_calls_on_any_day": 9,
+      "maximum_calls_on_any_day": 10,
       "source_status": "timetable_calls",
       "per_day": {
-        "2026-12-24": 5,
-        "2026-12-25": 6,
-        "2026-12-26": 6,
-        "2026-12-27": 6,
-        "2026-12-28": 5,
-        "2026-12-29": 5,
-        "2026-12-30": 5,
-        "2026-12-31": 5,
-        "2027-01-01": 6,
-        "2027-01-02": 6,
-        "2027-01-03": 6,
-        "2027-01-04": 5,
-        "2027-01-05": 5,
-        "2027-01-06": 6,
-        "2027-01-07": 5
+        "2026-12-24": 10,
+        "2026-12-25": 9,
+        "2026-12-26": 9,
+        "2026-12-27": 9,
+        "2026-12-28": 10,
+        "2026-12-29": 10,
+        "2026-12-30": 10,
+        "2026-12-31": 10,
+        "2027-01-01": 9,
+        "2027-01-02": 9,
+        "2027-01-03": 9,
+        "2027-01-04": 10,
+        "2027-01-05": 10,
+        "2027-01-06": 9,
+        "2027-01-07": 10
       }
     },
     {
@@ -21431,30 +21580,30 @@
     },
     {
       "line": "R11",
-      "station_id": "ref:c15878e8005fc4f8",
+      "station_id": "79316",
       "station": "Cerbère",
-      "calls_total": 0,
-      "days_with_calls": 0,
+      "calls_total": 77,
+      "days_with_calls": 15,
       "published_days": 15,
-      "minimum_calls_on_any_day": 0,
-      "maximum_calls_on_any_day": 0,
-      "source_status": "inventory_only",
+      "minimum_calls_on_any_day": 4,
+      "maximum_calls_on_any_day": 6,
+      "source_status": "timetable_calls",
       "per_day": {
-        "2026-12-24": 0,
-        "2026-12-25": 0,
-        "2026-12-26": 0,
-        "2026-12-27": 0,
-        "2026-12-28": 0,
-        "2026-12-29": 0,
-        "2026-12-30": 0,
-        "2026-12-31": 0,
-        "2027-01-01": 0,
-        "2027-01-02": 0,
-        "2027-01-03": 0,
-        "2027-01-04": 0,
-        "2027-01-05": 0,
-        "2027-01-06": 0,
-        "2027-01-07": 0
+        "2026-12-24": 6,
+        "2026-12-25": 4,
+        "2026-12-26": 4,
+        "2026-12-27": 4,
+        "2026-12-28": 6,
+        "2026-12-29": 6,
+        "2026-12-30": 6,
+        "2026-12-31": 6,
+        "2027-01-01": 4,
+        "2027-01-02": 5,
+        "2027-01-03": 4,
+        "2027-01-04": 6,
+        "2027-01-05": 6,
+        "2027-01-06": 4,
+        "2027-01-07": 6
       }
     },
     {

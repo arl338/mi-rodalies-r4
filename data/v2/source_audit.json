@@ -2,11 +2,11 @@
   "schema": 1,
   "source": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
   "gtfs_sha256": "dd22fdd39363fc9db428bc4ad2dcbfcdbd071464f4dd82af6437198233fca781",
-  "generated_at": "2026-12-25T19:58:08.854560+01:00",
+  "generated_at": "2026-12-25T20:31:24.033191+01:00",
   "date_start": "2026-12-24",
   "date_end": "2027-01-07",
   "discarded_stop_times": {
-    "outside_catalonia": 478
+    "outside_catalonia": 278
   },
   "calendar_audit": {
     "2026-12-24": {
@@ -2616,7 +2616,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2631,7 +2631,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2646,7 +2646,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 493
         },
@@ -2661,7 +2661,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2676,7 +2676,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2691,7 +2691,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2706,7 +2706,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2721,7 +2721,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2736,7 +2736,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2751,7 +2751,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2766,7 +2766,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2781,7 +2781,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2796,7 +2796,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2811,7 +2811,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         },
@@ -2826,7 +2826,7 @@
             "bus": 443
           },
           "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 217,
+          "usable_two_stop_trips": 216,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 477
         }
@@ -2841,76 +2841,26 @@
         "bus": 6645
       },
       "raw_two_stop_trips": 3240,
-      "usable_two_stop_trips": 3255,
-      "trips_with_removed_stops": 123,
+      "usable_two_stop_trips": 3240,
+      "trips_with_removed_stops": 0,
       "trips_without_raw_stops": 0,
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "20": 150,
-        "10": 20,
-        "7": 900,
+        "20": 75,
+        "10": 17,
+        "21": 75,
+        "11": 63,
+        "7": 885,
         "15": 60,
         "5": 467,
         "13": 240,
-        "3": 39,
-        "11": 60,
-        "2": 3255,
-        "9": 1095,
+        "3": 54,
+        "2": 3240,
+        "9": 1110,
         "8": 30,
         "6": 855
       },
       "samples": [
-        {
-          "trip_id": "5157J86357R3",
-          "raw_stop_times": 3,
-          "usable_stop_times": 2,
-          "original_stops": [
-            [
-              "77304",
-              "Planoles",
-              "23:13:00"
-            ],
-            [
-              "77305",
-              "Toses",
-              "23:29:00"
-            ]
-          ]
-        },
-        {
-          "trip_id": "5158V86357R3",
-          "raw_stop_times": 3,
-          "usable_stop_times": 2,
-          "original_stops": [
-            [
-              "77304",
-              "Planoles",
-              "23:13:00"
-            ],
-            [
-              "77305",
-              "Toses",
-              "23:29:00"
-            ]
-          ]
-        },
-        {
-          "trip_id": "5159S86357R3",
-          "raw_stop_times": 3,
-          "usable_stop_times": 2,
-          "original_stops": [
-            [
-              "77304",
-              "Planoles",
-              "23:13:00"
-            ],
-            [
-              "77305",
-              "Toses",
-              "23:29:00"
-            ]
-          ]
-        },
         {
           "trip_id": "5157J87316R3",
           "raw_stop_times": 2,
@@ -4947,7 +4897,7 @@
       },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
-      "trips_with_removed_stops": 77,
+      "trips_with_removed_stops": 0,
       "trips_without_raw_stops": 0,
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
@@ -4957,7 +4907,7 @@
         "12": 116,
         "22": 6,
         "17": 7,
-        "28": 77
+        "29": 77
       },
       "samples": []
     },

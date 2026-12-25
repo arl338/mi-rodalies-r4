@@ -100,7 +100,7 @@ R3,72305,L'Hospitalet de Llobregat,0,0,15,0,0,inventory_only
 R3,77114,La Farga de Bebié,526,15,15,34,50,timetable_calls
 R3,77102,La Garriga,2850,15,15,190,190,timetable_calls
 R3,77306,La Molina,230,15,15,15,20,timetable_calls
-R3,ref:3a176326b5a03797,La Tor de Querol-Enveig,0,0,15,0,0,inventory_only
+R3,77310,La Tor de Querol-Enveig,123,15,15,8,11,timetable_calls
 R3,77100,Les Franqueses del Vallès,1095,15,15,73,73,timetable_calls
 R3,77110,Manlleu,555,15,15,37,37,timetable_calls
 R3,77004,Mollet-Santa Rosa,2745,15,15,183,183,timetable_calls
@@ -249,7 +249,7 @@ RL4,78405,Castellnou de Seana,150,15,15,10,10,timetable_calls
 RL4,78500,Cervera,150,15,15,10,10,timetable_calls
 RL4,78404,Golmés,150,15,15,10,10,timetable_calls
 RL4,78400,Lleida-Pirineus,150,15,15,10,10,timetable_calls
-RL4,78600,Manresa,82,15,15,5,6,timetable_calls
+RL4,78600,Manresa,143,15,15,9,10,timetable_calls
 RL4,78403,Mollerussa,150,15,15,10,10,timetable_calls
 RL4,78506,Rajadell,150,15,15,10,10,timetable_calls
 RL4,78501,Sant Guim de Freixenet,150,15,15,10,10,timetable_calls
@@ -266,7 +266,7 @@ R11,79302,Bordils-Juià,220,15,15,13,16,timetable_calls
 R11,79203,Caldes de Malavella,614,15,15,32,48,timetable_calls
 R11,79305,Camallera,220,15,15,13,16,timetable_calls
 R11,79301,Celrà,220,15,15,13,16,timetable_calls
-R11,ref:c15878e8005fc4f8,Cerbère,0,0,15,0,0,inventory_only
+R11,79316,Cerbère,77,15,15,4,6,timetable_calls
 R11,79314,Colera,220,15,15,13,16,timetable_calls
 R11,79309,Figueres,557,15,15,31,42,timetable_calls
 R11,79303,Flaçà,557,15,15,31,42,timetable_calls
