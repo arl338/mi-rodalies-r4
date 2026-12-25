@@ -39,8 +39,17 @@ jobs:
           PY
       - name: Require manual review if the dated reference differs
         run: |
-          cmp data/reference/r2_official_timetable.json /tmp/rodalies-r2-official-candidates.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          reviewed = json.loads(Path('data/reference/r2_official_timetable.json').read_text())
+          candidate = json.loads(Path('/tmp/rodalies-r2-official-candidates.json').read_text())
+          if reviewed != candidate:
+              raise SystemExit('Official R2 reference changed: manual review required')
+          print('The extracted and reviewed JSON objects are identical.')
+          PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: rodalies-r2-verified-pdf-cell-audit
           path: |
