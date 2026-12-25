@@ -13,6 +13,9 @@ const payload={date:day,total:2,trains:[{
 }]};
 const trains=E.normalizeTrenaliaTimetable(payload,from,to,day,'R2N');
 assert.equal(trains.length,2);
+assert.ok(trains.every(t=>t.mode==='unknown'));
+// Independent mode verification is required before rail-board enrichment.
+for(const t of trains)t.mode='rail';
 const journeys=E.direct(trains,from,to,dep-60,dep+900);
 assert.equal(journeys.length,2);
 const raw=(number,planned,delay=180,opts={})=>({

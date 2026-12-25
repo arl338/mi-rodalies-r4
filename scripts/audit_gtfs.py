@@ -61,15 +61,17 @@ def analyze(raw,days=14):
     base=datetime.now(B.TZ).date()
     requested=[base+timedelta(days=i) for i in range(-1,days)]
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        routes={r['route_id']:r for r in B.load(z,'routes.txt')}
+        routes=B.unique_id_index(B.load(z,'routes.txt'),'route_id')
         trips=B.load(z,'trips.txt')
+        B.unique_id_index(trips,'trip_id')
         calendar=B.load_optional(z,'calendar.txt')
         exceptions=B.load_optional(z,'calendar_dates.txt')
         valid=B.service_days(calendar,exceptions,requested)
         calendar_audit=audit_calendar(calendar,exceptions,trips,routes,requested,valid)
         selected={t['trip_id']:(B.infer_line(t,routes.get(t.get('route_id'),{})),t) for t in trips if valid.get(t.get('service_id'))}
         selected={k:v for k,v in selected.items() if v[0]}
-        stops={s['stop_id']:s for s in B.load(z,'stops.txt')}
+        stops=B.unique_id_index(B.load(z,'stops.txt'),'stop_id')
+        mode_by_tid={tid:B.route_mode(routes.get(t.get('route_id'),{})) for tid,(_,t) in selected.items()}
         raw_counts=Counter();kept_counts=Counter();discarded=Counter();sample=defaultdict(list)
         with B.txt(z,'stop_times.txt') as f:
             for row in B.normalized_csv_rows(f):
@@ -99,6 +101,8 @@ def analyze(raw,days=14):
                 active = [tid for tid in ids if day in valid[selected[tid][1]['service_id']]]
                 daily[str(day)] = {
                     'active_trip_ids': len(active),
+                    'active_by_mode':dict(Counter(mode_by_tid[tid] for tid in active)),
+                    'usable_by_mode':dict(Counter(mode_by_tid[tid] for tid in active if kept_counts[tid]>=2)),
                     'raw_two_stop_trips': sum(raw_counts[tid] == 2 for tid in active),
                     'usable_two_stop_trips': sum(kept_counts[tid] == 2 for tid in active),
                     'fewer_than_two_usable_stops': sum(kept_counts[tid] < 2 for tid in active),
@@ -107,6 +111,8 @@ def analyze(raw,days=14):
             lines[line]={
                 'by_date': daily,
                 'active_trip_ids':len(ids),
+                'active_by_mode':dict(Counter(mode_by_tid[tid] for tid in ids)),
+                'usable_by_mode':dict(Counter(mode_by_tid[tid] for tid in ids if kept_counts[tid]>=2)),
                 'raw_two_stop_trips':sum(raw_counts[tid]==2 for tid in ids),
                 'usable_two_stop_trips':len(two),
                 'trips_with_removed_stops':sum(raw_counts[tid]>kept_counts[tid] for tid in ids),

@@ -20,6 +20,17 @@ function n(v){if(v===null||v===undefined||v==='')return null;const x=Number(v);r
 function truth(v){return v===true||v==='true'||v===1;}
 function rows(r){if(Array.isArray(r))return r;for(const v of [r?.trains,r?.alerts,r?.departures,r?.results,r?.data?.trains,r?.data?.departures,r?.board?.departures,r?.items,r?.features])if(Array.isArray(v))return v;return [];}
 function ts(v){if(typeof v==='number')return v>=1e12?Math.floor(v/1000):v;if(typeof v==='string'){if(/^\d+$/.test(v))return ts(Number(v));const d=Date.parse(v);return Number.isFinite(d)?Math.floor(d/1000):null;}return null;}
+// Explicit GTFS modes. Legacy CER/MD without mode is unverified;
+ // verified official PDF rows describe railway-only calls by construction.
+function serviceMode(t){
+ if(t?.mode==='rail'||t?.mode==='bus'||t?.mode==='unknown')return t.mode;
+ if(/^official-.*-pdf$/.test(String(t?.src||'')))return 'rail';
+ return 'unknown';
+}
+function journeyMode(j){
+ const modes=new Set(j.legs.map(l=>serviceMode(l.t)));
+ return modes.size===1?[...modes][0]:'mixed';
+}
 function number(v){const s=String(v||'').trim();return /^\d{3,6}$/.test(s)?s:'';}
 function ageSeconds(stamp,now){
  const seen=ts(stamp);
@@ -200,7 +211,7 @@ function normalizeTrenaliaTimetable(payload,from,to,day,requestedLine){
   const id='trenalia:'+lid+':'+from+':'+to+':'+day+':'+dep;
   if(seen.has(id))continue;seen.add(id);
   out.push({id,n:'',l:lid,day,src:'trenalia-schedule-only',
-    dest:to,s:[[from,dep,dep],[to,arr,arr]],intermediate_stop_count:r.stops});
+    dest:to,mode:'unknown',s:[[from,dep,dep],[to,arr,arr]],intermediate_stop_count:r.stops});
  }
  return out.sort((a,b)=>a.s[0][2]-b.s[0][2]);
 }
@@ -250,7 +261,7 @@ function directionVerified(leg,row,knownServices,stationNames){
  });
 }
 function correlateTimetableBoards(journeys,boards,knownServices=[],stationNames=new Map()){
- const legs=journeys.flatMap(j=>j.legs).filter(l=>anonymousSchedule(l.t));
+ const legs=journeys.flatMap(j=>j.legs).filter(l=>anonymousSchedule(l.t)&&l.t.mode!=='bus'&&l.t.mode!=='unknown');
  if(!legs.length)return boards;
  const candidates=new Map();
  const fresh=x=>!x.stale&&x.age!==null&&x.age>=0&&x.age<=180&&
@@ -262,7 +273,7 @@ function correlateTimetableBoards(journeys,boards,knownServices=[],stationNames=
   // its board record cannot be attributed to an anonymous PDF/Trenalia train
   // running in the opposite direction 1 minute later.
   const matchesIdentifiedService=knownServices.some(t=>{
-   if(!t||!Array.isArray(t.s)||t.l!==row.line||anonymousSchedule(t))return false;
+   if(!t||!Array.isArray(t.s)||t.l!==row.line||anonymousSchedule(t)||t.mode==='bus'||t.mode==='unknown')return false;
    const stop=t.s.find(s=>s[0]===row.station&&Math.abs(s[2]-row.planned)<=180);
    if(!stop)return false;
    const n=t.n&&row.number&&String(Number(t.n))===String(Number(row.number));
@@ -305,6 +316,7 @@ function correlateTimetableBoards(journeys,boards,knownServices=[],stationNames=
 function serviceIds(t){return [t.id,...(t.alternative_trip_ids||[])].filter(Boolean).map(String);}
 function matchExact(leg,item){
  const t=leg.t;
+ if(t.mode==='bus'||t.mode==='unknown')return false;
  if(anonymousSchedule(t))return !!(item.linkedScheduleKey&&item.linkedScheduleKey===t.id+'|'+leg.from+'|'+leg.depart);
  if(item.line&&item.line!==t.l)return false;
  if(item.day&&t.day&&item.day!==t.day)return false;
@@ -317,6 +329,7 @@ function matchExact(leg,item){
 }
 function matchPosition(leg,item){
  const t=leg.t;
+ if(t.mode==='bus'||t.mode==='unknown')return false;
  if(item.stale||item.age===null||item.age<0||item.age>90)return false;
  if(item.category==='ld'||item.category==='long_distance')return false;
  if(item.day&&t.day&&item.day!==t.day)return false;
@@ -326,6 +339,12 @@ function matchPosition(leg,item){
 }
 function enrichLeg(leg,board,positions,cancels,now){
  const current={...leg,state:'scheduled',estimated:null,delay:null,platform:'',proof:[],position:null,cancelled:false,conflict:false};
+ // Do not associate railway-only position, ETA or cancellation feeds
+ // with known replacement buses or services with explicitly unknown mode.
+ if(leg.t.mode==='bus'||leg.t.mode==='unknown'){
+  current.proof.push(leg.t.mode==='bus'?'Autobús de sustitución según tipo de ruta GTFS; no se atribuyen posiciones ni estimaciones ferroviarias':'Modo de transporte no confirmado; no se atribuyen observaciones ferroviarias');
+  return current;
+ }
  const matched=board.filter(x=>(!x.boardStop||x.boardStop===leg.from)&&matchExact(leg,x));
  const freshBoard=matched.filter(x=>!x.stale&&x.age!==null&&x.age>=0&&x.age<=180&&x.planned!==null);
  const plausible=freshBoard.filter(x=>x.estimated!==null&&x.estimated>=now-300&&x.estimated>=leg.depart-1200&&x.estimated<leg.depart+4*3600);
@@ -409,7 +428,12 @@ function alertsForLines(obj,lines,stationScoped=false){
 // override (or set a verified end) only after an operator announcement.
 const r7SuspensionStart=Date.parse('2026-11-15T00:00:00+01:00')/1000;
 function suspendedR7Leg(leg){
- return leg.t.l==='R7'&&leg.arrive>=r7SuspensionStart;
+ if(leg.t.l!=='R7'||leg.arrive<r7SuspensionStart)return false;
+ if(leg.t.mode==='bus'){
+  const busStart=Date.parse('2026-12-22T00:00:00+01:00')/1000,busEnd=Date.parse('2027-01-07T00:00:00+01:00')/1000;
+  return leg.depart<busEnd&&leg.arrive>=busStart;
+ }
+ return true;
 }
 function r7SuspensionNotice(line,from,to,end){
  return end>r7SuspensionStart&&(line==='R7'||
@@ -433,7 +457,7 @@ function castelldefelsNotice(line,from,to,depart,arrive){
  return (line==='ALL'||closureLines.has(line))&&closureOverlap(depart,arrive)&&closurePair(from,to);
 }
 function crossesCastelldefelsClosure(leg){
- if(!closureLines.has(leg.t.l)||!closureOverlap(leg.depart,leg.arrive))return false;
+ if(leg.t.mode==='bus'||!closureLines.has(leg.t.l)||!closureOverlap(leg.depart,leg.arrive))return false;
  // Check the travelled part only, including after-midnight segments and
  // sparse or supplemental data that supply only the two endpoints.
  const stops=leg.t.s;
@@ -502,7 +526,7 @@ for(const [family,rows] of Object.entries(christmasRules)){
  }
 }
 function cancelledChristmasLeg(leg){
- if(leg.depart<christmasDay||leg.depart>=christmasDay+86400)return false;
+ if(leg.t.mode==='bus'||leg.depart<christmasDay||leg.depart>=christmasDay+86400)return false;
  const line=leg.t.l;
  const family=line==='R2S'||line==='R2N'?'R2':line;
  // Require both ordered stations and both times. PDFs are rounded and the
@@ -512,5 +536,5 @@ function cancelledChristmasLeg(leg){
    leg.to===id&&Math.abs(leg.arrive-arr)<=120));
 }
 
-return {LINES,cancelledChristmasLeg,suspendedR7Leg,r7SuspensionNotice,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
+return {LINES,serviceMode,journeyMode,cancelledChristmasLeg,suspendedR7Leg,r7SuspensionNotice,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
 });

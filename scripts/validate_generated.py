@@ -35,7 +35,7 @@ def validate(out,days=14,min_stations=10):
     assert str(files[-1])==c['coverage_end'], 'Periodo de cobertura incoherente'
     published={p.name for p in path.glob('20??-??-??.json')}
     assert published=={str(d)+'.json' for d in files}, 'Faltan/sobran archivos diarios'
-    total=0;stats=Counter();two=Counter();bad=[];seen=defaultdict(set)
+    total=0;stats=Counter();mode_stats=defaultdict(Counter);two=Counter();bad=[];seen=defaultdict(set)
     for day in files:
         d=json.loads((path/(str(day)+'.json')).read_text(encoding='utf8'))
         assert d['schema']==2 and d['day']==str(day) and d.get('batch_id')==c['batch_id'], 'Mezcla de lotes GTFS'
@@ -53,7 +53,15 @@ def validate(out,days=14,min_stations=10):
             assert all(stops[i][1]>=stops[i-1][2] for i in range(1,len(stops)))
             assert stops[-1][1]>stops[0][2]
             assert stops[-1][1]-stops[0][2]<=24*3600, 'Recorrido ferroviario de más de 24 horas'
-            key=(train['l'],train['n'],stops[0][0],stops[0][2],stops[-1][0],stops[-1][1])
+            mode=train.get('mode','unknown')
+            if c.get('mode_schema') == 1:
+                assert mode in ('rail','bus','unknown') and 'mode' in train, 'Unknown transport modality'
+                if train.get('src') in ('cer','md'):
+                    assert mode == {'2':'rail','3':'bus'}.get(train.get('route_type'),'unknown'), 'GTFS route_type and displayed mode conflict'
+                elif train.get('src','').startswith('official-'):
+                    assert mode=='rail' and train.get('mode_evidence'), 'PDF mode provenance missing'
+                mode_stats[train['l']][mode]+=1
+            key=(train['l'],mode,train['n'],stops[0][0],stops[0][2],stops[-1][0],stops[-1][1])
             assert key not in seen[day], 'Servicio duplicado en '+str(day)
             seen[day].add(key)
             total+=1;stats[train['l']]+=1
@@ -61,6 +69,10 @@ def validate(out,days=14,min_stations=10):
     for item in c['lines']:
         assert item['present']==(stats[item['id']]>0), 'Línea marcada presente sin horarios: '+item['id']
         assert item['scheduled_trips_in_period']==stats[item['id']], 'Conteo de horarios incoherente: '+item['id']
+        if c.get('mode_schema') == 1:
+            for field, mode in [('rail_trips_in_period','rail'),('bus_trips_in_period','bus'),
+                                ('unknown_mode_trips_in_period','unknown')]:
+                assert item.get(field)==mode_stats[item['id']][mode], 'Inconsistent mode totals: '+item['id']
     assert total>0
     print('CALIDAD GTFS: lote',c['batch_id'],'estaciones',len(stations),
           'servicios',total,'líneas cubiertas',sum(bool(stats[x['id']]) for x in c['lines']))

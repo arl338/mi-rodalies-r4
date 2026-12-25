@@ -190,7 +190,7 @@ function sourceJobs(station){return [
   {name:'RadarDeTrenes · avisos de estación',detail:'Incidencias vinculadas al origen',url:`${CONFIG.radar}/stations/${station}/alerts`}
  ];}
 function renderSourceSummary(res,jobs,mode,cat,timetable){const content=$('source-details');content.replaceChildren();
- const catalogRow=sourceRow('Horario Renfe GTFS','Cercanías / MD con línea Rodalies explícita',true,`${cat.stations.length} estaciones · ${cat.lines.filter(x=>x.present).length}/${cat.lines.length} líneas`);content.append(catalogRow);
+ const catalogRow=sourceRow('Horario Renfe GTFS','Cercanías / MD con línea Rodalies explícita',true,`${cat.stations.length} estaciones · ${cat.lines.filter(x=>Number(x.gtfs_trips_in_period)>0).length}/${cat.lines.length} líneas GTFS; horarios PDF complementarios`);content.append(catalogRow);
  if(cat.official_r2_pdf){content.append(sourceRow('Cuadro oficial R2 Nord / R2 Sud (PDF)','Horas verificadas por estación y sentido; no acredita circulación ni excepciones por huelga',true,
   String(Object.values(cat.official_r2_pdf.counts_by_day||{}).reduce((x,y)=>x+y,0))+' servicios programados en el período'));}
  if(cat.regional_official_pdf){for(const [line,count] of Object.entries(cat.regional_official_pdf.counts||{})){content.append(sourceRow('Cuadro oficial '+line+' (PDF)','Servicios impresos verificables; cobertura parcial sin datos operativos',true,String(count)+' servicios añadidos en el período'));}}
@@ -242,9 +242,10 @@ function renderOfficialAudit(cat){
   if(entry?.present&&l.status==='sin_horarios_publicados'){
    state=inventory+`${entry.scheduled_trips_in_period} instancias PDF programadas en el período; sin GTFS, cobertura parcial`;
   }
-  if(l.status==='controles_localizados'){state=inventory+`${l.gtfs_station_count} estaciones con GTFS · controles principales localizados`;type='good';}
-  else if(l.status==='pendiente_contraste'){state=inventory+`${l.gtfs_station_count} estaciones con GTFS · ${l.not_found_in_gtfs.length} puntos sin cotejar`;type='warn';}
+  if(l.status==='controles_localizados'){state=inventory+`${l.gtfs_station_count} estaciones con horarios estructurados · controles principales localizados`;type='good';}
+  else if(l.status==='pendiente_contraste'){state=inventory+`${l.gtfs_station_count} estaciones con horarios estructurados · ${l.not_found_in_gtfs.length} puntos sin cotejar`;type='warn';}
   right.append(el('span',type,state));
+  if(cat.mode_schema===1&&entry)right.append(el('small','', 'Tren: '+(entry.rail_trips_in_period??0)+' · bus: '+(entry.bus_trips_in_period??0)+' · no confirmado: '+(entry.unknown_mode_trips_in_period??0)+' (período)'));
   if(l.not_found_in_gtfs?.length && l.status==='pendiente_contraste'){
    right.append(el('small','','Sin cotejar: '+l.not_found_in_gtfs.join(', ')));
   }
@@ -256,7 +257,7 @@ function sourceRow(title,description,ok,value){const r=el('div','source-row'),l=
 function renderAlerts(list,live){const elmt=$('alerts');elmt.replaceChildren();if(!live){elmt.append(el('p','subtle','Para esa fecha todavía no hay avisos futuros contrastados. Consulta el estado del servicio el mismo día.'));return;}
  if(!list.length){elmt.append(el('p','subtle','No se han recuperado avisos específicos. Esto no garantiza que el servicio funcione normalmente.'));return;}
  for(const obj of list){const x=el('div','alert',obj.text);if(obj.lines.length)x.append(el('div','subtle','Líneas: '+obj.lines.join(', ')));if(obj.source)x.append(el('div','subtle','Fuente: '+obj.source));elmt.append(x);}}
-function buildWindow(dayTrains,range){const good=dayTrains.filter(t=>E.LINES.has(t.l)&&(selection.line==='ALL'||t.l===selection.line)&&Array.isArray(t.s)&&t.s.length>=2).map(t=>({...t,day:t.day||''}));
+function buildWindow(dayTrains,range){const good=dayTrains.filter(t=>E.LINES.has(t.l)&&(selection.line==='ALL'||t.l===selection.line)&&Array.isArray(t.s)&&t.s.length>=2).map(t=>({...t,mode:E.serviceMode(t),day:t.day||''}));
  const direct=E.direct(good,selection.from,selection.to,range.start,range.end);
  const trans=selection.line==='ALL'?E.transfers(good,selection.from,selection.to,range.start,range.end,32,leg=>E.suspendedR7Leg(leg)||E.cancelledChristmasLeg(leg)):[];
  const keys=new Set(direct.map(x=>x.key));return [...direct,...trans.filter(x=>!keys.has(x.key))].sort((a,b)=>a.depart-b.depart||a.arrive-b.arrive);
@@ -266,20 +267,24 @@ function duration(start,end){const min=Math.round((end-start)/60);return min>=60
 function stateName(st){return {scheduled:'Solo horario',estimated:'Hora estimada',live:'Posición reciente',cancelled:'Cancelado',conflict:'Datos contradictorios',transfer:'1 transbordo','at-risk':'Conexión en riesgo'}[st]||'Sin verificar';}
 function displayEvidenceState(j){return j.state==='scheduled'&&j.estimated!==null?'estimated':j.state;}
 function stationName(id){return stationMap.get(id)?.name||id;}
+function transportName(t){return E.serviceMode(t)==='rail'?'Tren':E.serviceMode(t)==='bus'?'Autobús sustitutorio':'Modo no confirmado';}
+function transportNumber(t){
+ return transportName(t)+(t.n?' '+t.n:' · servicio sin número publicado');
+}
 function renderResultList(){const root=$('results');root.replaceChildren();for(const j of results.slice(0,visible)){
  const evidenceState=displayEvidenceState(j);
- const panel=el('article','train-card '+evidenceState),top=el('div','train-top'),time=el('div'),right=el('span','train-status '+evidenceState,stateName(evidenceState));
+ const mode=E.journeyMode(j);const panel=el('article','train-card '+evidenceState+' mode-'+mode),top=el('div','train-top'),time=el('div'),right=el('span','train-status '+evidenceState,stateName(evidenceState));
  const selected=(j.cancelled||j.conflict)?j.depart:(j.estimated??j.depart);
  const hasEstimate=j.estimated!==null&&!j.cancelled&&!j.conflict;
  time.append(el('div','train-time',timeFor(selected)),el('div','train-time-label',hasEstimate?'Salida prevista · horario '+timeFor(j.depart):'Salida programada'));
  if(hasEstimate&&Math.abs(j.estimated-j.depart)>=30){const delta=Math.round((j.estimated-j.depart)/60);time.append(el('div','train-delta',delta>=0?'Retraso estimado: +'+delta+' min':'Adelanto estimado: '+Math.abs(delta)+' min'));}
  time.append(el('div','train-end','Llegada programada '+timeFor(j.arrive)+' · Duración programada '+duration(j.depart,j.arrive)));top.append(time,right);panel.append(top);
  if(j.kind==='direct'){
-  const leg=j.legs[0],lineRow=el('div','train-line'),tag=el('span','line-pill '+(/^(R1[34567]|R11)/.test(leg.t.l)?'regional':''),leg.t.l);lineRow.append(tag,document.createTextNode((leg.t.n?'Tren '+leg.t.n:'Servicio sin número publicado')+' · '+stationName(leg.to)));panel.append(lineRow);
+  const leg=j.legs[0],lineRow=el('div','train-line'),tag=el('span','line-pill '+(/^(R1[34567]|R11)/.test(leg.t.l)?'regional':''),leg.t.l);lineRow.append(tag,document.createTextNode(transportNumber(leg.t)+' · '+stationName(leg.to)));panel.append(lineRow);
   panel.append(el('div','train-subline','Origen: '+stationName(leg.from)+' · destino: '+stationName(leg.to)));
  }else{
   panel.append(el('div','train-line','Conexión programada en '+stationName(j.transferAt)));
-  const legs=el('div','trip-legs');for(const l of j.legs){const d=el('div','leg');d.append(el('span','small-line',l.t.l),el('span','',timeFor(l.depart)+' '+stationName(l.from)+' → '+timeFor(l.arrive)+' '+stationName(l.to)));legs.append(d);}panel.append(legs);
+  const legs=el('div','trip-legs');for(const l of j.legs){const d=el('div','leg');d.append(el('span','small-line',l.t.l+' · '+transportName(l.t)),el('span','',timeFor(l.depart)+' '+stationName(l.from)+' → '+timeFor(l.arrive)+' '+stationName(l.to)));legs.append(d);}panel.append(legs);
  }
  const proof=el('div','train-evidence');const alternative=j.legs.some(l=>l.t.src==='trenalia-schedule-only');
  const officialPdf=j.legs.some(l=>l.t.src==='official-r4-pdf');
@@ -296,7 +301,7 @@ function renderResultList(){const root=$('results');root.replaceChildren();for(c
    officialPdf?'Origen: cuadro horario oficial R4 (PDF de Rodalies). Solo horario programado hasta que una fuente confirme una estimación para este servicio.':
    alternative?'Origen: Trenalia (horarios Renfe). Solo horario orientativo, sin número de tren ni horas de paradas intermedias confirmadas.':'Origen: Renfe GTFS oficial'];
  if(officialR2&&$('trip-date').value==='2026-11-17')notes.push('17/11: jornada de huelga anunciada. Este cuadro teórico NO acredita servicios mínimos ni circulación efectiva.');
- for(const l of j.legs){if(l.t.scope)notes.push('Ámbito documentado: '+l.t.scope);if(l.proof.length)notes.push(l.proof.join('; '));if(l.platform)notes.push('Vía publicada: '+l.platform);}
+ for(const l of j.legs){if(E.serviceMode(l.t)==='bus')notes.push('Autobús alternativo; consulta punto de recogida oficial, no el andén');if(E.serviceMode(l.t)==='unknown')notes.push('Modo no confirmado; consultar operador');if(l.t.scope)notes.push('Ámbito documentado: '+l.t.scope);if(l.proof.length)notes.push(l.proof.join('; '));if(l.platform)notes.push('Vía publicada: '+l.platform);}
  if(j.kind==='transfer')notes.push(j.connectionRisk?'ATENCIÓN: conexión en riesgo por retraso observado del primer tren; llegada no estimada':'Conexión teórica con margen programado; llegada y enlace no confirmados');
  if(catalog&&Date.now()-Date.parse(catalog.generated_at||'')>48*3600000)notes.push('Catálogo GTFS antiguo: comprobar el horario vigente en Renfe');
  // Dynamic nodes instead of innerHTML from external providers (XSS-safe).
@@ -317,7 +322,7 @@ function gtfsCoverageGaps(range){
  const dates=[range.day,...(range.extra?[datePlus(range.day,1)]:[])];
  const lines=selection.line==='ALL'?[...E.LINES]:[selection.line];
  const quality=catalog?.source_quality?.by_line;
- return dates.flatMap(day=>lines.filter(line=>{const q=quality?.[line]?.by_date?.[day];return q?.active_trip_ids===0||q?.at_least_two_usable_stops===0;}).map(line=>({day,line})));
+ return dates.flatMap(day=>lines.filter(line=>{const q=quality?.[line]?.by_date?.[day];return q?.active_trip_ids===0||q?.at_least_two_usable_stops===0||(!!quality&&Object.keys(quality).length>0&&!q);}).map(line=>({day,line})));
 }
 function showCastelldefelsNotice(show){
  const notice=$('castelldefels-notice');
@@ -332,14 +337,16 @@ function updateSummary(range,scheduleCount,live){const direct=results.filter(x=>
   const outsidePublishedR1=selection.line==='R1'&&catalog?.official_r1_pdf?.exclusions?.length&&
    [selection.from,selection.to].some(code=>catalog.official_r1_pdf.exclusions.includes(stationName(code)));
   if(selection.line==='R7'&&!$('r7-suspension-notice').hidden){
-   st.textContent='Servicio ferroviario suspendido. Consulta arriba la alternativa oficial.';
+   st.textContent='Servicio ferroviario suspendido. Consulta arriba las restricciones del autobús sustitutorio.';
   }else{
   st.textContent=outsidePublishedR1?
    'La estación seleccionada no figura en el cuadro horario R1 actualmente publicado, que cubre L’Hospitalet–Maçanet. No se pueden mostrar trenes sin horarios verificados; consulta las modificaciones del servicio.':
    scheduleCount?'No se han encontrado servicios directos ni conexiones de un transbordo en esta franja. No implica que el servicio esté suspendido.':'No hay servicios GTFS verificables para esta combinación de estaciones, línea y fecha. El inventario no garantiza circulación.';
   const refPdf=catalog?.official_reference?.lines?.find(l=>l.id===selection.line)?.timetable_pdf;
   const a=el('a','','Consultar cuadro horario oficial de '+selection.line);a.href=safeOfficialUrl(refPdf);a.target='_blank';a.rel='noopener noreferrer';st.append(document.createTextNode(' · '),a);}}
- else{st.className='notice '+(cancel?'warn':pos?'good':'neutral');st.textContent=`${direct} directos · ${transfer} con un transbordo · ${etaCount} con hora estimada · ${pos} con posición reciente · ${cancel} cancelados. Sin observación válida se mantiene el horario programado.`;}
+ else{st.className='notice '+(cancel?'warn':pos?'good':'neutral');
+  const modes={rail:0,bus:0,unknown:0,mixed:0};for(const j of results)modes[E.journeyMode(j)]++;
+  st.textContent=direct+' directos · '+transfer+' con un transbordo · '+modes.rail+' ferroviarios · '+modes.bus+' autobús · '+modes.mixed+' mixtos · '+modes.unknown+' modo no confirmado · '+etaCount+' con hora estimada · '+pos+' con posición reciente · '+cancel+' cancelados. Sin observación válida se mantiene el horario programado.';}
  const gaps=gtfsCoverageGaps(range);
  if(gaps.length){st.className='notice warn';st.append(document.createTextNode(' · COBERTURA GTFS INCOMPLETA: '+gaps.map(g=>g.line+' '+g.day).join(', ')+'. Los horarios alternativos pueden ser parciales. No implica suspensión ni cancelación. Consulta el horario oficial.'));}
  const age=Date.now()-Date.parse(catalog?.generated_at||'');
@@ -376,7 +383,7 @@ async function search(){if(!catalog){showToast('El catálogo todavía no está d
   const operationalTask=live?Promise.allSettled(jobs.map(j=>loadJson(j.url,signal))):Promise.resolve([]);
   const daily=await Promise.all(availableDays.map(d=>dayData(d,signal)));
   if(signal.aborted||id!==requestId)return;
-  const trips=daily.flatMap(x=>x.trains.map(t=>({...t,day:x.day})));
+  const trips=daily.flatMap(x=>x.trains.map(t=>({...t,mode:E.serviceMode(t),day:x.day})));
   let scheduled=buildWindow(trips,range);
   // The optional timetable fallback has no reliable train number or individual
   // intermediate stop times. It MUST NOT replace an available GTFS itinerary.
@@ -490,7 +497,7 @@ async function init(){const d=madridDate();lastLocalDay=d;lastCatalogCheck=Date.
  try{
   const response=await loadCatalog(null);catalog=response;
   stationMap=new Map(response.stations.map(s=>[s.id,s]));wirePickers();renderLineOptions();renderOfficialAudit(response);
-  const available=response.lines.filter(x=>x.present);
+  const available=response.lines.filter(x=>x.present);const gtfsLines=response.lines.filter(x=>Number(x.gtfs_trips_in_period)>0).length;
   $('network-tag').textContent=response.reference_only?`Referencia: ${response.stations.length} puntos`:`${response.lines.length} líneas · ${response.stations.length} estaciones`;
   const absent=response.lines.filter(x=>!x.present).map(x=>x.id);
   const generated=Date.parse(response.generated_at||'');
@@ -502,7 +509,7 @@ async function init(){const d=madridDate();lastLocalDay=d;lastCatalogCheck=Date.
    $('status').className='notice warn';$('status').textContent='Todavía no se ha generado data/v2/catalog.json. Los desplegables solo incluyen estaciones verificadas de referencia; no están todas las paradas.';
   }else{
    $('catalog-message').textContent=(staleGTFS?'GTFS desactualizado. ':'')+
-    `Red: ${response.lines.length} líneas · ${response.stations.length} estaciones · GTFS en ${available.length} líneas. El resto usa horarios complementarios cuando están disponibles. Consulta la cobertura detallada abajo.`;
+    `Red: ${response.lines.length} líneas · ${response.stations.length} estaciones · ${available.length} líneas con algún horario estructurado; GTFS en ${gtfsLines} (trenes y buses). El resto usa horarios complementarios cuando están disponibles. Consulta la cobertura detallada abajo.`;
    setHealth(staleGTFS||absent.length?'partial':'good',staleGTFS?'Horario desactualizado':absent.length?'Cobertura parcial':'Red disponible');
   }
   let pair=null;try{pair=JSON.parse(localStorage.getItem('mirodalies-v2-pair')||'null');}catch{}

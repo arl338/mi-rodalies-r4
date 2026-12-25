@@ -8,6 +8,9 @@ function alternative(line){
  const p={date:day,total:1,trains:[{feed:'cercanias',operator:'Renfe Cercanías',train:null,
    product:'Cercanías '+line,depMs:dep*1000,arrMs:(dep+1800)*1000,stops:3}]};
  const out=E.normalizeTrenaliaTimetable(p,from,to,day,line);
+ assert.equal(out[0].mode,'unknown');
+ // A verified railway mode is a precondition for anonymous rail-board enrichment.
+ out[0].mode='rail';
  assert.equal(out.length,1,'Parse expected for '+line);
  return {t:out[0],journey:E.direct(out,from,to,dep-1,dep+1)[0]};
 }

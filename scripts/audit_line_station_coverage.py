@@ -25,6 +25,8 @@ def audit(path: Path):
         raise ValueError("No daily timetable files found")
     counts = defaultdict(Counter)
     source_counts = defaultdict(Counter)
+    mode_counts = defaultdict(Counter)
+    daily_modes = defaultdict(Counter)
     daily_counts = defaultdict(Counter)
     two_stops = Counter()
     daily_sources = defaultdict(Counter)
@@ -50,6 +52,8 @@ def audit(path: Path):
             total += 1
             daily_counts[line][day] += 1
             source_counts[line][train.get("src", "unspecified")] += 1
+            mode_counts[line][train.get('mode','unknown')] += 1
+            daily_modes[(line,day)][train.get('mode','unknown')] += 1
             daily_sources[(line, day)][train.get("src", "unspecified")] += 1
             endpoints[(line, day)][(calls[0][0], calls[-1][0])] += 1
             for i, origin in enumerate(calls):
@@ -88,12 +92,14 @@ def audit(path: Path):
             "daily_quality": {p.stem: {
                 "services": daily_counts[line][p.stem],
                 "sources": dict(daily_sources[(line, p.stem)]),
+                "modes": dict(daily_modes[(line,p.stem)]),
                 "stations_with_calls": sum(bool(counts[(line,s["id"])][p.stem]) for s in inventory),
                 "direct_ordered_station_pairs": len(daily_pairs[(line,p.stem)]),
                 "terminal_pairs": [{"from": a, "to": b, "services": n} for (a,b),n in sorted(endpoints[(line,p.stem)].items())],
                 "status": "no_published_services" if not daily_counts[line][p.stem] else "published_not_exhaustively_verified"
             } for p in days},
             "services_by_source": dict(sorted(source_counts[line].items())),
+            "services_by_mode":dict(mode_counts[line]),
             "two_stop_trips_in_period": two_stops[line],
             "coverage_complete": not missing and not extras[line],
         })
@@ -143,13 +149,14 @@ def audit(path: Path):
         "La presencia de una parada no acredita servicio comercial ni cobertura íntegra.",
         "Las horas son programadas; no se usan feeds de terceros en este informe.",
         "",
-        "| Línea | Estaciones inventario | Con horarios | Sin horarios | Servicios con 2 paradas |",
-        "|---|---:|---:|---:|---:|",
+        "| Línea | Est. inventario | Con horarios | Sin horarios | Tren | Bus | Modo no confirmado | Servicios con 2 paradas |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in report_lines:
         lines_md.append(f"| {row['line']} | {row['reference_stations']} | "
           f"{row['stations_with_published_calls']} | {len(row['missing_station_ids'])} | "
-          f"{row['two_stop_trips_in_period']} |")
+          f"{row['services_by_mode'].get('rail',0)} | {row['services_by_mode'].get('bus',0)} | "
+          f"{row['services_by_mode'].get('unknown',0)} | {row['two_stop_trips_in_period']} |")
     lines_md.extend(["", "## Estaciones sin horarios estructurados", ""])
     for row in report_lines:
         if row["missing_station_names"]:
