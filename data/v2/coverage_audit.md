@@ -1,32 +1,32 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-12-25T20:38:15.676488+01:00  
-**Lote:** \`caf0ffd2e7ddaac8160c\`  
-**Días publicados:** 15; 2026-12-24 a 2027-01-07  
-**Instancias de tren:** 18277
+**Generado:** 2026-12-26T12:01:59.926914+01:00  
+**Lote:** \`d31fea17dc4ae4ef624a\`  
+**Días publicados:** 15; 2026-12-25 a 2027-01-08  
+**Instancias de tren:** 18404
 
 La presencia de una parada no acredita servicio comercial ni cobertura íntegra.
 Las horas son programadas; no se usan feeds de terceros en este informe.
 
 | Línea | Est. inventario | Con horarios | Sin horarios | Tren | Bus | Modo no confirmado | Servicios con 2 paradas |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| R1 | 31 | 27 | 4 | 2191 | 0 | 0 | 0 |
-| R2 | 14 | 14 | 0 | 381 | 0 | 0 | 0 |
-| R2N | 22 | 22 | 0 | 1005 | 0 | 0 | 0 |
-| R2S | 17 | 17 | 0 | 1865 | 0 | 0 | 0 |
+| R1 | 31 | 27 | 4 | 2228 | 0 | 0 | 0 |
+| R2 | 14 | 14 | 0 | 637 | 0 | 0 | 0 |
+| R2N | 22 | 22 | 0 | 935 | 0 | 0 | 0 |
+| R2S | 17 | 17 | 0 | 1732 | 0 | 0 | 0 |
 | R3 | 35 | 29 | 6 | 526 | 6645 | 0 | 3240 |
-| R4 | 40 | 40 | 0 | 2041 | 8 | 0 | 28 |
-| R7 | 7 | 5 | 2 | 65 | 0 | 0 | 0 |
-| R8 | 9 | 9 | 0 | 481 | 0 | 0 | 0 |
+| R4 | 40 | 40 | 0 | 2043 | 8 | 0 | 25 |
+| R7 | 7 | 5 | 2 | 130 | 0 | 0 | 0 |
+| R8 | 9 | 9 | 0 | 482 | 0 | 0 | 0 |
 | RG1 | 44 | 18 | 26 | 136 | 0 | 0 | 0 |
 | RT1 | 6 | 6 | 0 | 143 | 0 | 0 | 0 |
 | RT2 | 7 | 2 | 5 | 240 | 0 | 0 | 240 |
 | RL3 | 9 | 9 | 0 | 124 | 0 | 0 | 0 |
 | RL4 | 18 | 16 | 2 | 150 | 0 | 0 | 0 |
-| R11 | 28 | 28 | 0 | 614 | 0 | 0 | 0 |
-| R13 | 21 | 21 | 0 | 271 | 336 | 0 | 0 |
+| R11 | 28 | 28 | 0 | 615 | 0 | 0 | 0 |
+| R13 | 21 | 21 | 0 | 261 | 312 | 0 | 0 |
 | R14 | 23 | 23 | 0 | 76 | 0 | 0 | 0 |
-| R15 | 20 | 20 | 0 | 530 | 0 | 0 | 0 |
+| R15 | 20 | 20 | 0 | 532 | 0 | 0 | 0 |
 | R16 | 18 | 18 | 0 | 359 | 0 | 0 | 15 |
 | R17 | 9 | 9 | 0 | 90 | 0 | 0 | 0 |
 
