@@ -10,11 +10,13 @@ under Renfe Data CC BY 4.0 with attribution.
 from __future__ import annotations
 import argparse, csv, hashlib, io, json, re, sys, unicodedata, urllib.request, urllib.error, zipfile, traceback, time as clock
 from collections import defaultdict, Counter
+from copy import deepcopy
 from datetime import date, datetime, timedelta, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from reference_stations import apply_reference, resolve_reference_codes
 from service_calendar import weekend_template
+from normalization import MissingTable, station_code, calendar_exceptions, validate_pdf_trip
 from official_r4 import load_reference as load_official_r4, supplement_day as supplement_official_r4, reference_metadata as official_r4_metadata
 from official_r1 import load_reference as load_official_r1, supplement_day as supplement_official_r1, reference_metadata as official_r1_metadata
 from official_rl3 import load_reference as load_official_rl3, supplement_day as supplement_official_rl3, metadata as official_rl3_metadata
@@ -71,11 +73,15 @@ def infer_line(trip, route):
     # geography or a generic C2 label.
     official_branch = re.fullmatch(r'51T[0-9]{4}(R2N|R2S)', rid, re.I)
     if official_branch:
-        return official_branch.group(1).upper()
+        explicit_branch=line_id(short)
+        branch=official_branch.group(1).upper()
+        return branch if explicit_branch in (None,'R2',branch) else None
     # Explicit public Rodalies label has priority. A numeric route id by itself
     # is not a commercial line identifier and must never be interpreted as one.
     explicit = line_id(short)
     if explicit:
+        encoded = re.fullmatch(r'51T[0-9]{4}(R2N|R2S|RG1|RT1|RT2|RL3|RL4|R1[134567]|R[123478])', rid, re.I)
+        if encoded and encoded.group(1).upper()!=explicit: return None
         return explicit
     # Public GTFS may contain "R4 Manresa - St Vicenc" in a descriptive field.
     # Accept only an isolated initial line token, not R4 embedded in free text.
@@ -85,8 +91,8 @@ def infer_line(trip, route):
             return label
     # The old Cercanias GTFS sometimes puts the public R4 label in trip_id.
     suffix = re.search(r'(R2N|R2S|RG1|RT1|RT2|RL3|RL4|R1[134567]|R[123478])$', tid, flags=re.I)
-    if suffix:
-        return line_id(suffix.group(1))
+    if suffix and re.fullmatch(r'51T[0-9]{4}(?:R2N|R2S|RG1|RT1|RT2|RL3|RL4|R1[134567]|R[123478])', rid, re.I):
+        return line_id(suffix.group(1)) if rid.upper().endswith(suffix.group(1).upper()) else None
     for value in (rid, str(trip.get('route_id') or '')):
         if (candidate := line_id(value)):
             return candidate
@@ -102,12 +108,21 @@ def infer_line(trip, route):
 
 def txt(z,name):
     files=[f for f in z.namelist() if f.lower().split('/')[-1]==name]
-    if not files: raise ValueError(f'GTFS missing {name}')
-    return io.TextIOWrapper(z.open(files[0]),encoding='utf-8-sig',errors='replace',newline='')
+    if not files: raise MissingTable(f'GTFS missing {name}')
+    if len(files)!=1: raise ValueError(f'GTFS ambiguous table {name}')
+    return io.TextIOWrapper(z.open(files[0]),encoding='utf-8-sig',errors='strict',newline='')
 
 GTFS_JOIN_KEYS = ('route_id', 'trip_id', 'service_id', 'stop_id', 'parent_station', 'agency_id')
+GTFS_REQUIRED = {
+    'routes.txt': {'route_id'},
+    'trips.txt': {'route_id','trip_id','service_id'},
+    'stops.txt': {'stop_id','stop_name'},
+    'stop_times.txt': {'trip_id','stop_id','stop_sequence','arrival_time','departure_time'},
+    'calendar.txt': {'service_id','start_date','end_date','monday','tuesday','wednesday','thursday','friday','saturday','sunday'},
+    'calendar_dates.txt': {'service_id','date','exception_type'},
+}
 
-def normalized_csv_rows(stream):
+def normalized_csv_rows(stream, table=None):
     """Strip header and relational-ID padding; preserve other raw values.
 
     Renfe routes.txt pads route IDs while trips.txt does not. Without the
@@ -115,13 +130,17 @@ def normalized_csv_rows(stream):
     """
     reader = csv.DictReader(stream)
     if reader.fieldnames is None:
-        return reader
+        raise ValueError('GTFS empty CSV without headers')
     names = [name.strip() if name is not None else name for name in reader.fieldnames]
     if len(names) != len(set(names)):
         raise ValueError('GTFS con columnas duplicadas tras normalizar encabezados')
+    missing = GTFS_REQUIRED.get(table,set())-set(names)
+    if missing: raise ValueError(f'GTFS {table}: missing required columns {sorted(missing)}')
     reader.fieldnames = names
     def normalized():
         for row in reader:
+            if None in row or any(v is None for v in row.values()):
+                raise ValueError('GTFS malformed CSV row')
             for field in GTFS_JOIN_KEYS:
                 if isinstance(row.get(field), str):
                     row[field] = row[field].strip()
@@ -186,11 +205,11 @@ def reconcile_pdf_rail_duplicates(existing, additions):
     return remaining
 
 def load(z,name):
-    with txt(z,name) as f: return list(normalized_csv_rows(f))
+    with txt(z,name) as f: return list(normalized_csv_rows(f,name))
 
 def load_optional(z,name):
     try:return load(z,name)
-    except ValueError:return []
+    except MissingTable:return []
 
 def hms(s):
     try:
@@ -239,19 +258,17 @@ def service_days(calendar, exceptions, dates):
         end = parse_gtfs_date(r.get('end_date'))
         if not sid or start is None or end is None or end < start:
             continue
-        enabled = [str(r.get(w) or '').strip() == '1' for w in week]
+        flags=[str(r.get(w) or '').strip() for w in week]
+        if any(flag not in ('0','1') for flag in flags):continue
+        enabled = [flag == '1' for flag in flags]
         for d in dates:
             if start <= d <= end and enabled[d.weekday()]:
                 days[sid].add(d)
-    for r in exceptions:
-        sid = str(r.get('service_id') or '').strip()
-        d = parse_gtfs_date(r.get('date'))
-        if not sid or d not in requested:
-            continue
-        kind = str(r.get('exception_type') or '').strip()
-        if kind == '1':
+    for (sid,d), kinds in calendar_exceptions(exceptions, parse_gtfs_date, requested).items():
+        if kinds == {'1'}:
             days[sid].add(d)
-        elif kind == '2':
+        else:
+            # Removal and conflicting/invalid exceptions are never assumed active.
             days[sid].discard(d)
     return days
 
@@ -299,10 +316,8 @@ def calendar_diagnostic(calendar, exceptions, trips, dates, source):
 
 
 def stop_key(s):
-    """Prefer 5-digit ADIF codes; retain other numeric GTFS ids when legitimate."""
-    sid=str(s or '').strip()
-    m=re.search(r'(?<!\d)(\d{5})(?!\d)',sid)
-    return m.group(1) if m else sid
+    """Keep raw station IDs; only exact ADIF IDs or explicit parents resolve."""
+    return station_code(s)
 
 def in_catalonia(stop):
     name=norm(stop.get('stop_name'))
@@ -444,7 +459,7 @@ def download(url,max_mb=75):
             clock.sleep(delay)
     raise RuntimeError('GTFS download attempts exhausted')
 
-def parse_archive(raw,source,dates):
+def parse_archive(raw,source,dates,diagnostics=None):
     records=[]
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         routes=unique_id_index(load(z,'routes.txt'),'route_id')
@@ -454,6 +469,14 @@ def parse_archive(raw,source,dates):
         exceptions=load_optional(z,'calendar_dates.txt')
         calendar_diagnostic(calendar,exceptions,trips,dates,source)
         services=service_days(calendar,exceptions,dates)
+        if diagnostics is not None:
+            for row in calendar:
+                start,end=parse_gtfs_date(row.get('start_date')),parse_gtfs_date(row.get('end_date'))
+                if start is None or end is None or end<start or any(str(row.get(w) or '').strip() not in ('0','1') for w in ('monday','tuesday','wednesday','thursday','friday','saturday','sunday')):
+                    diagnostics.append({'source':source,'service_id':row.get('service_id'),'reason':'invalid_calendar_row'})
+            for (sid,day), kinds in calendar_exceptions(exceptions,parse_gtfs_date,set(dates)).items():
+                if kinds not in ({'1'},{'2'}):
+                    diagnostics.append({'source':source,'date':str(day),'service_id':sid,'reason':'conflicting_or_invalid_calendar_exception','values':sorted(kinds)})
         selected={}; all_recognized={}
         route_preview=[]
         for rid,r in list(routes.items())[:7]:
@@ -497,12 +520,11 @@ def parse_archive(raw,source,dates):
         def canonical(sid):
             s=stop_index.get(sid,{})
             parent=s.get('parent_station')
-            if parent in stop_index:
-                return stop_key(parent),stop_index[parent]
-            return stop_key(sid),s
+            code, stop = (stop_key(parent),stop_index[parent]) if parent in stop_index else (stop_key(sid),s)
+            return (code if re.fullmatch(r'\d{5}',code) else source+':'+code),stop
         by_trip=defaultdict(list);catalog_candidates={}
         with txt(z,'stop_times.txt') as f:
-            for r in normalized_csv_rows(f):
+            for r in normalized_csv_rows(f,'stop_times.txt'):
                 tid=r.get('trip_id')
                 if tid not in all_recognized:continue
                 sid=r.get('stop_id')
@@ -516,8 +538,9 @@ def parse_archive(raw,source,dates):
                 a=hms(r.get('arrival_time'));d=hms(r.get('departure_time'))
                 if a is None and d is None:continue
                 a=a if a is not None else d;d=d if d is not None else a
-                try:seq=int(r.get('stop_sequence',0))
-                except ValueError:continue
+                try:seq=int(r.get('stop_sequence') or '')
+                except (ValueError,TypeError):continue
+                if seq<0 or a>d:continue
                 by_trip[tid].append((seq,code,stop,a,d))
         print(f"DIAGNOSTICO {source}: {len(by_trip)} viajes activos con paradas procesables, "
               f"{len(catalog_candidates)} paradas candidatas", flush=True)
@@ -528,7 +551,7 @@ def parse_archive(raw,source,dates):
             mode = route_mode(route)
             stops.sort(key=lambda x:x[0])
             # Skip invalid order, duplicate station calls or truncated itineraries.
-            if any(stops[i][3]<stops[i-1][4] for i in range(1,len(stops))):continue
+            if any(stops[i][0]<=stops[i-1][0] or stops[i][3]<stops[i-1][4] for i in range(1,len(stops))):continue
             clean=[]
             for _,code,stop,a,d in stops:
                 if clean and clean[-1][0]==code and clean[-1][2]==a:continue
@@ -547,17 +570,26 @@ def parse_archive(raw,source,dates):
     print(f"DIAGNOSTICO {source}: {len(records)} instancias de tren generadas", flush=True)
     return records,catalog_candidates
 
-def dedupe(records):
-    """One train per route, service date, origin, departure, destination and number.
-    Select the fullest stop pattern among overlapping official service instances.
-    """
-    unique={}
+def dedupe(records, diagnostics=None):
+    """Collapse only identical/contained source calls. Quarantine conflicting
+    records sharing an endpoint identity rather than invent a merged sequence."""
+    groups=defaultdict(list)
     for r in records:
         stops=r['s']
         key=(r['day'],r['l'],r.get('mode','unknown'),r['n'],stops[0][0],stops[0][2],stops[-1][0],stops[-1][1])
-        old=unique.get(key)
-        if not old or len(stops)>len(old['s']) or (len(stops)==len(old['s']) and r['id']>old['id']):unique[key]=r
-    return list(unique.values())
+        groups[key].append(r)
+    result=[]
+    def contained(short,long):
+        iterator=iter(long)
+        return all(any(call==candidate for candidate in iterator) for call in short)
+    for key, group in groups.items():
+        best=max(group,key=lambda r:(len(r['s']),r['id']))
+        if all(contained(r['s'],best['s']) for r in group):
+            result.append(best)
+        elif diagnostics is not None:
+            diagnostics.append({'source':'gtfs','line':key[1],'date':key[0],
+                'reason':'conflicting_duplicate_itineraries','ids':[r['id'] for r in group]})
+    return result
 
 def reconcile_rl4_fragments(records, reference):
     """Preserve both raw fragments of an exactly corroborated RL4 service.
@@ -623,6 +655,13 @@ def build(cer,md,output,days,base=None):
     # Include the previous service day for GTFS trips with 24:xx–29:xx times.
     dates=[base-timedelta(days=1)]+[base+timedelta(days=i) for i in range(days)]
     results=[]; errors=[]; static_catalog={}; all_stop_candidates={}
+    normalization_issues=[]
+    def reviewed(label, loader):
+        try: return loader()
+        except (OSError,ValueError,KeyError,TypeError,IndexError) as exc:
+            normalization_issues.append({'source':label,'reason':'reference_rejected','detail':str(exc)})
+            errors.append(f'Referencia {label} aislada: {exc}')
+            return None
     # Bind batch identity to every local reference and generator implementation.
     provenance = {}
     for folder in (REFERENCE_FILE.parent, Path(__file__).resolve().parent):
@@ -635,6 +674,7 @@ def build(cer,md,output,days,base=None):
         try:
             # All stops in the published GTFS are potential *station IDs*, not
             # evidence of active timetables on any particular line.
+            source_candidates={}
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
                 all_rows=load(z,'stops.txt')
                 raw_stops=unique_id_index(all_rows,'stop_id')
@@ -644,20 +684,22 @@ def build(cer,md,output,days,base=None):
                     code=stop_key(st.get('stop_id'))
                     if not re.fullmatch(r'\d{5}',code) or not (in_catalonia(st) or verified_border_station(code,st)):
                         continue
-                    if code not in all_stop_candidates:
+                    if code not in source_candidates:
                         try:
                             lat=float(st.get('stop_lat')) if st.get('stop_lat') else None
                             lon=float(st.get('stop_lon')) if st.get('stop_lon') else None
                         except (ValueError,TypeError):
                             lat=lon=None
-                        all_stop_candidates[code]={'name':st.get('stop_name','').strip(),
+                        source_candidates[code]={'name':st.get('stop_name','').strip(),
                                                     'lat':lat,'lon':lon}
-            found,candidates=parse_archive(raw,source,dates)
+            found,candidates=parse_archive(raw,source,dates,normalization_issues)
+            for code,stop in source_candidates.items(): all_stop_candidates.setdefault(code,stop)
             results.extend(found)
             for code,stop in candidates.items():
                 if code not in static_catalog:static_catalog[code]=stop
                 else:static_catalog[code]['lines'].update(stop['lines'])
         except Exception as ex:
+            normalization_issues.append({'source':source,'reason':'gtfs_source_rejected','detail':str(ex)})
             errors.append(f'{source}: {type(ex).__name__}: {ex}')
             print(f"ERROR DE PARSEO {source}: {type(ex).__name__}: {ex}",file=sys.stderr,flush=True)
             traceback.print_exc(file=sys.stderr)
@@ -667,11 +709,12 @@ def build(cer,md,output,days,base=None):
                          '. Revisar las líneas DIAGNOSTICO del job: rutas, '
                          'viajes reconocidos, calendario, paradas y errores de parseo. ' +
                          'No se publican datos ficticios.')
-    rows=dedupe(results)
+    rows=dedupe(results,normalization_issues)
     # Renfe currently splits the first two RL4 calls into an R4-labelled
     # fragment. Do not discard either call: join a uniquely concordant pair
     # only when the reviewed official full row proves every call.
-    rows, rl4_joined = reconcile_rl4_fragments(rows, load_official_supplement())
+    supplementary_reference = reviewed('Additional', load_official_supplement)
+    rows, rl4_joined = reconcile_rl4_fragments(rows, supplementary_reference or {})
     if rl4_joined:
         print("RL4: fragmentos R4 unidos con recorrido RL4 completo y prueba PDF:", rl4_joined, flush=True)
     stations={};by_day=defaultdict(list);by_line=Counter()
@@ -708,13 +751,14 @@ def build(cer,md,output,days,base=None):
     pdf_rl3_meta=None
     pdf_rl3_counts={}
     if len(all_stop_candidates)>=100 and {'78400','78407','78500'}<=set(stations):
-        rl3_ref=load_official_rl3()
+        rl3_ref=reviewed('RL3',load_official_rl3)
+        if rl3_ref is None: rl3_ref={'services':[]}
         for d in dates:
             key=d.isoformat()
-            extra=supplement_official_rl3(d,verified_rail_services(by_day[key]),rl3_ref)
+            extra=(reviewed('RL3:'+key,lambda: supplement_official_rl3(d,verified_rail_services(by_day[key]),rl3_ref,normalization_issues)) or []) if rl3_ref.get('source') else []
             pdf_rl3_counts[key]=len(extra)
             by_day[key].extend(extra)
-        pdf_rl3_meta=official_rl3_metadata(rl3_ref,pdf_rl3_counts)
+        pdf_rl3_meta=official_rl3_metadata(rl3_ref,pdf_rl3_counts) if rl3_ref.get('source') else None
         print('RL3 official PDF adds',sum(pdf_rl3_counts.values()),
               'documented planned trips with 9 verified stations.',flush=True)
     # For R1, the official PDF provides 27 exact station columns for each
@@ -723,13 +767,13 @@ def build(cer,md,output,days,base=None):
     pdf_r1_meta=None
     pdf_r1_counts={}
     if by_line['R1']>0 and {'72305','79500','79200'}<=set(stations) and len(all_stop_candidates)>=100:
-        reference_r1=load_official_r1()
+        reference_r1=reviewed('R1',load_official_r1)
         for d in dates:
             day=d.isoformat()
-            extras=supplement_official_r1(d,verified_rail_services(by_day[day]),reference_r1)
+            extras=reviewed('R1:'+day,lambda: supplement_official_r1(d,verified_rail_services(by_day[day]),reference_r1,normalization_issues)) or [] if reference_r1 else []
             pdf_r1_counts[day]=len(extras)
             by_day[day].extend(extras)
-        pdf_r1_meta=official_r1_metadata(reference_r1,pdf_r1_counts)
+        pdf_r1_meta=official_r1_metadata(reference_r1,pdf_r1_counts) if reference_r1 else None
         print('R1 official PDF adds',sum(pdf_r1_counts.values()),
               'planned trains without removing GTFS.',flush=True)
     # Complement incomplete Renfe stop_times with directly observed cells
@@ -739,23 +783,22 @@ def build(cer,md,output,days,base=None):
     # Synthetic/minimal fixture feeds must not be enriched with production
     # timetables. Full Renfe archives contain the wider Catalan station set.
     if by_line['R4']>0 and {'78710','78805'}<=set(stations) and len(all_stop_candidates)>=100:
-        pdf_ref=load_official_r4()
+        pdf_ref=reviewed('R4',load_official_r4)
         pdf_counts={}
         for d in dates:
             key=d.isoformat()
-            additions=supplement_official_r4(d,verified_rail_services(by_day[key]),pdf_ref)
+            additions=(reviewed('R4:'+key,lambda: supplement_official_r4(d,verified_rail_services(by_day[key]),pdf_ref,normalization_issues)) or []) if pdf_ref else []
             pdf_counts[key]=len(additions)
             by_day[key].extend(additions)
-        pdf_r4_meta=official_r4_metadata(pdf_ref,pdf_counts)
+        pdf_r4_meta=official_r4_metadata(pdf_ref,pdf_counts) if pdf_ref else None
         print('R4 official PDF added',sum(pdf_counts.values()),
               'schedule-only services (GTFS always retained).',flush=True)
     
     # Supplement explicitly printed RT1, RT2, RL4, RG1 and R17 rows. The official PDF
     # contains two inconsistent RL4 source rows; these are excluded rather than
     # fabricated. Do not infer any omitted or greyed-out intermediate stops.
-    supplementary_reference = load_official_supplement()
-    regional_reference = resolve_reference_codes(load_official_regional(),
-                                                 reference_inventory['reference_code_aliases'])
+    regional_reference = reviewed('Regional',lambda: resolve_reference_codes(load_official_regional(),
+                                                 reference_inventory['reference_code_aliases'],normalization_issues))
     supplementary_counts = Counter()
     regional_counts = Counter()
     # Fixture GTFS feeds deliberately contain only a handful of stations.
@@ -768,27 +811,27 @@ def build(cer,md,output,days,base=None):
             (supplementary_reference, supplement_official_supplement, supplementary_counts),
             (regional_reference, supplement_official_regional, regional_counts),
         ):
+            if ref is None: continue
             for d in dates:
                 key = d.isoformat()
-                extras = supplement(d, verified_rail_services(by_day[key]), ref)
+                extras = reviewed(supplement.__module__+':'+key,lambda: supplement(d, verified_rail_services(by_day[key]), ref, normalization_issues)) or []
                 extras = reconcile_pdf_rail_duplicates(by_day[key], extras)
+                accepted=[]
                 for train in extras:
-                    for code, _arrival, _departure in train['s']:
-                        if code not in stations or train['l'] not in stations[code].get('reference_lines', []):
-                            raise ValueError(
-                                f'Horario PDF {train["l"]} refiere a una parada sin pertenencia '
-                                f'oficial verificada: {code}'
-                            )
+                    if not validate_pdf_trip(train,stations):
+                        normalization_issues.append({'source':train['src'],'line':train['l'],'id':train['id'],'reason':'invalid_station_membership_or_chronology'})
+                        continue
                     counts[train['l']] += 1
-                by_day[key].extend(extras)
+                    accepted.append(train)
+                by_day[key].extend(accepted)
     print('Additional official PDF schedules:', dict(supplementary_counts), flush=True)
     print('Verified regional PDF schedules:', dict(regional_counts), flush=True)
 
     # R2 Nord and R2 Sud must be separate commercial lines. The official CER
     # ZIP currently omits the branch route IDs; import only verified printed
     # PDF cells, with source validity and no guessed intermediate stops.
-    r2_reference = load_official_r2()
-    r2_expiry = date.fromisoformat(r2_reference["valid_through"])
+    r2_reference = reviewed('R2',load_official_r2)
+    r2_expiry = date.fromisoformat(r2_reference["valid_through"]) if r2_reference else date.min
     if production_feed and base > r2_expiry:
         errors.append(
             "El cuadro oficial R2 Nord/Sud ha caducado el "+str(r2_expiry)+
@@ -803,12 +846,15 @@ def build(cer,md,output,days,base=None):
             ": revisar su sustitución en la web de Rodalies.")
     r2_counts = Counter()
     r2_count_by_day = {}
-    if production_feed:
+    if production_feed and r2_reference:
         for d in dates:
             key = d.isoformat()
             # Reassign only a unique, complete, positively matched official
             # branch row. GTFS journey identity, clocks and stops remain intact.
-            report = reconcile_official_r2(d, by_day[key], r2_reference)
+            candidate_day=deepcopy(by_day[key])
+            report = reviewed('R2:'+key,lambda: reconcile_official_r2(d, candidate_day, r2_reference))
+            if report is None: continue
+            by_day[key]=candidate_day
             r2_count_by_day[key] = report
             r2_counts.update({line: report.get(line, 0) for line in ('R2N','R2S')})
         # The source has a verified special R2 Nord service from Barcelona
@@ -825,10 +871,25 @@ def build(cer,md,output,days,base=None):
             reference_inventory['line_station_counts']['R2N']=sum('R2N' in s.get('reference_lines',[]) for s in stations.values())
             st.setdefault("official_service_variants",[]).append(
                 "R2N: Estació de França → Aeroport (documented PDF special service)")
-    pdf_r2_meta=official_r2_metadata(r2_reference,r2_count_by_day)
+    pdf_r2_meta=official_r2_metadata(r2_reference,r2_count_by_day) if r2_reference else {'status':'reference_rejected'}
     pdf_r2_meta['reconciled_counts'] = dict(r2_counts)
     print('R2 Nord/Sud: unique GTFS journeys classified by reviewed PDF:',dict(r2_counts),flush=True)
 
+    # Final source boundary for every PDF adapter. A rejected row does not
+    # prevent publication of unrelated, validated schedules.
+    for day, daily in by_day.items():
+        valid=[]
+        for train in daily:
+            if train.get('src','').startswith('official-') and not validate_pdf_trip(train,stations):
+                normalization_issues.append({'source':train['src'],'line':train['l'],'id':train['id'],'reason':'invalid_station_membership_or_chronology'})
+            else:
+                valid.append(train)
+        by_day[day]=valid
+    # Keep actual published supplement counts consistent after quarantine.
+    for meta, source in ((pdf_r1_meta,'official-r1-pdf'),(pdf_r4_meta,'official-r4-pdf'),(pdf_rl3_meta,'official-rl3-pdf')):
+        if meta is not None:
+            field='supplement_count_by_day' if source=='official-r4-pdf' else 'count_by_day'
+            meta[field]={day:sum(t.get('src')==source for t in daily) for day,daily in by_day.items()}
     # Published stop-level schedules include verified official PDFs as well as
     # Renfe GTFS. Refresh the station-level coverage AFTER the PDF supplements;
     # otherwise RL3 (and PDF-only calls) appear as 'sin horario' in the UI.
@@ -875,11 +936,12 @@ def build(cer,md,output,days,base=None):
     if audit_path.exists():
         try:
             raw_audit=json.loads(audit_path.read_text(encoding='utf8'))
-            if cer is not None and raw_audit.get('gtfs_sha256')==hashlib.sha256(cer).hexdigest():
+            if cer is not None and raw_audit.get('gtfs_sha256')==hashlib.sha256(cer).hexdigest() and raw_audit.get('date_start')==str(dates[0]) and raw_audit.get('date_end')==str(dates[-1]):
                 source_quality={'source_sha256':raw_audit['gtfs_sha256'],
                                 'by_line':{k:{field:val for field,val in info.items() if field!='samples'}
                                            for k,info in raw_audit['by_line'].items()},
-                                'discarded_stop_times':raw_audit.get('discarded_stop_times',{})}
+                                'discarded_stop_times':raw_audit.get('discarded_stop_times',{}),
+                                'calendar_audit':raw_audit.get('calendar_audit',{})}
             else:
                 errors.append('La auditoría de la fuente corresponde a otro ZIP GTFS: no se usa como evidencia.')
         except (ValueError,TypeError,KeyError) as exc:
@@ -898,8 +960,8 @@ def build(cer,md,output,days,base=None):
         ("Additional", "additional_official_timetables.json", "validated_on"),
         ("Regional", "official_regional_verified.json", "source_verified_on"),
     ):
-        doc = json.loads((REFERENCE_FILE.parent / filename).read_text(encoding="utf8"))
-        verified = date.fromisoformat(doc[field])
+        verified = reviewed(label+' review date',lambda: date.fromisoformat(json.loads((REFERENCE_FILE.parent / filename).read_text(encoding='utf8'))[field]))
+        if verified is None: continue
         age = (base - verified).days
         document_review.append({"source": label, "verified_on": str(verified),
                                 "age_days": age, "review_due": age >= 30,
@@ -908,6 +970,7 @@ def build(cer,md,output,days,base=None):
             errors.append(f"Referencia PDF {label}: {age} días desde revisión; vigencia pendiente de contraste.")
     catalog={
        'document_review':document_review,
+       'normalization':{'schema':1,'status':'review_required' if normalization_issues else 'validated','counts':dict(Counter(i['reason'] for i in normalization_issues)),'issues':normalization_issues},
        'input_provenance':provenance,'schema':2,'mode_schema':1,'batch_id':batch_id,'generated_at':datetime.now(TZ).isoformat(),
        'coverage_start':base.isoformat(),'coverage_end':dates[-1].isoformat(),
        'source':'Renfe Data GTFS + PDF oficials R1/R2N/R2S/R4/RL3/RT1/RT2/RL4/RG1/R17/R11/R13/R14/R15/R16; horaris programats, no circulació confirmada',
@@ -919,11 +982,11 @@ def build(cer,md,output,days,base=None):
        'official_r1_pdf':pdf_r1_meta,
        'official_rl3_pdf':pdf_rl3_meta,
        'official_r2_pdf':pdf_r2_meta,
-       'regional_official_pdf':{'sources':regional_reference['sources'], 'counts':dict(regional_counts),
-             'notes':regional_reference['notes'], 'seasonal_sources':regional_reference.get('seasonal_sources',[])},
-       'additional_official_pdf':{'sources':supplementary_reference['sources'],
-            'counts':dict(supplementary_counts), 'excluded':supplementary_reference['excluded'],
-            'note':supplementary_reference['note']},
+       'regional_official_pdf':{'sources':(regional_reference or {}).get('sources',[]), 'counts':dict(regional_counts),
+             'notes':(regional_reference or {}).get('notes',[]), 'seasonal_sources':(regional_reference or {}).get('seasonal_sources',[])},
+       'additional_official_pdf':{'sources':(supplementary_reference or {}).get('sources',[]),
+            'counts':dict(supplementary_counts), 'excluded':(supplementary_reference or {}).get('excluded',[]),
+            'note':(supplementary_reference or {}).get('note','Reference rejected')},
        'lines':[{'id':line,'name':LINE_NAMES.get(line,line),'present':sum(mode_counts[line].values())>0,
                  'scheduled_trips_in_period':sum(mode_counts[line].values()),
                  'gtfs_trips_in_period':by_line[line],
@@ -931,7 +994,7 @@ def build(cer,md,output,days,base=None):
                  'bus_trips_in_period':mode_counts[line]['bus'],
                  'unknown_mode_trips_in_period':mode_counts[line]['unknown']} for line in LINES],
        'stations':sorted([dict(r,lines=sorted(r['lines'],key=lambda x:LINES.index(x))) for r in stations.values()],key=lambda x:norm(x['name'])),
-       'warnings':errors+([f'GTFS sin servicios identificables de las líneas: {", ".join(l for l in LINES if by_line[l]==0)}'] if any(by_line[l]==0 for l in LINES) else [])+audit['warnings']
+       'warnings':errors+([f'Normalización: {len(normalization_issues)} incidencias de fuentes o coincidencias parciales; consultar diagnóstico por servicio. No equivalen a cancelaciones.'] if normalization_issues else [])+([f'GTFS sin servicios identificables de las líneas: {", ".join(l for l in LINES if by_line[l]==0)}'] if any(by_line[l]==0 for l in LINES) else [])+audit['warnings']
     }
     (out/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print('GTFS V2:',len(rows),'recorridos únicos,',len(stations),'estaciones,',len([x for x in LINES if by_line[x]]),'de',len(LINES),'líneas. Periodo:',base,dates[-1], '(incluye día previo para horarios 24:xx)');print('Líneas:',dict(by_line))

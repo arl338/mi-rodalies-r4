@@ -225,6 +225,12 @@ function renderQuality(quality,range){
  const intro=el('p','subtle','Informe de cobertura generado '+new Date(quality.checked_at).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})+'. '+(age>36*3600000?'ATENCIÓN: informe de más de 36 horas. ':'')+
  'Las cifras miden presencia de horarios por estación y día civil; no prueban todas las frecuencias ni circulación.');
  root.append(intro);
+ const normalization=quality.source_states?.normalization;
+ if(normalization?.status==='review_required'){
+  const affected=(normalization.issues||[]).filter(i=>!i.line||selection.line==='ALL'||i.line===selection.line);
+  if(affected.length)root.append(el('p','notice warn','Control de fuentes: '+affected.length+' registros con coincidencia parcial, ambigüedad o fuente no válida. Se mantienen los horarios verificados disponibles; esto no acredita una cancelación.'));
+ }
+
  if(Number.isFinite(summary.reference_station_days_with_calls)&&summary.reference_station_days>0)root.append(el('p','subtle','Todo el período: '+summary.reference_station_days_with_calls+'/'+summary.reference_station_days+' combinaciones línea-estación-fecha con horarios publicados ('+fmtCoverage(summary.reference_station_days_with_calls,summary.reference_station_days)+').'));
  const chosenDay=range.day;
  const days=[chosenDay,...(range.extra?[datePlus(chosenDay,1)]:[])];

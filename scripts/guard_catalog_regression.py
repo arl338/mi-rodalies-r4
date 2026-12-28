@@ -36,21 +36,23 @@ def evaluate(previous: dict, current: dict) -> list[str]:
         problems.append(f"Commercial lines with any scheduled calls collapsed: {pactive} -> {cactive}")
     original = {x["id"]: x for x in previous["lines"]}
     new = {x["id"]: x for x in current["lines"]}
-    for line in ("R1", "R3", "R4"):
+    for line in sorted(set(original)|set(new)):
         if line not in original or line not in new:
             problems.append(f"Missing major commercial line: {line}")
             continue
         n = int(original[line]["scheduled_trips_in_period"])
         m = int(new[line]["scheduled_trips_in_period"])
-        if n >= 500 and m < n * 0.50:
-            problems.append(f"Major line {line} lost over half its programmed trips: {n} -> {m}")
+        if original[line]["present"] and not new[line]["present"]:
+            problems.append(f"Commercial line {line} lost all published service: {n} -> {m}")
+        elif n >= 20 and m < n * 0.50:
+            problems.append(f"Line {line} lost over half its programmed trips: {n} -> {m}")
     return problems
 
 def daily_source_warnings(previous: dict, current: dict) -> list[str]:
     """Compare identical service dates; source anomalies are not cancellations."""
     warnings = []
-    old = previous.get("source_quality", {}).get("by_line", {})
-    new = current.get("source_quality", {}).get("by_line", {})
+    old = (previous.get("source_quality") or {}).get("by_line", {})
+    new = (current.get("source_quality") or {}).get("by_line", {})
     for line, quality in sorted(new.items()):
         prior = old.get(line, {}).get("by_date", {})
         for day, counts in sorted(quality.get("by_date", {}).items()):
@@ -66,10 +68,38 @@ def daily_source_warnings(previous: dict, current: dict) -> list[str]:
                 warnings.append(f"{line} {day}: GTFS trip IDs fell over 40%: {p} -> {n}")
     return warnings
 
+def overlap_warnings(previous, current):
+    """Same civil dates, separate modes and station arrival/departure opportunities.
+    Changes in an official timetable can be legitimate; do not fabricate replacement
+    service. Severe whole-line/date disappearance requires review before publication.
+    """
+    hard, warnings = [], []
+    for line, row in current.get("lines",{}).items():
+        old = previous.get("lines",{}).get(line,{})
+        for day, after in row.get("days",{}).items():
+            before = old.get("days",{}).get(day)
+            if not before: continue
+            p,n = before.get("planned_services",0),after.get("planned_services",0)
+            if p>=2 and n==0:
+                hard.append(f"{line} {day}: all {p} planned services disappeared")
+            for mode,count in before.get("modes",{}).items():
+                actual=after.get("modes",{}).get(mode,0)
+                if count>=2 and actual<count*.5:
+                    warnings.append(f"{line} {day}: {mode} coverage fell {count} -> {actual}")
+            for sid,station in old.get("stations",{}).items():
+                prior=station.get("days",{}).get(day,{})
+                now=row.get("stations",{}).get(sid,{}).get("days",{}).get(day,{})
+                for direction in ("incoming","outgoing"):
+                    if prior.get(direction,0)>0 and now.get(direction,0)==0:
+                        warnings.append(f"{line} {day} {sid}: no {direction} calls (previous {prior[direction]})")
+    return hard,warnings
+
 def main() -> None:
     ap=argparse.ArgumentParser()
     ap.add_argument("--previous",type=Path,required=True)
     ap.add_argument("--current",type=Path,required=True)
+    ap.add_argument("--previous-quality",type=Path)
+    ap.add_argument("--current-quality",type=Path)
     args=ap.parse_args()
     if not args.previous.exists():
         print("QUALITY GUARD: no existing catalog, new installation or missing baseline; verify other integrity gates")
@@ -79,6 +109,10 @@ def main() -> None:
     for warning in daily_source_warnings(previous,current):
         print('SOURCE COVERAGE WARNING: '+warning)
     problems=evaluate(previous,current)
+    if args.previous_quality and args.current_quality and args.previous_quality.exists():
+        hard,warnings=overlap_warnings(json.loads(args.previous_quality.read_text()),json.loads(args.current_quality.read_text()))
+        problems.extend(hard)
+        for warning in warnings: print("COVERAGE WARNING: "+warning)
     if problems:
         print("CRITICAL REGRESSION: refusing to publish a potentially incomplete timetable")
         for p in problems:

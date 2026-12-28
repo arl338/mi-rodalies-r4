@@ -40,7 +40,7 @@ class TransportMode(unittest.TestCase):
         raw=fixture()
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            (root/'source_audit.json').write_text(json.dumps({'gtfs_sha256':hashlib.sha256(raw).hexdigest(),'by_line':{}}))
+            (root/'source_audit.json').write_text(json.dumps({'date_start':'2026-11-11','date_end':'2026-11-12','gtfs_sha256':hashlib.sha256(raw).hexdigest(),'by_line':{}}))
             catalog=b.build(raw,None,root,1,base=date(2026,11,12))
             line=next(l for l in catalog['lines'] if l['id']=='R3')
             self.assertEqual((line['rail_trips_in_period'],line['bus_trips_in_period'],line['unknown_mode_trips_in_period']),(1,1,1))

@@ -8,6 +8,7 @@ from datetime import datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from service_calendar import weekend_template
+from normalization import ordered_pdf_coverage, select_pdf_rows
 
 TZ=ZoneInfo("Europe/Madrid")
 REFERENCE=Path(__file__).resolve().parents[1]/"data/reference/r4_official_timetable.json"
@@ -50,26 +51,11 @@ def materialize_day(day,reference):
     return out
 
 def duplicate_gtfs(source,existing):
-    # Require two independent station/time witnesses (<= 2 minutes).
-    # Opposite directions can't match two ordered stops of the same journey.
-    src={x[0]:(i,x[2]) for i,x in enumerate(source["s"])}
-    for train in existing:
-        if train.get("l")!="R4":continue
-        first_index=None
-        for code, _arrival, departure in train.get("s",[]):
-            if code not in src:continue
-            index, expected=src[code]
-            if abs(expected-departure)>120:continue
-            if first_index is not None and index>first_index:return True
-            first_index=index if first_index is None else min(first_index,index)
-    return False
+    return any(ordered_pdf_coverage(source,t,120,False) for t in existing)
 
-def supplement_day(day,gtfs,reference):
-    additional=[]
-    for pdf in materialize_day(day,reference):
-        if duplicate_gtfs(pdf,gtfs) or duplicate_gtfs(pdf,additional):continue
-        additional.append(pdf)
-    return additional
+def supplement_day(day,existing,reference,diagnostics=None):
+    return select_pdf_rows(materialize_day(day,reference),existing,120,False,diagnostics)
+
 
 def reference_metadata(reference,count_by_day):
     return {"source":reference["source"],

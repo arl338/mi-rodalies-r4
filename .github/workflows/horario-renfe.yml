@@ -46,16 +46,13 @@ jobs:
           node --check app.js
           node --check engine.js
           node --check reliability.js
-          node tests/test_engine.cjs
-          node tests/test_feed_schemas.cjs
-          node tests/test_precision.cjs
-          node tests/test_r2_official_engine.cjs
-          node tests/test_transport_mode.cjs
-          node tests/test_r2_generic_fallback.cjs
-          node tests/test_reliability.cjs
-          node tests/test_realtime_evidence.cjs
-          node tests/test_alert_freshness.cjs
-          node tests/test_christmas_2026.cjs
+          # Offline regression suite only; public providers are sampled later.
+          for test in tests/*.cjs; do
+            case "$test" in
+              *test_live_anonymous_eta.cjs|*test_trenalia_alignment.cjs|*test_trenalia_live.cjs) continue ;;
+            esac
+            node "$test"
+          done
           # Testes unitarios del generador; los test_ui*.py usan Playwright y se ejecutan en navegador aparte.
           python -m unittest discover -s tests -p 'test_[!u]*.py' -q
       - name: Verificar frescura del lote diario en horario de Madrid
@@ -89,12 +86,15 @@ jobs:
           Path('/tmp/rodalies-cer.zip').write_bytes(raw)
           print('Fuente GTFS Cercanías descargada una única vez:', len(raw), 'bytes')
           PY
+      - name: Fijar fecha de servicio del lote (Madrid)
+        if: steps.freshness.outputs.refresh == 'true'
+        run: echo "RODALIES_DATE=$(TZ=Europe/Madrid date +%F)" >> "$GITHUB_ENV"
       - name: Auditar paradas originales GTFS Renfe
         if: steps.freshness.outputs.refresh == 'true'
-        run: python scripts/audit_gtfs.py --zip /tmp/rodalies-cer.zip --days 14 --out data/v2/source_audit.json
+        run: python scripts/audit_gtfs.py --zip /tmp/rodalies-cer.zip --date "$RODALIES_DATE" --days 14 --out data/v2/source_audit.json
       - name: Obtener GTFS Renfe y contrastar líneas con Generalitat
         if: steps.freshness.outputs.refresh == 'true'
-        run: python scripts/build_network.py --cer-zip /tmp/rodalies-cer.zip --days 14 --out data/v2
+        run: python scripts/build_network.py --cer-zip /tmp/rodalies-cer.zip --date "$RODALIES_DATE" --days 14 --out data/v2
       - name: Validar integridad temporal, lotes y paradas por línea
         if: steps.freshness.outputs.refresh == 'true'
         run: python scripts/validate_generated.py --out data/v2 --days 14
@@ -165,7 +165,7 @@ jobs:
           PY
       - name: Evitar publicar pérdidas masivas de trenes o paradas
         if: steps.freshness.outputs.refresh == 'true'
-        run: python scripts/guard_catalog_regression.py --previous /tmp/rodalies-previous-catalog.json --current data/v2/catalog.json
+        run: python scripts/guard_catalog_regression.py --previous /tmp/rodalies-previous-catalog.json --current data/v2/catalog.json --previous-quality /tmp/rodalies-previous-quality.json --current-quality data/v2/quality.json
       - name: Guardar catálogo y horarios oficiales
         if: steps.freshness.outputs.refresh == 'true'
         shell: bash

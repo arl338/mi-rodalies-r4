@@ -12,6 +12,7 @@ from datetime import datetime,time,timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from service_calendar import weekend_template
+from normalization import ordered_pdf_coverage, select_pdf_rows
 
 REFERENCE=Path(__file__).resolve().parents[1]/'data/reference/r1_official_timetable.json'
 SOURCE='https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R1.pdf'
@@ -102,23 +103,11 @@ def materialize_day(day,ref):
     return result
 
 def same_service(pdf,gtfs):
-    """Two exact independent station/time cells, same line and stop order.
-    Never suppress a train one minute before or after another one.
-    """
-    if gtfs.get('l')!='R1':return False
-    stamps={s[0]:s[2] for s in pdf['s']}
-    consecutive=[s for s in gtfs.get('s',[]) if s[0] in stamps and s[2]==stamps[s[0]]]
-    if len(consecutive)<2:return False
-    pdfindices=[list(stamps).index(s[0]) for s in consecutive]
-    return all(pdfindices[i]>pdfindices[i-1] for i in range(1,len(pdfindices)))
+    return ordered_pdf_coverage(pdf,gtfs,0,False)
 
-def supplement_day(day,gtfs,reference):
-    additions=[]
-    for pdf in materialize_day(day,reference):
-        if any(same_service(pdf,t) for t in gtfs) or any(same_service(pdf,t) for t in additions):
-            continue
-        additions.append(pdf)
-    return additions
+def supplement_day(day,existing,reference,diagnostics=None):
+    return select_pdf_rows(materialize_day(day,reference),existing,0,False,diagnostics)
+
 
 def reference_metadata(reference,counts):
     return {'source':reference['source'],'document_sha256':reference['pdf_sha256'],

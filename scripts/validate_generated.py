@@ -24,6 +24,8 @@ def validate(out,days=14,min_stations=10):
     if source_audit.exists():
         source_doc = json.loads(source_audit.read_text(encoding='utf8'))
         assert source_doc.get('gtfs_sha256') == c['source_quality']['source_sha256'], 'Auditoría de origen no corresponde al catálogo'
+        for day,audit in source_doc.get('calendar_audit',{}).items():
+            assert not audit.get('generator_only_service_ids'), 'Calendario no corroborado: '+day
     assert len(set(x['id'] for x in c['lines']))==19
     assert all(isinstance(x['present'],bool) for x in c['lines'])
     stations={s['id']:s for s in c['stations']}

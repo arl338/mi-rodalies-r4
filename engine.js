@@ -16,10 +16,10 @@ function scopedLine(value,nucleus,verifiedCatalanStation=false){
  const legacy=norm(value).toUpperCase().replace(/\s/g,'');
  return (catalanNucleus(nucleus)||verifiedCatalanStation)?(CATALAN_LEGACY[legacy]||''):'';
 }
-function n(v){if(v===null||v===undefined||v==='')return null;const x=Number(v);return Number.isFinite(x)?x:null;}
+function n(v){if(typeof v!=='number'&&(typeof v!=='string'||!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v.trim())))return null;const x=Number(v);return Number.isFinite(x)?x:null;}
 function truth(v){return v===true||v==='true'||v===1;}
 function rows(r){if(Array.isArray(r))return r;for(const v of [r?.trains,r?.alerts,r?.departures,r?.results,r?.data?.trains,r?.data?.departures,r?.board?.departures,r?.items,r?.features])if(Array.isArray(v))return v;return [];}
-function ts(v){if(typeof v==='number')return v>=1e12?Math.floor(v/1000):v;if(typeof v==='string'){if(/^\d+$/.test(v))return ts(Number(v));const d=Date.parse(v);return Number.isFinite(d)?Math.floor(d/1000):null;}return null;}
+function ts(v){if(typeof v==='number')return Number.isFinite(v)&&v>=0?(v>=1e12?Math.floor(v/1000):v):null;if(typeof v==='string'){if(/^\d+$/.test(v))return ts(Number(v));if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})$/i.test(v)||!serviceDay(v.slice(0,10)))return null;const d=Date.parse(v);return Number.isFinite(d)?Math.floor(d/1000):null;}return null;}
 // Explicit GTFS modes. Legacy CER/MD without mode is unverified;
  // verified official PDF rows describe railway-only calls by construction.
 function serviceMode(t){
@@ -42,8 +42,11 @@ function ageSeconds(stamp,now){
 function sourceStamp(o){return o?.generated_ts??o?.generated_at??o?.generatedAt??o?.updatedAt??o?.updated_at??o?.reported_at??o?.last_updated;}
 function sourceAge(o,now){return ageSeconds(sourceStamp(o),now);}
 function serviceDay(value){
- const d=String(value??'').trim();
- return /^\d{4}-\d{2}-\d{2}$/.test(d)?d:/^\d{8}$/.test(d)?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6):'';
+ const raw=String(value??'').trim();
+ const d=/^\d{8}$/.test(raw)?raw.slice(0,4)+'-'+raw.slice(4,6)+'-'+raw.slice(6):raw;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return '';
+ const ms=Date.parse(d+'T00:00:00Z');
+ return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===d?d:'';
 }
 function observationAge(rowStamp,rawAge,obj,now,{allowHeaderOnly=false}={}){
  const header=sourceStamp(obj),headerAge=sourceAge(obj,now);
@@ -104,12 +107,14 @@ function normalizeBoard(obj,source,now,requestedStation=''){const overallAge=sou
   const scheduledOnly=/^(scheduled|timetabled|planificado|programado)$/i.test(state.trim());
   const explicitDelay=(ds!==null||dm!==null);
   if(tt==='SCHEDULED'||scheduledOnly&&!explicitDelay||estimated===planned&&!explicitDelay&&tt!=='ESTIMATED')estimated=null;
-  const station=String(r.stationCode??r.station_code??r.stop_id??obj?.station?.code??requestedStation??'');
+  const station=String(r.stationCode??r.station_code??r.stop_id??obj?.station?.code??requestedStation??'').trim();
   if(requestedStation&&station&&station!==String(requestedStation))continue;
   const nucleus=r.nucleo??r.nucleus??r.core??obj?.station?.nucleo??'';
   if(foreignNucleus(nucleus))continue;
   const scoped=!!requestedStation&&station===String(requestedStation);
-  out.push({source,number:num,trip,day:serviceDay(r.service_day??r.day??r.startDate??r.trip?.startDate),...directionFields(r),line:scopedLine(r.line,nucleus,scoped)||scopedLine(r.product,nucleus,scoped)||scopedLine(r.route,nucleus,scoped),planned,estimated,stale:truth(r.stale)||truth(obj?.stale),
+  const rawDay=r.service_day??r.day??r.startDate??r.trip?.startDate,day=serviceDay(rawDay);
+  if(rawDay!=null&&!day)continue;
+  out.push({source,number:num,trip,day,...directionFields(r),line:scopedLine(r.line,nucleus,scoped)||scopedLine(r.product,nucleus,scoped)||scopedLine(r.route,nucleus,scoped),planned,estimated,stale:truth(r.stale)||truth(obj?.stale),
    platform:String(r.platform??r.track??r.via??''),cancelled:rowStamp!=null&&(truth(r.cancelled)||/cancel|suprim|anula|supprim|suppress|suspend/i.test(state)),
    age,station,destinationCode:String(r.destinationCode??r.destination_code??''),
    destinationName:String(r.destinationName??r.destination??r.headsign??''),raw:r});
@@ -138,7 +143,9 @@ function normalizePositions(obj,source,now){const out=[],overallAge=sourceAge(ob
    const seconds=n(run.delay_s??p.delay_s??run.delaySeconds??p.delaySeconds);
    const minutes=n(run.delayMinutes??p.delayMinutes??run.delay_minutes??p.delay_minutes);
    const delaySeconds=seconds!==null?seconds:minutes!==null?minutes*60:null;
-   out.push({source,trip,number:num,line:ln,day:serviceDay(run.day??run.service_day??run.startDate??p.service_day),age,
+   const rawDay=run.day??run.service_day??run.startDate??p.service_day,day=serviceDay(rawDay);
+   if(rawDay!=null&&!day)continue;
+   out.push({source,trip,number:num,line:ln,day,age,
     ...directionFields({...p,...run}),currentStop:String(run.stop_id??p.stop_id??run.currentStationCode??p.currentStationCode??'').trim(),
     stale:truth(run.stale)||truth(p.stale),cancelled:truth(run.cancelled),reported,category,
     delaySeconds:delaySeconds!==null&&delaySeconds>=-600&&delaySeconds<=7200?delaySeconds:null});

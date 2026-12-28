@@ -8,6 +8,7 @@ from datetime import datetime,time,timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from service_calendar import weekend_template
+from normalization import ordered_pdf_coverage, select_pdf_rows
 
 REFERENCE=Path(__file__).resolve().parents[1]/'data/reference/rl3_official_timetable.json'
 SOURCE='https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/RL3RL4.pdf'
@@ -48,18 +49,11 @@ def materialize_day(day,reference):
  return trains
 
 def duplicate(candidate,t):
- if t.get('l')!='RL3':return False
- c=candidate['s']
- if candidate['n'] and t.get('n') and candidate['n']!=t['n']:return False
- original={s[0]:s[2] for s in t.get('s',[])}
- return sum(code in original and abs(tm-original[code])<=60 for code,_,tm in c)>=2
+    return ordered_pdf_coverage(candidate,t,60,True)
 
-def supplement_day(day,gtfs,reference):
- out=[]
- for pdf in materialize_day(day,reference):
-  if any(duplicate(pdf,t) for t in gtfs) or any(duplicate(pdf,t) for t in out):continue
-  out.append(pdf)
- return out
+def supplement_day(day,existing,reference,diagnostics=None):
+    return select_pdf_rows(materialize_day(day,reference),existing,60,True,diagnostics)
+
 
 def metadata(doc,counts):
  return {'source':doc['source'],'document_sha256':doc['pdf_sha256'],

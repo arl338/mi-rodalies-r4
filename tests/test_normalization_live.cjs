@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const E=require('../engine.js');
+const now=1798459200;
+assert.equal(E.n(true),null);
+assert.equal(E.n([]),null);
+assert.equal(E.n(' '),null);
+assert.equal(E.n('12.5'),12.5);
+assert.equal(E.ts('2026-12-28T15:00:00'),null,'No browser-local timestamp');
+assert.equal(E.ts('2026-02-30T15:00:00Z'),null,'Invalid civil date rejected');
+assert.equal(E.ts('2026-12-28T15:00:00+01:00'),Date.parse('2026-12-28T14:00:00Z')/1000);
+const b={generated_ts:now,departures:[{line:'R4',tripId:'test',stationCode:'78710',service_day:'20260230',planned_ts:now+120,estimated_ts:now+180,timestamp:now}]};
+assert.equal(E.normalizeBoard(b,'test',now,'78710').length,0);
+assert.equal(E.normalizePositions({trains:[{tripId:'test',line:'R4',day:'2026-02-30',timestamp:now}]},'test',now).length,0);
+console.log('OK: strict external date/number/timestamp normalization');

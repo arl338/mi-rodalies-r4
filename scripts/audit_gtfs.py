@@ -2,7 +2,7 @@
 """Audit original Renfe GTFS stop_times before any line/station corrections."""
 import json, io, zipfile, hashlib, argparse
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 import build_network as B
 
@@ -26,10 +26,11 @@ def audit_calendar(calendar, exceptions, trips, routes, requested, valid):
         weekly = set()
         added = set()
         removed = set()
+        invalid = set()
         for row in calendar:
             sid = str(row.get("service_id") or "").strip()
             start, end = parse(row.get("start_date")), parse(row.get("end_date"))
-            if sid in relevant and start and end and start <= day <= end:
+            if sid in relevant and start and end and start <= day <= end and all(str(row.get(w) or '').strip() in ('0','1') for w in weekdays):
                 covered.add(sid)
                 if str(row.get(weekdays[day.weekday()]) or "").strip() == "1":
                     weekly.add(sid)
@@ -41,7 +42,9 @@ def audit_calendar(calendar, exceptions, trips, routes, requested, valid):
                     added.add(sid)
                 elif kind == "2":
                     removed.add(sid)
-        active = (weekly | added) - removed
+                else:
+                    invalid.add(sid)
+        active = (weekly | added) - removed - invalid
         generator = {sid for sid in relevant if day in valid.get(sid, set())}
         by_line = defaultdict(Counter)
         for (sid, line), count in weights.items():
@@ -54,11 +57,12 @@ def audit_calendar(calendar, exceptions, trips, routes, requested, valid):
             "independent_only_service_ids": sorted(active - generator),
             "generator_only_service_ids": sorted(generator - active),
             "conflicting_exception_service_ids": sorted(added & removed),
+            "invalid_exception_service_ids":sorted(invalid),
         }
     return report
 
-def analyze(raw,days=14):
-    base=datetime.now(B.TZ).date()
+def analyze(raw,days=14,base=None):
+    base=base or datetime.now(B.TZ).date()
     requested=[base+timedelta(days=i) for i in range(-1,days)]
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         routes=B.unique_id_index(B.load(z,'routes.txt'),'route_id')
@@ -74,7 +78,7 @@ def analyze(raw,days=14):
         mode_by_tid={tid:B.route_mode(routes.get(t.get('route_id'),{})) for tid,(_,t) in selected.items()}
         raw_counts=Counter();kept_counts=Counter();discarded=Counter();sample=defaultdict(list)
         with B.txt(z,'stop_times.txt') as f:
-            for row in B.normalized_csv_rows(f):
+            for row in B.normalized_csv_rows(f,'stop_times.txt'):
                 tid=row.get('trip_id')
                 if tid not in selected:continue
                 raw_counts[tid]+=1
@@ -132,9 +136,10 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--days',type=int,default=14)
     ap.add_argument('--out',default='data/v2/source_audit.json')
     ap.add_argument('--zip')
+    ap.add_argument('--date',type=date.fromisoformat)
     args=ap.parse_args()
     raw=Path(args.zip).read_bytes() if args.zip else B.download(B.CERCANIAS)
-    report=analyze(raw,args.days)
+    report=analyze(raw,args.days,args.date)
     out=Path(args.out);out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf8')
     print('AUDITORIA FUENTE ZIP SHA256',report['gtfs_sha256'],flush=True)

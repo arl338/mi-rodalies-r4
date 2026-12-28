@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='mi-rodalies-v2.3.6-20261225-sincronizacion';
-const STATIC=['./','./index.html','./styles.css?v=236','./engine.js?v=236-20261225-sincronizacion','./reliability.js?v=236-20261225-sincronizacion','./app.js?v=236-20261225-sincronizacion','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='mi-rodalies-v2.3.7-20261228-normalizacion';
+const STATIC=['./','./index.html','./styles.css?v=237','./engine.js?v=237-20261228-normalizacion','./reliability.js?v=237-20261228-normalizacion','./app.js?v=237-20261228-normalizacion','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(x=>x.startsWith('mi-rodalies-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;

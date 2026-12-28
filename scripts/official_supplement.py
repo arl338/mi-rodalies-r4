@@ -9,6 +9,7 @@ from datetime import datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from service_calendar import is_verified_holiday
+from normalization import ordered_pdf_coverage, select_pdf_rows
 
 REFERENCE = Path(__file__).resolve().parents[1] / 'data/reference/additional_official_timetables.json'
 TZ = ZoneInfo('Europe/Madrid')
@@ -65,18 +66,8 @@ def materialize_day(day, reference):
                        'src':'official-supplement-pdf', 'dest':stops[-1][0], 's':stops})
     return result
 
-def duplicate(candidate, existing):
-    if candidate['l']!=existing.get('l'):return False
-    if candidate['n'] and str(existing.get('n') or '').isdigit() and str(int(candidate['n']))!=str(int(existing['n'])):
-        return False
-    published = {s[0]:s[2] for s in candidate['s']}
-    return sum(code in published and abs(published[code]-t)<=60
-               for code, _a, t in existing.get('s', []))>=2
+def duplicate(candidate,existing):
+    return ordered_pdf_coverage(candidate,existing,60,True)
 
-def supplement_day(day, existing, reference):
-    additions=[]
-    for service in materialize_day(day, reference):
-        if any(duplicate(service, old) for old in existing+additions):
-            continue
-        additions.append(service)
-    return additions
+def supplement_day(day,existing,reference,diagnostics=None):
+    return select_pdf_rows(materialize_day(day,reference),existing,60,True,diagnostics)

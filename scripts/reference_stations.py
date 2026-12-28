@@ -32,7 +32,7 @@ def reference_id(name):
     return 'ref:' + hashlib.sha256(normalize(name).encode('utf-8')).hexdigest()[:16]
 
 
-def resolve_reference_codes(document, aliases):
+def resolve_reference_codes(document, aliases, diagnostics=None):
     """Use the same exact inventory crosswalk for PDF and GTFS station IDs.
 
     Keep original reference IDs when no unique code has been established.
@@ -42,7 +42,10 @@ def resolve_reference_codes(document, aliases):
     for service in document.get('services', []):
         calls = [[aliases.get(code, code), minute] for code, minute in service['stops']]
         if len({code for code, _ in calls}) != len(calls):
-            raise ValueError(f"Reference station resolution duplicates a stop: {service['line']} {service['train_number']}")
+            if diagnostics is None:
+                raise ValueError(f"Reference station resolution duplicates a stop: {service['line']} {service['train_number']}")
+            diagnostics.append({'source':'regional','line':service['line'],'id':service['train_number'],'reason':'reference_alias_collision'})
+            continue
         services.append({**service, 'stops': calls})
     return {**document, 'services': services}
 
@@ -93,13 +96,9 @@ def apply_reference(stations, candidates, scheduled_lines, canonical, known_line
         possible = set()
         for value in variants:
             possible.update(by_name.get(normalize(value), set()))
-        # Prefer a code already present in published schedules only if unique;
-        # otherwise the station remains a separate, clearly reference-only
-        # candidate until an explicit crosswalk is established.
-        real = sorted(x for x in possible if x in stations)
-        if len(real) == 1:
-            code = real[0]
-        elif not real and len(possible) == 1:
+        # A schedule being active is not proof of identity if another
+        # exact-name candidate exists. Keep the reference separate.
+        if len(possible) == 1:
             code = next(iter(possible))
         else:
             code = reference_id(name)

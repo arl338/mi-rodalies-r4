@@ -25,7 +25,7 @@ class QualityGate(unittest.TestCase):
         raw=make_zip()
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)
-            audit={'gtfs_sha256':hashlib.sha256(raw).hexdigest(), 'by_line':{'R4':{'usable_two_stop_trips':0,'samples':[]}}, 'discarded_stop_times':{}}
+            audit={'date_start':'2026-11-11','date_end':'2026-11-13','gtfs_sha256':hashlib.sha256(raw).hexdigest(), 'by_line':{'R4':{'usable_two_stop_trips':0,'samples':[]}}, 'discarded_stop_times':{}}
             (path/'source_audit.json').write_text(json.dumps(audit),encoding='utf8')
             c=b.build(raw,None,path,2,base=date(2026,11,12))
             self.assertEqual(c['source_quality']['by_line']['R4']['usable_two_stop_trips'],0)

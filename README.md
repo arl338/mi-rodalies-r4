@@ -1,4 +1,4 @@
-# Mi Rodalies Catalunya · V2.3.6
+# Mi Rodalies Catalunya · V2.3.7
 
 PWA gratuita para consultar horarios **programados** Renfe GTFS y contrastar observaciones operativas a través de Valfiguer y RadarDeTrenes. No confirma que un tren esté circulando.
 
@@ -102,3 +102,13 @@ node tests/test_alert_freshness.cjs
 ## V2.3.6 — Sincronización de publicación, 25/12/2026
 
 Durante la verificación de V2.3.5 se observó en un navegador que GitHub Raw devolvía el catálogo anterior y los horarios del nuevo lote, mientras GitHub Pages ya disponía de la publicación completa. La app rechazó esa mezcla como era debido. Ahora coteja ambos catálogos, toma el más reciente verificable y prefiere su origen; los ficheros diarios, de calidad y de diagnóstico directo prueban el mismo identificador de lote incluso cuando se recuperan desde otro origen. Nunca se retrocede a un catálogo anterior en una sesión abierta. Si no puede obtenerse un lote coherente, se mantiene el error explícito; no se muestran datos mezclados.
+
+## V2.3.7 — Normalización y control preventivo de fuentes
+
+- Identificadores opacos para GTFS, códigos ADIF exactos y alias verificados. Los conflictos no se resuelven por similitud ni por disponibilidad.
+- Tablas GTFS con encabezados mínimos, codificación UTF-8 estricta y distinción entre ausencia y formato inválido; fecha Madrid fijada para auditoría y generación.
+- Excepciones de calendario contradictorias se excluyen y se registran; controles de cronología y duplicados incompatibles.
+- Todos los adaptadores PDF aplican comprobación común de llamadas ordenadas. Coincidencias parciales o ambiguas no son pruebas de cobertura completa; se registran, sin duplicar ni inventar servicios.
+- Referencias PDF inválidas se aíslan; conserva los servicios GTFS válidos. La desaparición masiva o total no explicada de una línea/fecha se bloquea, y los cambios de cobertura por estación, modo y sentido de circulación quedan en diagnóstico.
+- Validación estricta de números, fechas y marcas temporales en fuentes operativas. Las muestras externas se prueban aparte de las regresiones reproducibles; no son prueba de circulación.
+- La pantalla de calidad indica inconsistencias de normalización. Un aviso no demuestra cancelación. Las referencias sin vigencia confirmada siguen identificadas como tales.
