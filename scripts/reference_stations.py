@@ -28,6 +28,25 @@ def _unique_index(rows):
     return indexed
 
 
+def reference_id(name):
+    return 'ref:' + hashlib.sha256(normalize(name).encode('utf-8')).hexdigest()[:16]
+
+
+def resolve_reference_codes(document, aliases):
+    """Use the same exact inventory crosswalk for PDF and GTFS station IDs.
+
+    Keep original reference IDs when no unique code has been established.
+    Never change stop clocks, source evidence, train identity or order.
+    """
+    services = []
+    for service in document.get('services', []):
+        calls = [[aliases.get(code, code), minute] for code, minute in service['stops']]
+        if len({code for code, _ in calls}) != len(calls):
+            raise ValueError(f"Reference station resolution duplicates a stop: {service['line']} {service['train_number']}")
+        services.append({**service, 'stops': calls})
+    return {**document, 'services': services}
+
+
 def apply_reference(stations, candidates, scheduled_lines, canonical, known_lines):
     """Add network stations by unique *exact* normalized match or verified ID.
 
@@ -56,6 +75,7 @@ def apply_reference(stations, candidates, scheduled_lines, canonical, known_line
     by_name = _unique_index(names)
     unresolved, ambiguous = [], []
     matched = set()
+    reference_code_aliases = {}
     for reference in document['stations']:
         name = reference['name']
         variants = [name]
@@ -82,11 +102,13 @@ def apply_reference(stations, candidates, scheduled_lines, canonical, known_line
         elif not real and len(possible) == 1:
             code = next(iter(possible))
         else:
-            code = 'ref:' + hashlib.sha256(normalize(name).encode('utf-8')).hexdigest()[:16]
+            code = reference_id(name)
             if len(possible) > 1:
                 ambiguous.append({'name': name, 'candidate_ids': sorted(possible)})
             else:
                 unresolved.append(name)
+        if not code.startswith('ref:'):
+            reference_code_aliases[reference_id(name)] = code
         if code not in stations:
             candidate = candidates.get(code, {})
             stations[code] = {
@@ -115,6 +137,7 @@ def apply_reference(stations, candidates, scheduled_lines, canonical, known_line
     return {'source': document['source'], 'checked_on': document['checked_on'],
             'reference_station_count': len(document['stations']),
             'line_station_counts': counts,
+            'reference_code_aliases': reference_code_aliases,
             'unresolved_names': unresolved,
             'ambiguous_matches': ambiguous,
             'note': 'Inventario indicativo de red, separado de horarios GTFS y de horarios de paso reales.'}

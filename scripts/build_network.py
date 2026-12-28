@@ -13,7 +13,7 @@ from collections import defaultdict, Counter
 from datetime import date, datetime, timedelta, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from reference_stations import apply_reference
+from reference_stations import apply_reference, resolve_reference_codes
 from service_calendar import weekend_template
 from official_r4 import load_reference as load_official_r4, supplement_day as supplement_official_r4, reference_metadata as official_r4_metadata
 from official_r1 import load_reference as load_official_r1, supplement_day as supplement_official_r1, reference_metadata as official_r1_metadata
@@ -754,7 +754,8 @@ def build(cer,md,output,days,base=None):
     # contains two inconsistent RL4 source rows; these are excluded rather than
     # fabricated. Do not infer any omitted or greyed-out intermediate stops.
     supplementary_reference = load_official_supplement()
-    regional_reference = load_official_regional()
+    regional_reference = resolve_reference_codes(load_official_regional(),
+                                                 reference_inventory['reference_code_aliases'])
     supplementary_counts = Counter()
     regional_counts = Counter()
     # Fixture GTFS feeds deliberately contain only a handful of stations.

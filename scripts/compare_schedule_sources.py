@@ -19,6 +19,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 import official_r1, official_r2, official_r4, official_rl3, official_regional, official_supplement
+from reference_stations import resolve_reference_codes
 
 ROOT=Path(__file__).resolve().parents[1]
 TZ=ZoneInfo("Europe/Madrid")
@@ -72,7 +73,7 @@ def call_compare(pdf,gtfs,require_number=True):
             'exact_printed_calls':sum(d==0 for d in delta),
             'max_delta_seconds':max(delta),'cells':len(delta)}
 
-def official_rows(day):
+def official_rows(day, reference_code_aliases=None):
     result=defaultdict(list); metadata={}
     # These materializers deliberately represent only previously reviewed
     # cells; most ordinary references have no asserted end-of-validity date.
@@ -84,6 +85,8 @@ def official_rows(day):
     for module,lines in groups:
         try:
             ref=module.load_reference()
+            if module is official_regional:
+                ref=resolve_reference_codes(ref, reference_code_aliases or {})
             rows=module.materialize_day(day,ref)
             for row in rows:result[row['l']].append(row)
             for line in lines:
@@ -269,7 +272,7 @@ def compare(data_dir,day,cache=None,fetch=False):
         p=read(previous)
         if p.get('batch_id')==catalog.get('batch_id'):
             od_gtfs.extend(t for t in p['trains'] if t.get('src') in GTFS_SOURCES)
-    rows,meta=official_rows(day)
+    rows,meta=official_rows(day,catalog.get('network_reference',{}).get('reference_code_aliases',{}))
     registry=read(ROOT/'data/reference/generalitat_lines.json')
     line_registry={item['id']:item for item in registry.get('lines',[])}
     results=[]; query_cache={}; deadline=time.monotonic()+80
