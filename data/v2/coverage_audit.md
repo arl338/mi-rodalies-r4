@@ -1,33 +1,33 @@
 # Auditoría automática de horarios, líneas y estaciones
 
-**Generado:** 2026-12-27T12:13:21.993452+01:00  
-**Lote:** \`3cb34c9ecbca74423aae\`  
-**Días publicados:** 15; 2026-12-26 a 2027-01-09  
-**Instancias de tren:** 18442
+**Generado:** 2026-12-28T16:14:11.605779+01:00  
+**Lote:** \`1010d6cb1d3b4c83db64\`  
+**Días publicados:** 15; 2026-12-27 a 2027-01-10  
+**Instancias de tren:** 17685
 
 La presencia de una parada no acredita servicio comercial ni cobertura íntegra.
 Las horas son programadas; no se usan feeds de terceros en este informe.
 
 | Línea | Est. inventario | Con horarios | Sin horarios | Tren | Bus | Modo no confirmado | Servicios con 2 paradas |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| R1 | 31 | 27 | 4 | 2248 | 0 | 0 | 0 |
-| R2 | 14 | 14 | 0 | 842 | 0 | 0 | 0 |
-| R2N | 22 | 22 | 0 | 870 | 0 | 0 | 0 |
-| R2S | 17 | 17 | 0 | 1608 | 0 | 0 | 0 |
-| R3 | 35 | 29 | 6 | 526 | 6645 | 0 | 3240 |
-| R4 | 40 | 40 | 0 | 2044 | 8 | 0 | 25 |
-| R7 | 7 | 5 | 2 | 163 | 0 | 0 | 0 |
-| R8 | 9 | 9 | 0 | 482 | 0 | 0 | 0 |
+| R1 | 31 | 27 | 4 | 2264 | 0 | 0 | 0 |
+| R2 | 14 | 14 | 0 | 1040 | 0 | 0 | 0 |
+| R2N | 22 | 22 | 0 | 728 | 0 | 0 | 0 |
+| R2S | 17 | 17 | 0 | 1342 | 0 | 0 | 0 |
+| R3 | 35 | 29 | 6 | 476 | 6202 | 0 | 3024 |
+| R4 | 40 | 40 | 0 | 1985 | 8 | 0 | 24 |
+| R7 | 7 | 5 | 2 | 196 | 0 | 0 | 0 |
+| R8 | 9 | 9 | 0 | 450 | 0 | 0 | 0 |
 | RG1 | 44 | 18 | 26 | 136 | 0 | 0 | 0 |
 | RT1 | 6 | 6 | 0 | 143 | 0 | 0 | 0 |
 | RT2 | 7 | 2 | 5 | 240 | 0 | 0 | 240 |
 | RL3 | 9 | 9 | 0 | 124 | 0 | 0 | 0 |
-| RL4 | 18 | 16 | 2 | 150 | 0 | 0 | 0 |
-| R11 | 28 | 28 | 0 | 613 | 0 | 0 | 0 |
-| R13 | 21 | 21 | 0 | 252 | 288 | 0 | 0 |
-| R14 | 23 | 23 | 0 | 76 | 0 | 0 | 0 |
-| R15 | 20 | 20 | 0 | 534 | 0 | 0 | 0 |
-| R16 | 18 | 18 | 0 | 360 | 0 | 0 | 15 |
+| RL4 | 18 | 16 | 2 | 147 | 0 | 0 | 0 |
+| R11 | 28 | 28 | 0 | 583 | 0 | 0 | 0 |
+| R13 | 21 | 21 | 0 | 268 | 336 | 0 | 0 |
+| R14 | 23 | 12 | 11 | 72 | 0 | 0 | 0 |
+| R15 | 20 | 20 | 0 | 511 | 0 | 0 | 0 |
+| R16 | 18 | 18 | 0 | 344 | 0 | 0 | 14 |
 | R17 | 9 | 9 | 0 | 90 | 0 | 0 | 0 |
 
 ## Estaciones sin horarios estructurados
@@ -43,6 +43,8 @@ Las horas son programadas; no se usan feeds de terceros en este informe.
 **RT2**: Altafulla-Tamarit, El Vendrell, L'Arboç, Sant Vicenç de Calders, Torredembarra
 
 **RL4**: Sant Vicenç de Castellet, Terrassa Estació del Nord
+
+**R14**: Juneda, L'Espluga de Francolí, La Floresta, La Riba, Les Borges Blanques, Lleida-Pirineus, Montblanc, Puigverd de Lleida-Artesa de Lleida, Vilaverd, Vimbodí i Poblet, Vinaixa
 
 ## Horarios fuera del inventario comercial
 
