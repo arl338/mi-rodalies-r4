@@ -17,6 +17,8 @@ def hh(h,m):return int(datetime.fromisoformat(f'{DAY}T{h:02}:{m:02}:00+01:00').t
 def train(n,dep,arr):
  return {'id':'fixture-'+n,'n':n,'l':'R4','mode':'rail','src':'cer','route_id':'51T0001R4','s':[[ORIGIN,dep,dep],[DEST,arr,arr]]}
 trips=[train('77512',hh(8,0),hh(8,40)),train('77514',hh(8,20),hh(9,0))]
+trips[0]['official_pdf_matches']=[{'printed_number':'77512'}] # legacy cached batch
+trips[1]['historical_pdf_matches']=[{'printed_number':'77514'}] # normalized batch
 catalog={'schema':2,'batch_id':BATCH,'generated_at':DAY+'T06:55:00+01:00','coverage_start':DAY,'coverage_end':'2027-01-10',
  'lines':[{'id':'R4','name':'R4','present':True,'gtfs_trips_in_period':2,'scheduled_trips_in_period':2}],
  'stations':[{'id':ORIGIN,'name':'Terrassa Est','lines':['R4'],'reference_lines':['R4'],'schedule_lines':['R4']},{'id':DEST,'name':'Barcelona-Plaça de Catalunya','lines':['R4'],'reference_lines':['R4'],'schedule_lines':['R4']}],
@@ -67,6 +69,10 @@ def run():
    assert page.locator('#results .train-card').count()==2
    assert 'Horario contrastado' in page.locator('#results .train-card').nth(0).inner_text()
    assert '08:04' in page.locator('#results .train-card').nth(0).inner_text()
+   assert 'Cuadro oficial cotejado' not in page.locator('#results .train-card').nth(0).inner_text()
+   assert 'Cuadro oficial cotejado' not in page.locator('#results .train-card').nth(1).inner_text()
+   assert 'plantilla PDF histórica' in page.locator('#results .train-card').nth(0).text_content()
+   assert 'plantilla PDF histórica' in page.locator('#results .train-card').nth(1).text_content()
    assert 'Horarios discrepantes' in page.locator('#results .train-card').nth(1).inner_text()
    assert '08:20' in page.locator('#results .train-card').nth(1).inner_text()
    assert 'Cancelado' not in page.locator('#results .train-card').nth(1).inner_text()

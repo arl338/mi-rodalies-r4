@@ -59,14 +59,25 @@ jobs:
         run: |
           echo "RODALIES_DATE=$(TZ=Europe/Madrid date +%F)" >> "$GITHUB_ENV"
           python scripts/pdf_validity.py --date "$(TZ=Europe/Madrid date +%F)" --out /tmp/rodalies-pdf-snapshot.json
+      - name: Descargar fuente GTFS Cercanías verificable
+        run: |
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'scripts')
+          from build_network import download, CERCANIAS
+          raw = download(CERCANIAS)
+          Path('/tmp/rodalies-cer.zip').write_bytes(raw)
+          print('Fuente GTFS Cercanías descargada una única vez:', len(raw), 'bytes')
+          PY
       - name: Verificar frescura del lote diario en horario de Madrid
         id: freshness
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            python scripts/check_daily_refresh.py --out data/v2 --mode schedule --pdf-snapshot /tmp/rodalies-pdf-snapshot.json --github-output "$GITHUB_OUTPUT"
+            python scripts/check_daily_refresh.py --out data/v2 --mode schedule --pdf-snapshot /tmp/rodalies-pdf-snapshot.json --gtfs-zip /tmp/rodalies-cer.zip --github-output "$GITHUB_OUTPUT"
           else
-            python scripts/check_daily_refresh.py --out data/v2 --mode force --pdf-snapshot /tmp/rodalies-pdf-snapshot.json --github-output "$GITHUB_OUTPUT"
+            python scripts/check_daily_refresh.py --out data/v2 --mode force --pdf-snapshot /tmp/rodalies-pdf-snapshot.json --gtfs-zip /tmp/rodalies-cer.zip --github-output "$GITHUB_OUTPUT"
           fi
       - name: Conservar catálogo validado anterior como referencia de calidad
         if: steps.freshness.outputs.refresh == 'true'
@@ -78,18 +89,6 @@ jobs:
           if [ -f data/v2/quality.json ]; then
             cp data/v2/quality.json /tmp/rodalies-previous-quality.json
           fi
-      - name: Descargar fuente GTFS Cercanías verificable
-        if: steps.freshness.outputs.refresh == 'true'
-        run: |
-          python - <<'PY'
-          import sys
-          from pathlib import Path
-          sys.path.insert(0, 'scripts')
-          from build_network import download, CERCANIAS
-          raw = download(CERCANIAS)
-          Path('/tmp/rodalies-cer.zip').write_bytes(raw)
-          print('Fuente GTFS Cercanías descargada una única vez:', len(raw), 'bytes')
-          PY
       - name: Auditar paradas originales GTFS Renfe
         if: steps.freshness.outputs.refresh == 'true'
         run: python scripts/audit_gtfs.py --zip /tmp/rodalies-cer.zip --date "$RODALIES_DATE" --days 14 --out data/v2/source_audit.json
@@ -98,7 +97,7 @@ jobs:
         run: python scripts/build_network.py --cer-zip /tmp/rodalies-cer.zip --date "$RODALIES_DATE" --days 14 --pdf-snapshot /tmp/rodalies-pdf-snapshot.json --out data/v2
       - name: Validar integridad temporal, lotes y paradas por línea
         if: steps.freshness.outputs.refresh == 'true'
-        run: python scripts/validate_generated.py --out data/v2 --days 14
+        run: python scripts/validate_generated.py --out data/v2 --days 14 --require-pdf-policy
       - name: Auditar todas las líneas y estaciones por día y fuente
         if: steps.freshness.outputs.refresh == 'true'
         run: python scripts/audit_line_station_coverage.py --out data/v2
@@ -225,3 +224,12 @@ jobs:
           done
           echo 'No se ha podido publicar el catálogo sin sobrescribir cambios' >&2
           exit 1
+
+      - name: Conservar evidencia de comprobación de fuentes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rodalies-source-fingerprints
+          path: /tmp/rodalies-pdf-snapshot.json
+          retention-days: 7
+          if-no-files-found: warn

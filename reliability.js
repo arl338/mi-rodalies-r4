@@ -115,8 +115,13 @@ const scheduleLabels=Object.freeze({
 });
 function scheduleEvidence(j){
  const st=j.scheduleContrast?.status||'unavailable';
- const officialProof=j.legs.every(l=>l.t.r2_branch_source||l.t.rl4_fragment_proof||Array.isArray(l.t.official_pdf_matches)&&l.t.official_pdf_matches.length>0);
- const proofCount=j.legs.filter(l=>l.t.r2_branch_source||l.t.rl4_fragment_proof||Array.isArray(l.t.official_pdf_matches)&&l.t.official_pdf_matches.length>0).length;
+ // Historical PDF templates and structurally joined GTFS fragments are never
+ // evidence that the official timetable was checked for this service date.
+ const dated=l=>{const t=l.t,p=t.pdf_date_proof,b=t.r2_branch_source;
+   return Boolean((p&&p.date===(t.day||civilDay(t.s[0][2]))&&p.sha256&&p.planner_url)||
+     (b&&/^[a-f0-9]{64}$/.test(b.sha256||'')&&b.source_url&&b.valid_on===(t.day||civilDay(t.s[0][2]))));};
+ const proofCount=j.legs.filter(dated).length;
+ const officialProof=j.legs.length>0&&proofCount===j.legs.length;
  return {status:st,label:scheduleLabels[st]||scheduleLabels.unavailable,problem:['discrepant_times','identity_conflict','ambiguous'].includes(st),officialProof,proofCount};
 }
 function validQuality(data,catalog){

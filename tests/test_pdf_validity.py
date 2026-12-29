@@ -40,6 +40,14 @@ class PdfValidity(unittest.TestCase):
         self.assertEqual(snapshot_hashes(missing,DAY),{})
         invalid=copy.deepcopy(doc);invalid["sources"][next(iter(invalid["sources"]))]["sha256"]="invalid"
         self.assertEqual(snapshot_hashes(invalid,DAY),{})
+        inconsistent=copy.deepcopy(doc)
+        row=next(iter(inconsistent["sources"].values()))
+        row["status"]="UNAVAILABLE"
+        self.assertEqual(snapshot_hashes(inconsistent,DAY),{})
+        row["sha256"]=None
+        self.assertEqual(len(snapshot_hashes(inconsistent,DAY)),15)
+        row["status"]="UNCHANGED"
+        self.assertEqual(snapshot_hashes(inconsistent,DAY),{})
 
     def test_secondary_daily_run_checks_pdf_changes_before_skipping(self):
         doc=snapshot()
@@ -107,6 +115,20 @@ class PdfValidity(unittest.TestCase):
         self.assertEqual(len(rows["R4"]),0)
         self.assertGreater(meta["R4"]["historical_or_pending_rows"],0)
         self.assertNotEqual(meta["R4"]["status"],"reviewed_current_fingerprint_cells")
+
+    def test_production_validation_refuses_missing_pdf_policy_or_source_audit(self):
+        from validate_generated import validate
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            catalog={"schema":2,"batch_id":"fixturevalid12345","source":"fixture",
+                     "lines":[{}]*19,"source_quality":{"source_sha256":"a"*64}}
+            (root/"catalog.json").write_text(json.dumps(catalog))
+            with self.assertRaisesRegex(AssertionError,"Required PDF policy evidence missing"):
+                validate(root,require_pdf_policy=True)
+            catalog["pdf_validity"]={"schema":1}
+            (root/"catalog.json").write_text(json.dumps(catalog))
+            with self.assertRaisesRegex(AssertionError,"Required source audit missing"):
+                validate(root,require_pdf_policy=True)
 
     def test_default_dated_ledger_empty(self):
         self.assertEqual(load_confirmations(),{})

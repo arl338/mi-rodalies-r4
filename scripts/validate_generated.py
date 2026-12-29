@@ -14,22 +14,33 @@ from datetime import datetime
 
 TZ=ZoneInfo('Europe/Madrid')
 
-def validate(out,days=14,min_stations=10):
+def validate(out,days=14,min_stations=10,require_pdf_policy=False):
     path=Path(out)
     c=json.loads((path/'catalog.json').read_text(encoding='utf8'))
     assert c['schema']==2 and isinstance(c.get('batch_id'),str) and len(c['batch_id'])>=12
     assert c.get('source') and len(c['lines'])==19
     assert isinstance(c.get('source_quality'),dict) and c['source_quality'].get('source_sha256'), 'El catálogo no está contrastado con el mismo GTFS original que la auditoría; se bloquea la publicación'
     pdf_policy=c.get('pdf_validity')
+    if require_pdf_policy:
+        assert isinstance(pdf_policy,dict) and pdf_policy.get('schema')==1, 'Required PDF policy evidence missing'
+        assert (path/'source_audit.json').is_file(), 'Required source audit missing'
     if pdf_policy is not None:
-        from pdf_validity import fingerprint_digest, load_confirmations, decide_pdf
+        from pdf_validity import fingerprint_digest, load_confirmations, decide_pdf, load_sources, HASH
         hashes=pdf_policy['hashes']
         assert pdf_policy['date']==c['coverage_start'] and pdf_policy['fingerprint_digest']==fingerprint_digest(hashes), 'Inconsistent PDF fingerprint evidence'
+        if require_pdf_policy:
+            day=date.fromisoformat(c['coverage_start'])
+            checked=datetime.fromisoformat(pdf_policy['checked_at'])
+            generated=datetime.fromisoformat(c['generated_at'])
+            assert checked.tzinfo and generated.tzinfo and checked.astimezone(TZ).date()==day and checked<=generated, 'PDF check not scoped to catalog generation'
+            assert set(hashes)==set(load_sources(today=day)) and all(h is None or isinstance(h,str) and HASH.fullmatch(h) for h in hashes.values()), 'Invalid or missing PDF source scope'
         proofs=load_confirmations()
     source_audit = path/'source_audit.json'
     if source_audit.exists():
         source_doc = json.loads(source_audit.read_text(encoding='utf8'))
         assert source_doc.get('gtfs_sha256') == c['source_quality']['source_sha256'], 'Auditoría de origen no corresponde al catálogo'
+        if require_pdf_policy:
+            assert source_doc.get('date_start')==str(date.fromisoformat(c['coverage_start'])-timedelta(days=1)) and source_doc.get('date_end')==c['coverage_end'], 'Source audit date range mismatch'
         for day,audit in source_doc.get('calendar_audit',{}).items():
             assert not audit.get('generator_only_service_ids'), 'Calendario no corroborado: '+day
     assert len(set(x['id'] for x in c['lines']))==19
@@ -49,6 +60,16 @@ def validate(out,days=14,min_stations=10):
         assert d['schema']==2 and d['day']==str(day) and d.get('batch_id')==c['batch_id'], 'Mezcla de lotes GTFS'
         for train in d['trains']:
             assert train['l'] in {line['id'] for line in c['lines']}
+            if require_pdf_policy:
+                assert not train.get('official_pdf_matches'), 'Undated PDF matching improperly presented as official evidence'
+                if train.get('r2_branch_source'):
+                    from pdf_validity import reference_state
+                    branch=train['r2_branch_source']
+                    status=reference_state(train['l'],day,hashes)
+                    assert (train['l'] in ('R2N','R2S') and branch.get('valid_on')==str(day)
+                            and status['state']=='pdf_fingerprint_verified'
+                            and branch.get('source_url')==status['source_url']
+                            and branch.get('sha256')==status['observed_sha256']), 'R2 proof not current for service date'
             if pdf_policy is not None and train.get('src','').startswith('official-'):
                 original=train.get('pdf_date_proof')
                 assert original and decide_pdf(train,day,hashes,proofs) is None and train['pdf_date_proof']==original, 'PDF-only row lacks exact dated source proof'
@@ -98,4 +119,5 @@ def validate(out,days=14,min_stations=10):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--out',default='data/v2');ap.add_argument('--days',type=int,default=14)
-    args=ap.parse_args();validate(args.out,args.days)
+    ap.add_argument('--require-pdf-policy',action='store_true')
+    args=ap.parse_args();validate(args.out,args.days,require_pdf_policy=args.require_pdf_policy)

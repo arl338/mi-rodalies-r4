@@ -5,10 +5,12 @@ import json
 import os
 import re
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.request
 from collections import Counter
 from pathlib import Path
-from datetime import datetime
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from urllib.parse import urlparse
 
@@ -55,8 +57,17 @@ def load_sources(root=ROOT, today=None):
         doc = json.loads((root / filename).read_text(encoding="utf8"))
         # Dated Christmas R1 PDF: once expired, the ordinary source remains
         # monitored; avoid technical failures on withdrawn seasonal links.
-        if filename == "r1_christmas_2026_timetable.json" and not doc["valid_from"] <= today_str <= doc["valid_until"]:
-            continue
+        # Apply the validity dates declared by the document (including R2's
+        # differently named end date). Never treat retirement of a seasonal
+        # URL as a technical outage or silently promote a successor.
+        end = doc.get("valid_through") or doc.get("valid_until")
+        start = doc.get("valid_from")
+        if start is not None and end is not None:
+            start_date,end_date=date.fromisoformat(start),date.fromisoformat(end)
+            if start_date>end_date:
+                raise ValueError(f"Invalid source validity in {filename}")
+            if not start_date<=today<=end_date:
+                continue
         if field:
             add(filename, doc["source"], doc[field])
         else:
@@ -88,16 +99,47 @@ def load_observations(path=OBSERVATIONS):
     return doc["sources"]
 
 
-def fetch_hash(url):
+def fetch_hash_once(url):
     check_url(url)
     req = urllib.request.Request(url, headers={"User-Agent": "MiRodalies PDF audit"})
     opener = urllib.request.build_opener(OfficialRedirect)
-    with opener.open(req, timeout=30) as response:
+    with opener.open(req, timeout=15) as response:
         check_url(response.geturl())
         raw = response.read(15_000_001)
     if len(raw) > 15_000_000 or not raw.startswith(b"%PDF") or b"%%EOF" not in raw[-4096:]:
         raise ValueError("Invalid, truncated or oversized PDF")
     return hashlib.sha256(raw).hexdigest()
+
+
+def fetch_hash(url, fetch=fetch_hash_once, sleep=time.sleep):
+    """Bound retries for transient failure/truncated responses, not changed hashes."""
+    check_url(url)
+    for attempt in range(3):
+        try:
+            actual = fetch(url)
+            if not isinstance(actual,str) or not HASH.fullmatch(actual):
+                raise ValueError("Invalid source fingerprint")
+            return actual
+        except (OSError,ValueError):
+            if attempt==2:
+                raise
+            sleep(attempt+1)
+
+
+def expiring_references(root=ROOT, today=None):
+    today=today or datetime.now(ZoneInfo("Europe/Madrid")).date()
+    result=[]
+    for filename in REFERENCES:
+        doc=json.loads((root/filename).read_text(encoding="utf8"))
+        end=doc.get("valid_through") or doc.get("valid_until")
+        if end:
+            remaining=(date.fromisoformat(end)-today).days
+            if remaining<=7:
+                result.append({"reference":filename,"source":doc["source"],
+                               "valid_through":end,"days_remaining":remaining,
+                               "status":"EXPIRED" if remaining<0 else "EXPIRING",
+                               "action":"Confirm successor on official site; never auto-approve."})
+    return result
 
 
 def classify(actual, refs, observation):
@@ -140,9 +182,9 @@ def exit_status(results):
     return 0  # previously documented pending reviews still visible
 
 
-def report(results, output, summary=None):
+def report(results, output, summary=None, expiry=None):
     counts = dict(Counter(row["status"] for row in results))
-    output.write_text(json.dumps({"schema": 1, "counts": counts, "sources": results},
+    output.write_text(json.dumps({"schema": 1, "counts": counts, "sources": results, "expiry":expiry or []},
                                  ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     lines = ["## Official PDF monitoring", "",
              "Observed hashes do not validate or update the timetable.", "",
@@ -156,6 +198,10 @@ def report(results, output, summary=None):
             print(f"::{level}::{status}: {name}", flush=True)
         pending = ", ".join(row.get("pending_references", []))
         lines.append(f"| {name} | {status} | {pending} |")
+    for row in expiry or []:
+        message=f'{row["reference"]}: {row["status"]} {row["valid_through"]}; confirm current successor.'
+        print("::warning::"+message,flush=True)
+        lines.append("- "+message)
     lines.extend(["", f"Summary: {counts}", ""])
     print("PDF monitor summary:", counts, flush=True)
     if summary:
@@ -164,9 +210,11 @@ def report(results, output, summary=None):
 
 
 def main():
-    results = scan(load_sources(), load_observations())
+    sources,observations=load_sources(),load_observations()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results=list(pool.map(lambda url: scan({url:sources[url]},observations)[0],sorted(sources)))
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    report(results, Path("pdf-monitor-report.json"), Path(summary) if summary else None)
+    report(results, Path("pdf-monitor-report.json"), Path(summary) if summary else None,expiring_references())
     code = exit_status(results)
     if code == 1:
         print("PDF monitor technical failure: unavailable or invalid source", file=sys.stderr)

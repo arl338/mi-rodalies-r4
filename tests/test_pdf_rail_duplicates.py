@@ -14,7 +14,7 @@ class ProofMatching(unittest.TestCase):
         pdf=self.row('33511','official-supplement-pdf','rail',30)
         self.assertEqual(reconcile_pdf_rail_duplicates([old],[pdf]),[])
         self.assertEqual(old['n'],'15211')
-        self.assertEqual(old['official_pdf_matches'][0]['printed_number'],'33511')
+        self.assertEqual(old['historical_pdf_matches'][0]['printed_number'],'33511')
 
     def test_never_suppress_bus_or_ambiguous_match(self):
         pdf=self.row('33511','official-supplement-pdf','rail')

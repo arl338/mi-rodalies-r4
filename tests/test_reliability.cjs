@@ -8,7 +8,7 @@ const o=(...ts)=>E.direct(ts,ctx.from,ctx.to,ctx.start,ctx.end);
 const raw=(num,dep,arr,line='R2')=>({feed:'cercanias',operator:'Renfe Cercanías',product:'Cercanías '+line,train:null,cercNum:num,depMs:(base+dep)*1000,arrMs:(base+arr)*1000,stops:0});
 const payload=(rows,meta={})=>({date:day,from:{code:72400},to:{code:71801},total:rows.length,trains:rows,...meta});
 function comp(official,rows,meta={}){const normalized=R.normalizeCandidates(payload(rows,meta),ctx,E.normalizeTrenaliaTimetable,E.direct);return R.contrastJourneys(o(...official),normalized.candidates,{[day]:normalized});}
-const branch={r2_branch_source:{row:'proof',valid_on:day}};
+const branch={r2_branch_source:{row:'proof',valid_on:day,sha256:'a'.repeat(64),source_url:'https://rodalies.gencat.cat/test.pdf'}};
 let v=comp([service('25404','R2N',0,1200,branch)],[raw('25404',0,1200)]);
 A.equal(v.journeys.length,1);A.equal(v.journeys[0].scheduleContrast.status,'matched_number');A.equal(R.scheduleEvidence(v.journeys[0]).officialProof,true);
 v=comp([service('25404','R2N',0,1200,branch)],[raw('25404',180,1380)]);
@@ -31,3 +31,9 @@ A.equal(two.candidates.length,2,'overlap retained for explicit ambiguity assessm
 const q={schema:1,batch_id:'expected',checked_at:'2026-12-28T07:25:00Z',lines:{}};A.equal(R.validQuality(q,{batch_id:'old'}),null);A.equal(R.validQuality(q,{batch_id:'expected'}),q);
 A.equal(R.civilDay(Date.parse('2026-12-31T23:06:00Z')/1000),'2027-01-01');
 console.log('OK: schedule evidence: identity, ordered endpoints, dates, clocks, ambiguity, discrepancies, exact candidate duplicates, source absence, midnight, batch integrity; no operational claims');
+
+const hist=service('100','R2N',0,1200,{official_pdf_matches:[{printed_number:'101'}],historical_pdf_matches:[{printed_number:'101'}],rl4_fragment_proof:{source:'historical'}});
+A.equal(R.scheduleEvidence(o(hist)[0]).officialProof,false,'historical PDF or RL4 structural splice is not dated proof');
+A.equal(R.scheduleEvidence(o(service('100','R2N',0,1200,{...branch,r2_branch_source:{...branch.r2_branch_source,valid_on:'2026-12-27'}}))[0]).officialProof,false,'R2 proof on wrong date');
+
+A.equal(R.scheduleEvidence(o(service('100','R2N',0,1200,{r2_branch_source:{row:'old',valid_on:day}}))[0]).officialProof,false,'cached proof without fingerprint not accepted');

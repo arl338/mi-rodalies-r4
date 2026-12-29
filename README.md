@@ -1,4 +1,4 @@
-# Mi Rodalies Catalunya · V2.3.8
+# Mi Rodalies Catalunya · V2.3.9
 
 PWA gratuita para consultar horarios **programados** Renfe GTFS y contrastar observaciones operativas a través de Valfiguer y RadarDeTrenes. No confirma que un tren esté circulando.
 
@@ -119,3 +119,12 @@ Durante la verificación de V2.3.5 se observó en un navegador que GitHub Raw de
 - Un tren exclusivo de PDF requiere huella revisada, vigente y verificación independiente de todas las paradas/horas para la **fecha concreta** en el planificador oficial (registro `pdf_dated_confirmations.json`). Las referencias históricas, compartidas o navideñas no acreditan automáticamente otra fecha ni otra línea. Los servicios no confirmados quedan en el diagnóstico, no como salidas activas ni cancelaciones. Los recorridos GTFS originales y la unión de fragmentos RL4 con identidad y relojes GTFS exactos permanecen intactos.
 - El contraste Generalitat separa referencias de huella actual de plantillas pendientes; R2 conserva exclusivamente GTFS, con clasificación de ramas únicamente a partir del documento válido actualmente comprobado.
 - El 29/12/2026 se detectaron cuatro URL habituales sustituidas por PDF de Navidad. Se documentan huellas y diferencias sin aprobar la importación de nuevos horarios.
+
+
+## V2.3.9 — Prevención del proceso de actualización
+
+- Cada intento de actualización descarga una vez el ZIP original de Renfe y verifica su SHA-256 antes de omitir una regeneración; también compara huellas PDF. El segundo intento diario deja de asumir que el GTFS no ha cambiado.
+- Las fuentes temporales se monitorizan solo durante su vigencia declarada. Se documenta el vencimiento y se exige revisar el sucesor; la auditoría R2 no descarga un cuadro histórico como vigente.
+- Las descargas de PDFs se reintentan de forma limitada y paralela; los cambios reales no se silencian: revisión nueva, revisión pendiente conocida y fallo técnico continúan siendo estados distintos.
+- La validación estricta de producción exige auditoría original, fechas, ámbito y huella PDF coherentes y prueba R2 por fecha. Debe conservarse la evidencia, incluidos resultados no disponibles.
+- Una coincidencia con una plantilla histórica se identifica como tal; la unión estructural RL4 de fragmentos GTFS no constituye prueba de vigencia de un PDF. Se preservan horarios, estaciones, identidad y cronología.

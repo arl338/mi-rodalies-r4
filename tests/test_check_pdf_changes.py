@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from check_pdf_changes import classify, exit_status, scan, load_sources, load_observations, check_url
+from check_pdf_changes import classify, exit_status, scan, load_sources, load_observations, check_url, fetch_hash, expiring_references
 
 A = 'a' * 64
 B = 'b' * 64
@@ -38,12 +38,30 @@ class PdfMonitor(unittest.TestCase):
         self.assertEqual(exit_status([{'status':'NO_VERIFIED_BASELINE'}]), 2)
         self.assertEqual(exit_status([{'status':'UNCHANGED'}, {'status':'KNOWN_REVIEW_PENDING'}]), 0)
 
+    def test_retries_only_transient_errors(self):
+        calls=[]
+        def fetch(url):
+            calls.append(url)
+            if len(calls)<3: raise OSError("temporary")
+            return B
+        self.assertEqual(fetch_hash(URL,fetch,lambda _:None),B)
+        self.assertEqual(len(calls),3)
+        calls.clear()
+        self.assertEqual(fetch_hash(URL,lambda url: (calls.append(url) or C),lambda _:None),C)
+        self.assertEqual(len(calls),1)
+    def test_R2_expired_source_retired_but_review_visible(self):
+        from datetime import date
+        old=next(u for u in load_sources(today=date(2027,1,6)) if "R2_2026" in u)
+        self.assertNotIn(old,load_sources(today=date(2027,1,7)))
+        warnings=expiring_references(today=date(2027,1,7))
+        self.assertTrue(any(x["source"]==old and x["status"]=="EXPIRED" for x in warnings))
+
     def test_real_config_and_source_allowlist(self):
         from datetime import date
         sources = load_sources(today=date(2026,12,25))
         observed = load_observations()
         self.assertEqual(len(sources), 15)
-        self.assertEqual(len(load_sources(today=date(2027,1,7))),11)
+        self.assertEqual(len(load_sources(today=date(2027,1,7))),10)
         self.assertTrue(set(observed) <= set(sources))
         shared = next(v for k,v in sources.items() if k.endswith('RL3RL4.pdf'))
         self.assertIsNone(shared['additional_official_timetables.json'])

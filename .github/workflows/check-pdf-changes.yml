@@ -7,7 +7,7 @@ on:
     paths:
       - 'scripts/check_pdf_changes.py'
       - 'tests/test_check_pdf_changes.py'
-      - 'data/reference/pdf_review_observations.json'
+      - 'data/reference/**'
       - '.github/workflows/check-pdf-changes.yml'
 permissions:
   contents: read

@@ -64,6 +64,13 @@ class DailyRefreshTests(unittest.TestCase):
         self.assertTrue(current,explanation)
         validated.assert_called_once()
     @patch("validate_generated.validate")
+    def test_gtfs_changed_on_same_day_requires_new_batch(self,validated):
+        valid,reason=batch_is_current(self.root,TODAY,gtfs_sha256="changed")
+        self.assertFalse(valid)
+        self.assertIn("GTFS fingerprint changed",reason)
+        validated.assert_not_called()
+        self.assertTrue(batch_is_current(self.root,TODAY,gtfs_sha256="test-sha")[0])
+    @patch("validate_generated.validate")
     def test_missing_quality_forces_download(self,validated):
         (self.root/"quality.json").unlink()
         self.assertFalse(batch_is_current(self.root,TODAY)[0])

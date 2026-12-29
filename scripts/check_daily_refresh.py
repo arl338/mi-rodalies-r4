@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Madrid")
 
-def batch_is_current(root: Path, today: date | None = None, pdf_snapshot=None) -> tuple[bool, str]:
+def batch_is_current(root: Path, today: date | None = None, pdf_snapshot=None, gtfs_sha256=None) -> tuple[bool, str]:
     today = today or datetime.now(TZ).date()
     try:
         catalog = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
@@ -35,6 +35,8 @@ def batch_is_current(root: Path, today: date | None = None, pdf_snapshot=None) -
         if not isinstance(batch, str) or len(batch) < 12:
             return False, "batch id invalid"
         quality = catalog.get("source_quality") or {}
+        if gtfs_sha256 is not None and quality.get("source_sha256") != gtfs_sha256:
+            return False, "Renfe GTFS fingerprint changed since last publication"
         source = json.loads((root / "source_audit.json").read_text(encoding="utf-8"))
         if not quality.get("source_sha256") or quality["source_sha256"] != source.get("gtfs_sha256"):
             return False, "GTFS source audit does not match catalog source"
@@ -77,7 +79,7 @@ def batch_is_current(root: Path, today: date | None = None, pdf_snapshot=None) -
         # Reapply the same integrity gate used before publication: batch,
         # source SHA, every train call, every line total and all daily files.
         from validate_generated import validate
-        validate(root, days=14)
+        validate(root, days=14, require_pdf_policy=pdf_snapshot is not None)
         return True, "today's validated GTFS batch, source comparison and quality indicators are present"
     except (OSError, ValueError, TypeError, KeyError, AssertionError) as exc:
         return False, "cannot verify daily batch: " + str(exc)[:200]
@@ -88,9 +90,12 @@ def main() -> None:
     parser.add_argument("--mode", choices=("schedule", "force"), default="schedule")
     parser.add_argument("--github-output", type=Path)
     parser.add_argument("--pdf-snapshot", type=Path)
+    parser.add_argument("--gtfs-zip",type=Path)
     args = parser.parse_args()
     snapshot=json.loads(args.pdf_snapshot.read_text()) if args.pdf_snapshot else None
-    valid, reason = batch_is_current(args.out,pdf_snapshot=snapshot)
+    import hashlib
+    gtfs_sha256=hashlib.sha256(args.gtfs_zip.read_bytes()).hexdigest() if args.gtfs_zip else None
+    valid, reason = batch_is_current(args.out,pdf_snapshot=snapshot,gtfs_sha256=gtfs_sha256)
     refresh = args.mode == "force" or not valid
     message = "REFRESH" if refresh else "SKIP"
     print(f"DAILY GTFS {message}: {reason}")

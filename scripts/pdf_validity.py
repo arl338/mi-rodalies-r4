@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 from zoneinfo import ZoneInfo
-from check_pdf_changes import ROOT, HASH, check_url, fetch_hash, load_sources, load_observations, scan
+from check_pdf_changes import ROOT, HASH, check_url, fetch_hash, load_sources, load_observations, scan, expiring_references
 
 TZ = ZoneInfo("Europe/Madrid")
 HOLIDAY_START = "2026-12-22"
@@ -44,6 +44,7 @@ def capture(day, fetch=fetch_hash):
                                 sorted(sources)))
     return {"schema": 1, "date": day.isoformat(),
             "checked_at": datetime.now(TZ).isoformat(),
+            "expiry":expiring_references(today=day),
             "sources": {r["url"]: {"sha256": r.get("actual_sha256"), "status": r["status"]}
                         for r in results}}
 
@@ -61,7 +62,14 @@ def snapshot_hashes(doc, day):
             return {}
         result = {}
         for url, row in sources.items():
+            if not isinstance(row,dict):
+                return {}
             value = row.get("sha256")
+            status = row.get("status")
+            if status not in {"UNCHANGED","KNOWN_REVIEW_PENDING","NEW_REVISION","NO_VERIFIED_BASELINE","UNAVAILABLE"}:
+                return {}
+            if (value is None) != (status=="UNAVAILABLE"):
+                return {}
             if value is not None and (not isinstance(value, str) or not HASH.fullmatch(value)):
                 return {}
             result[url] = value

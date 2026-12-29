@@ -198,7 +198,8 @@ def reconcile_pdf_rail_duplicates(existing, additions):
     for i, candidate in enumerate(additions):
         old = matches.get(i)
         if old is not None and reverse[id(old)] == 1:
-            old.setdefault('official_pdf_matches', []).append({
+            # A template match is historical corroboration, not proof for this date.
+            old.setdefault('historical_pdf_matches', []).append({
                 'source':candidate['src'], 'printed_number':candidate['n'],
                 'proof':'unique_full_stop_sequence_all_times_within_60_seconds'})
         else:
@@ -420,6 +421,7 @@ def validate_official_reference(reference, stations, lines):
                        'url':entry['url'],'timetable_pdf':entry.get('timetable_pdf'),
                         'timetable_pdf_weekend':entry.get('timetable_pdf_weekend'),
                         'timetable_effective_from':entry.get('timetable_effective_from'),
+                        'timetable_effective_through':entry.get('timetable_effective_through'),
                         'timetable_note':entry.get('timetable_note'),
                         'service_alteration_url':entry.get('service_alteration_url'),
                         'status':status,
@@ -862,6 +864,10 @@ def build(cer,md,output,days,base=None,pdf_snapshot=None):
             candidate_day=deepcopy(by_day[key])
             report = reviewed('R2:'+key,lambda: reconcile_official_r2(d, candidate_day, r2_reference))
             if report is None: continue
+            for t in candidate_day:
+                if t.get('r2_branch_source'):
+                    t['r2_branch_source'].update({'source_url':status['source_url'],
+                                                 'sha256':status['observed_sha256']})
             by_day[key]=candidate_day
             r2_count_by_day[key] = report
             r2_counts.update({line: report.get(line, 0) for line in ('R2N','R2S')})
@@ -993,7 +999,7 @@ def build(cer,md,output,days,base=None,pdf_snapshot=None):
        'document_review':document_review,
        'pdf_validity':{'schema':1,'date':base.isoformat(),'hashes':pdf_hashes,'fingerprint_digest':fingerprint_digest(pdf_hashes),
            'checked_at':(pdf_snapshot or {}).get('checked_at') if pdf_hashes else None,
-           'withheld_by_line':dict(withheld),'policy':'PDF-only rows require current hash and exact full-call dated planner evidence; original GTFS retained.'},
+           'expiry':(pdf_snapshot or {}).get('expiry',[]),'withheld_by_line':dict(withheld),'policy':'PDF-only rows require current hash and exact full-call dated planner evidence; original GTFS retained.'},
        'normalization':{'schema':1,'status':'review_required' if normalization_issues else 'validated','counts':dict(Counter(i['reason'] for i in normalization_issues)),'issues':normalization_issues},
        'input_provenance':provenance,'schema':2,'mode_schema':1,'batch_id':batch_id,'generated_at':datetime.now(TZ).isoformat(),
        'coverage_start':base.isoformat(),'coverage_end':dates[-1].isoformat(),
@@ -1040,5 +1046,7 @@ def main():
     # Do not claim a current download validates a historical replay.
     snapshot=json.loads(args.pdf_snapshot.read_text(encoding='utf8')) if args.pdf_snapshot else (
         capture_pdf_snapshot(base) if base==datetime.now(TZ).date() else None)
+    if args.pdf_snapshot and not snapshot_hashes(snapshot,base):
+        raise SystemExit('PDF snapshot is invalid or does not cover this refresh; refuse to publish.')
     build(cer,md,args.out,days,base,snapshot)
 if __name__=='__main__':main()

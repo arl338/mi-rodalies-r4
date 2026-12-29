@@ -20,14 +20,37 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
+      - name: Comprobar vigencia del documento revisado antes de descargarlo
+        id: validity
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from pathlib import Path
+          ref=json.loads(Path('data/reference/r2_official_timetable.json').read_text())
+          today=datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+          valid=ref["valid_from"]<=today<=ref["valid_through"]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("active="+str(valid).lower(),file=out)
+          if not valid:
+              message="R2 reference outside validity: "+ref["valid_through"]+". Find and review replacement on Rodalies; no stale reference is reused."
+              print("::warning::"+message)
+              Path("/tmp/rodalies-r2-position-audit.json").write_text(json.dumps({"status":"outside_validity","date":today,"valid_through":ref["valid_through"],"action":message}))
+              with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out: print(message,file=out)
+          PY
       - name: Install PDF text geometry reader (not OCR)
+        if: steps.validity.outputs.active == 'true'
         run: python -m pip install 'pymupdf>=1.24,<2'
       - name: Analyze source PDF by actual station/grid coordinates
+        if: steps.validity.outputs.active == 'true'
         run: python scripts/audit_official_r2_pdf.py --out /tmp/rodalies-r2-position-audit.json
       - name: Extract safe R2N/R2S official schedule candidates
+        if: steps.validity.outputs.active == 'true'
         run: |
           python scripts/extract_official_r2.py --out /tmp/rodalies-r2-official-candidates.json
       - name: Strictly validate all official R2N/R2S PDF station grids
+        if: steps.validity.outputs.active == 'true'
         run: |
           python - <<'PY'
           import sys
@@ -38,6 +61,7 @@ jobs:
                 'commercial timetable rows',len(obj['services']),obj['counts'])
           PY
       - name: Require manual review if the dated reference differs
+        if: steps.validity.outputs.active == 'true'
         run: |
           python - <<'PY'
           import json
