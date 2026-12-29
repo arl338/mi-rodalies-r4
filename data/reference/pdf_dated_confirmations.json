@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "note": "PDF-only trips require exact current reviewed PDF hash plus independent full ordered station/call verification for this service date from the official planner. A seasonal or weekly template alone is insufficient. No standalone calls have been confirmed for this release. GTFS journeys and exact identity joins are unaffected.",
+  "entries": []
+}

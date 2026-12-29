@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "note": "Observed official PDFs downloaded and opened on 2026-12-25. This ledger records known review work, not validated timetable hashes, validity dates, or approval to import. Verified references remain unchanged. A new hash raises a fresh review alert.",
+  "note": "Observed official files, with exact fingerprint and scoped differences. This ledger never validates a timetable or authorizes import. A new hash raises a fresh review alert.",
   "sources": {
     "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R1.pdf": {
-      "observed_on": "2026-12-25",
-      "observed_sha256": "1f2506688d053ef696a80b43ac7fee82dc21042c8e917aca6958738f96829876",
+      "observed_on": "2026-12-29",
+      "observed_sha256": "e07862a70ca62c90646c79c7e66bd65284023af579e90cdb99a19ba765a6bfa6",
       "review_status": "pending",
-      "review_note": "4 pages extracted; 321 identical service sequences, 7 old absent and 6 new/modified (327 versus 328). GTFS cross-check partial: only one of six new sequences matched every observed cell. Candidate not applied; timetable reconciliation required."
+      "review_note": "Byte-identical to reviewed seasonal R1 file, not ordinary template. Planner 29 Dec Hospitalet→Arenys from 20:00 shows 20:18, 20:48, 20:57, 21:18, 21:48, 22:48; old supplemental 20:09, 20:27, 20:39 not listed. Separate dated confirmation required."
     },
     "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf": {
-      "observed_on": "2026-12-25",
-      "observed_sha256": "af4bca7bc8901f1531f00b4eb44b1f5a0ef5c9526651d0ca1e9a63bcdba1950d",
+      "observed_on": "2026-12-29",
+      "observed_sha256": "001b23f32a04920a8db0352c91e7392a175315fcd992952a9b24f9176f7c5786",
       "review_status": "pending",
-      "review_note": "11/12 existing numbered service time sequences matched; weekday 15918 shows Portbou 17:52 instead of 17:51. Station/calendar review and correction pending."
+      "review_note": "Byte-identical to seasonal R11 file; previously reviewed four holiday rows remain scoped. 11/12 existing numbered clock sequences agree; weekday 15918 differs. Full station/calendar review pending."
     },
     "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf": {
       "observed_on": "2026-12-25",
@@ -51,10 +51,28 @@
       "review_note": "10/10 RT1 and 16/16 RT2 existing numbered service time sequences found; full station/calendar mapping still pending."
     },
     "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/RL3RL4.pdf": {
-      "observed_on": "2026-12-25",
-      "observed_sha256": "9128943cecf9cf5d5ac8c5b1a45a3df452f55735692d42b98b2a8db5badfc3ef",
+      "observed_on": "2026-12-29",
+      "observed_sha256": "6d7f4bbe005593a8cebcd4dd21846c1e781796bf12abffc58714da40e39f63cf",
       "review_status": "pending",
-      "review_note": "RL3 verified hash matches; separate RL4 reference requires review (15/16 numbered sequences matched; weekend 33528 sequence appears under 33518, not verified as same service)."
+      "review_note": "Byte-identical to holiday RL3/RL4 file dated 24 Dec. Exact ordered clock sequences match 13/16 RL3 and 10/16 RL4 old numbered rows; 33533 and 33532 weekend changed 08:14→08:19 and 07:33→07:40. Full station/calendar review pending. The 33526 weekday row still has impossible 19:22 between 16:19 and 16:26; never infer corrections."
+    },
+    "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R4.pdf": {
+      "observed_on": "2026-12-29",
+      "observed_sha256": "c96338e1c88dfedd46a7f3764bff709a22c237bcaad0e8938d8e52cbe73dd1c3",
+      "review_status": "pending",
+      "review_note": "Byte-identical to Christmas R4 file dated 22 Dec. Planner 29 Dec Manresa→Sant Vicenç de Castellet from 16:00 has 16:24, 17:24, 18:24, 19:24, 20:24, 20:58, 21:54; stale supplemental 16:58 absent. Full extraction/dated review pending."
+    },
+    "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R4_2026-a-partir-22.12.26-NADAL.pdf": {
+      "observed_on": "2026-12-29",
+      "observed_sha256": "c96338e1c88dfedd46a7f3764bff709a22c237bcaad0e8938d8e52cbe73dd1c3",
+      "review_status": "pending",
+      "review_note": "Byte-identical to Christmas R4 file dated 22 Dec. Planner 29 Dec Manresa→Sant Vicenç de Castellet from 16:00 has 16:24, 17:24, 18:24, 19:24, 20:24, 20:58, 21:54; stale supplemental 16:58 absent. Full extraction/dated review pending."
+    },
+    "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/RL3_RL4-Nadal-2026-A3-LABORABLES-FESTIVOS.pdf": {
+      "observed_on": "2026-12-29",
+      "observed_sha256": "6d7f4bbe005593a8cebcd4dd21846c1e781796bf12abffc58714da40e39f63cf",
+      "review_status": "pending",
+      "review_note": "Byte-identical to holiday RL3/RL4 file dated 24 Dec. Exact ordered clock sequences match 13/16 RL3 and 10/16 RL4 old numbered rows; 33533 and 33532 weekend changed 08:14→08:19 and 07:33→07:40. Full station/calendar review pending. The 33526 weekday row still has impossible 19:22 between 16:19 and 16:26; never infer corrections."
     }
   }
 }

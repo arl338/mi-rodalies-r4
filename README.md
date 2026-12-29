@@ -1,4 +1,4 @@
-# Mi Rodalies Catalunya · V2.3.7
+# Mi Rodalies Catalunya · V2.3.8
 
 PWA gratuita para consultar horarios **programados** Renfe GTFS y contrastar observaciones operativas a través de Valfiguer y RadarDeTrenes. No confirma que un tren esté circulando.
 
@@ -112,3 +112,10 @@ Durante la verificación de V2.3.5 se observó en un navegador que GitHub Raw de
 - Referencias PDF inválidas se aíslan; conserva los servicios GTFS válidos. La desaparición masiva o total no explicada de una línea/fecha se bloquea, y los cambios de cobertura por estación, modo y sentido de circulación quedan en diagnóstico.
 - Validación estricta de números, fechas y marcas temporales en fuentes operativas. Las muestras externas se prueban aparte de las regresiones reproducibles; no son prueba de circulación.
 - La pantalla de calidad indica inconsistencias de normalización. Un aviso no demuestra cancelación. Las referencias sin vigencia confirmada siguen identificadas como tales.
+
+## V2.3.8 — Vigencia documental y corroboración por fecha
+
+- El lote de horarios vincula las huellas SHA-256 observadas de los PDF oficiales con la fecha Madrid; la ejecución de recuperación compara las huellas incluso si el GTFS es del día. Un cambio o una fuente no comprobable queda visible, no se promueve a referencia validada.
+- Un tren exclusivo de PDF requiere huella revisada, vigente y verificación independiente de todas las paradas/horas para la **fecha concreta** en el planificador oficial (registro `pdf_dated_confirmations.json`). Las referencias históricas, compartidas o navideñas no acreditan automáticamente otra fecha ni otra línea. Los servicios no confirmados quedan en el diagnóstico, no como salidas activas ni cancelaciones. Los recorridos GTFS originales y la unión de fragmentos RL4 con identidad y relojes GTFS exactos permanecen intactos.
+- El contraste Generalitat separa referencias de huella actual de plantillas pendientes; R2 conserva exclusivamente GTFS, con clasificación de ramas únicamente a partir del documento válido actualmente comprobado.
+- El 29/12/2026 se detectaron cuatro URL habituales sustituidas por PDF de Navidad. Se documentan huellas y diferencias sin aprobar la importación de nuevos horarios.

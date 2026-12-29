@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 from reference_stations import apply_reference, resolve_reference_codes
 from service_calendar import weekend_template
 from normalization import MissingTable, station_code, calendar_exceptions, validate_pdf_trip
+from pdf_validity import capture as capture_pdf_snapshot, snapshot_hashes, fingerprint_digest, reference_state, decide_pdf, load_confirmations
 from official_r4 import load_reference as load_official_r4, supplement_day as supplement_official_r4, reference_metadata as official_r4_metadata
 from official_r1 import load_reference as load_official_r1, supplement_day as supplement_official_r1, reference_metadata as official_r1_metadata
 from official_rl3 import load_reference as load_official_rl3, supplement_day as supplement_official_rl3, metadata as official_rl3_metadata
@@ -650,12 +651,13 @@ def reconcile_rl4_fragments(records, reference):
         consumed.add(id(frag));joins+=1
     return [r for r in records if id(r) not in consumed], joins
 
-def build(cer,md,output,days,base=None):
+def build(cer,md,output,days,base=None,pdf_snapshot=None):
     base=base or datetime.now(TZ).date()
     # Include the previous service day for GTFS trips with 24:xx–29:xx times.
     dates=[base-timedelta(days=1)]+[base+timedelta(days=i) for i in range(days)]
     results=[]; errors=[]; static_catalog={}; all_stop_candidates={}
     normalization_issues=[]
+    pdf_hashes=snapshot_hashes(pdf_snapshot,base)
     def reviewed(label, loader):
         try: return loader()
         except (OSError,ValueError,KeyError,TypeError,IndexError) as exc:
@@ -668,7 +670,7 @@ def build(cer,md,output,days,base=None):
         for item in sorted(folder.glob('*.json' if folder == REFERENCE_FILE.parent else '*.py')):
             provenance[folder.name + '/' + item.name] = hashlib.sha256(item.read_bytes()).hexdigest()
     provenance_digest = hashlib.sha256(json.dumps(provenance, sort_keys=True).encode()).digest()
-    batch_id=hashlib.sha256(cer+(md or b'')+str(base).encode()+provenance_digest).hexdigest()[:20]
+    batch_id=hashlib.sha256(cer+(md or b'')+str(base).encode()+provenance_digest+fingerprint_digest(pdf_hashes).encode()).hexdigest()[:20]
     for source,raw in [('cer',cer),('md',md)]:
         if raw is None:errors.append(f'{source}: fuente no disponible');continue
         try:
@@ -849,6 +851,12 @@ def build(cer,md,output,days,base=None):
     if production_feed and r2_reference:
         for d in dates:
             key = d.isoformat()
+            status=reference_state('R2N',d,pdf_hashes)
+            if status["state"] != "pdf_fingerprint_verified":
+                if status["state"] != "outside_validity":
+                    normalization_issues.append({**status,'source':'official-r2-pdf','line':'R2N','day':key,'reason':status["state"]})
+                    normalization_issues.append({**status,'source':'official-r2-pdf','line':'R2S','day':key,'reason':status["state"]})
+                continue
             # Reassign only a unique, complete, positively matched official
             # branch row. GTFS journey identity, clocks and stops remain intact.
             candidate_day=deepcopy(by_day[key])
@@ -877,14 +885,27 @@ def build(cer,md,output,days,base=None):
 
     # Final source boundary for every PDF adapter. A rejected row does not
     # prevent publication of unrelated, validated schedules.
+    confirmations=reviewed('PDF date confirmations',load_confirmations) or {}
+    withheld=Counter()
     for day, daily in by_day.items():
         valid=[]
         for train in daily:
-            if train.get('src','').startswith('official-') and not validate_pdf_trip(train,stations):
-                normalization_issues.append({'source':train['src'],'line':train['l'],'id':train['id'],'reason':'invalid_station_membership_or_chronology'})
-            else:
-                valid.append(train)
+            if train.get('src','').startswith('official-'):
+                if not validate_pdf_trip(train,stations):
+                    normalization_issues.append({'source':train['src'],'line':train['l'],'id':train['id'],'reason':'invalid_station_membership_or_chronology'})
+                    continue
+                issue=decide_pdf(train,date.fromisoformat(day),pdf_hashes,confirmations)
+                if issue:
+                    normalization_issues.append(issue)
+                    withheld[train['l']]+=1
+                    continue
+            valid.append(train)
         by_day[day]=valid
+    # Recount after date-specific gating for every adapter.
+    regional_counts=Counter(t['l'] for daily in by_day.values() for t in daily if t.get('src')=='official-regional-pdf')
+    supplementary_counts=Counter(t['l'] for daily in by_day.values() for t in daily if t.get('src')=='official-supplement-pdf')
+    if withheld:
+        errors.append("Horarios PDF sin corroboración para la fecha: "+str(sum(withheld.values()))+" candidatos aislados por línea "+str(dict(withheld))+". No equivalen a cancelaciones; GTFS conservado.")
     # Keep actual published supplement counts consistent after quarantine.
     for meta, source in ((pdf_r1_meta,'official-r1-pdf'),(pdf_r4_meta,'official-r4-pdf'),(pdf_rl3_meta,'official-rl3-pdf')):
         if meta is not None:
@@ -970,6 +991,9 @@ def build(cer,md,output,days,base=None):
             errors.append(f"Referencia PDF {label}: {age} días desde revisión; vigencia pendiente de contraste.")
     catalog={
        'document_review':document_review,
+       'pdf_validity':{'schema':1,'date':base.isoformat(),'hashes':pdf_hashes,'fingerprint_digest':fingerprint_digest(pdf_hashes),
+           'checked_at':(pdf_snapshot or {}).get('checked_at') if pdf_hashes else None,
+           'withheld_by_line':dict(withheld),'policy':'PDF-only rows require current hash and exact full-call dated planner evidence; original GTFS retained.'},
        'normalization':{'schema':1,'status':'review_required' if normalization_issues else 'validated','counts':dict(Counter(i['reason'] for i in normalization_issues)),'issues':normalization_issues},
        'input_provenance':provenance,'schema':2,'mode_schema':1,'batch_id':batch_id,'generated_at':datetime.now(TZ).isoformat(),
        'coverage_start':base.isoformat(),'coverage_end':dates[-1].isoformat(),
@@ -1005,12 +1029,16 @@ def build(cer,md,output,days,base=None):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--cer-zip');ap.add_argument('--md-zip');ap.add_argument('--skip-md',action='store_true');ap.add_argument('--out',default='data/v2');ap.add_argument('--days',type=int,default=14);ap.add_argument('--date',help='YYYY-MM-DD for repeatable tests')
+    ap.add_argument('--pdf-snapshot',type=Path)
     args=ap.parse_args();days=max(1,min(args.days,28))
     cer=Path(args.cer_zip).read_bytes() if args.cer_zip else download(CERCANIAS)
     if args.skip_md:md=None
     else:
         try:md=Path(args.md_zip).read_bytes() if args.md_zip else download(MEDIA_DISTANCIA)
         except Exception as e:print('AVISO GTFS MD inaccesible:',e);md=None
-    base=date.fromisoformat(args.date) if args.date else None
-    build(cer,md,args.out,days,base)
+    base=date.fromisoformat(args.date) if args.date else datetime.now(TZ).date()
+    # Do not claim a current download validates a historical replay.
+    snapshot=json.loads(args.pdf_snapshot.read_text(encoding='utf8')) if args.pdf_snapshot else (
+        capture_pdf_snapshot(base) if base==datetime.now(TZ).date() else None)
+    build(cer,md,args.out,days,base,snapshot)
 if __name__=='__main__':main()

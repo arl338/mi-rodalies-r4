@@ -65,6 +65,13 @@ def load_sources(root=ROOT, today=None):
         for i, seasonal in enumerate(doc.get("seasonal_sources", [])):
             if seasonal["valid_from"] <= today_str <= seasonal["valid_until"]:
                 add(filename + f"#seasonal_subset_{i+1}", seasonal["source"], seasonal["pdf_sha256"])
+    # Holiday aliases are monitored separately; identical bytes do not make
+    # the standard URL a verified ordinary timetable. Do not monitor expired
+    # temporary URLs indefinitely.
+    if "2026-12-22" <= today_str <= "2027-01-06":
+        prefix = "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/"
+        add("r4_christmas_pending", prefix+"R4_2026-a-partir-22.12.26-NADAL.pdf", None)
+        add("rl3_rl4_christmas_pending", prefix+"RL3_RL4-Nadal-2026-A3-LABORABLES-FESTIVOS.pdf", None)
     return sources
 
 

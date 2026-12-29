@@ -55,14 +55,18 @@ jobs:
           done
           # Testes unitarios del generador; los test_ui*.py usan Playwright y se ejecutan en navegador aparte.
           python -m unittest discover -s tests -p 'test_[!u]*.py' -q
+      - name: Fijar fecha de servicio y revisar huellas PDF
+        run: |
+          echo "RODALIES_DATE=$(TZ=Europe/Madrid date +%F)" >> "$GITHUB_ENV"
+          python scripts/pdf_validity.py --date "$(TZ=Europe/Madrid date +%F)" --out /tmp/rodalies-pdf-snapshot.json
       - name: Verificar frescura del lote diario en horario de Madrid
         id: freshness
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            python scripts/check_daily_refresh.py --out data/v2 --mode schedule --github-output "$GITHUB_OUTPUT"
+            python scripts/check_daily_refresh.py --out data/v2 --mode schedule --pdf-snapshot /tmp/rodalies-pdf-snapshot.json --github-output "$GITHUB_OUTPUT"
           else
-            python scripts/check_daily_refresh.py --out data/v2 --mode force --github-output "$GITHUB_OUTPUT"
+            python scripts/check_daily_refresh.py --out data/v2 --mode force --pdf-snapshot /tmp/rodalies-pdf-snapshot.json --github-output "$GITHUB_OUTPUT"
           fi
       - name: Conservar catálogo validado anterior como referencia de calidad
         if: steps.freshness.outputs.refresh == 'true'
@@ -86,15 +90,12 @@ jobs:
           Path('/tmp/rodalies-cer.zip').write_bytes(raw)
           print('Fuente GTFS Cercanías descargada una única vez:', len(raw), 'bytes')
           PY
-      - name: Fijar fecha de servicio del lote (Madrid)
-        if: steps.freshness.outputs.refresh == 'true'
-        run: echo "RODALIES_DATE=$(TZ=Europe/Madrid date +%F)" >> "$GITHUB_ENV"
       - name: Auditar paradas originales GTFS Renfe
         if: steps.freshness.outputs.refresh == 'true'
         run: python scripts/audit_gtfs.py --zip /tmp/rodalies-cer.zip --date "$RODALIES_DATE" --days 14 --out data/v2/source_audit.json
       - name: Obtener GTFS Renfe y contrastar líneas con Generalitat
         if: steps.freshness.outputs.refresh == 'true'
-        run: python scripts/build_network.py --cer-zip /tmp/rodalies-cer.zip --date "$RODALIES_DATE" --days 14 --out data/v2
+        run: python scripts/build_network.py --cer-zip /tmp/rodalies-cer.zip --date "$RODALIES_DATE" --days 14 --pdf-snapshot /tmp/rodalies-pdf-snapshot.json --out data/v2
       - name: Validar integridad temporal, lotes y paradas por línea
         if: steps.freshness.outputs.refresh == 'true'
         run: python scripts/validate_generated.py --out data/v2 --days 14

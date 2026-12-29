@@ -225,6 +225,9 @@ function renderQuality(quality,range){
  const intro=el('p','subtle','Informe de cobertura generado '+new Date(quality.checked_at).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})+'. '+(age>36*3600000?'ATENCIÓN: informe de más de 36 horas. ':'')+
  'Las cifras miden presencia de horarios por estación y día civil; no prueban todas las frecuencias ni circulación.');
  root.append(intro);
+ const withheld=quality.source_states?.pdf_validity?.withheld_by_line||{};
+ const pdfPending=selection.line==='ALL'?Object.values(withheld).reduce((a,b)=>a+Number(b||0),0):Number(withheld[selection.line]||0);
+ if(pdfPending)root.append(el('p','notice warn','Se han separado '+pdfPending+' posibles servicios de PDF durante el período por falta de confirmación para su fecha. Los horarios GTFS permanecen disponibles. No significa que esos servicios estén cancelados.'));
  const normalization=quality.source_states?.normalization;
  if(normalization?.status==='review_required'){
   const affected=(normalization.issues||[]).filter(i=>!i.line||selection.line==='ALL'||i.line===selection.line);
@@ -279,8 +282,8 @@ function renderQuality(quality,range){
    if(!E.LINES.has(line.line))continue;
    const box=el('div','comparison-line');box.append(el('strong','',line.line));
    const g=line.generalitat||{};
-   const labels={reviewed_dated_cells:'cuadro fechado cotejado',reviewed_partial_template_not_date_reverified:'plantilla revisada, fecha no revalidada',no_reviewed_printed_cells:'sin celdas PDF revisadas',outside_validity:'fuera de vigencia',reference_error:'error de referencia'};
-   box.append(el('small','', 'Generalitat: '+(labels[g.status]||'no acreditado')+' · '+(g.full_row_matches??0)+' correspondencias de recorrido completo; '+(g.unmatched_reference_rows??0)+' sin correspondencia; '+(g.ambiguous_reference_rows??0)+' ambiguas.'));
+   const labels={reviewed_dated_cells:'cuadro fechado cotejado',reviewed_partial_template_not_date_reverified:'plantilla revisada, fecha no revalidada',no_reviewed_printed_cells:'sin celdas PDF revisadas',outside_validity:'fuera de vigencia',reference_error:'error de referencia',reviewed_current_fingerprint_cells:'celdas de PDF con huella actual revisada',reviewed_current_fingerprint_partial_cells:'subconjunto de PDF revisado',pdf_fingerprint_changed:'documento modificado, revisión pendiente',pdf_revision_pending_review:'documento pendiente de revisión',pdf_source_unavailable_or_unchecked:'documento no comprobable'};
+   box.append(el('small','', 'Generalitat: '+(labels[g.status]||'no acreditado')+' · '+(g.full_row_matches??0)+' correspondencias de recorrido completo; '+(g.unmatched_reference_rows??0)+' sin correspondencia; '+(g.ambiguous_reference_rows??0)+' ambiguas.'+(g.historical_or_pending_rows?' '+g.historical_or_pending_rows+' filas históricas o pendientes excluidas del contraste actual.':'')));
    for(const probe of line.trenalia?.directions||[]){
     const c=probe.counts||{},label=stationName(probe.from)+' → '+stationName(probe.to);
     box.append(el('small','',label+': '+(probe.status==='not_run'?'muestreo externo pendiente':probe.status&&Object.keys(c).length===0?'sin comparación utilizable ('+probe.status+')':(c.exact_od_times??0)+' horarios exactos · '+(c.clock_discrepancy??0)+' diferencias de horas · '+(probe.gtfs_without_provider_match?.length??(Number.isFinite(probe.gtfs_without_provider_match)?probe.gtfs_without_provider_match:'—'))+' sin coincidencia')+'.'));

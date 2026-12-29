@@ -20,6 +20,12 @@ def validate(out,days=14,min_stations=10):
     assert c['schema']==2 and isinstance(c.get('batch_id'),str) and len(c['batch_id'])>=12
     assert c.get('source') and len(c['lines'])==19
     assert isinstance(c.get('source_quality'),dict) and c['source_quality'].get('source_sha256'), 'El catálogo no está contrastado con el mismo GTFS original que la auditoría; se bloquea la publicación'
+    pdf_policy=c.get('pdf_validity')
+    if pdf_policy is not None:
+        from pdf_validity import fingerprint_digest, load_confirmations, decide_pdf
+        hashes=pdf_policy['hashes']
+        assert pdf_policy['date']==c['coverage_start'] and pdf_policy['fingerprint_digest']==fingerprint_digest(hashes), 'Inconsistent PDF fingerprint evidence'
+        proofs=load_confirmations()
     source_audit = path/'source_audit.json'
     if source_audit.exists():
         source_doc = json.loads(source_audit.read_text(encoding='utf8'))
@@ -43,6 +49,9 @@ def validate(out,days=14,min_stations=10):
         assert d['schema']==2 and d['day']==str(day) and d.get('batch_id')==c['batch_id'], 'Mezcla de lotes GTFS'
         for train in d['trains']:
             assert train['l'] in {line['id'] for line in c['lines']}
+            if pdf_policy is not None and train.get('src','').startswith('official-'):
+                original=train.get('pdf_date_proof')
+                assert original and decide_pdf(train,day,hashes,proofs) is None and train['pdf_date_proof']==original, 'PDF-only row lacks exact dated source proof'
             stops=train['s'];assert len(stops)>=2
             assert isinstance(train.get('id'),str) and train['id']
             assert train.get('day',str(day)) == str(day), 'Fecha de servicio incoherente'

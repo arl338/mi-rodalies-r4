@@ -13,10 +13,15 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Madrid")
 
-def batch_is_current(root: Path, today: date | None = None) -> tuple[bool, str]:
+def batch_is_current(root: Path, today: date | None = None, pdf_snapshot=None) -> tuple[bool, str]:
     today = today or datetime.now(TZ).date()
     try:
         catalog = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
+        if pdf_snapshot is not None:
+            from pdf_validity import snapshot_hashes, fingerprint_digest
+            hashes=snapshot_hashes(pdf_snapshot,today)
+            if not hashes or fingerprint_digest(hashes)!=(catalog.get('pdf_validity') or {}).get('fingerprint_digest'):
+                return False, "official PDF fingerprints changed or not checked for current batch"
         generated = datetime.fromisoformat(catalog["generated_at"])
         if generated.tzinfo is None or generated.astimezone(TZ).date() != today:
             return False, "catalog was not generated today (Europe/Madrid)"
@@ -82,8 +87,10 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=Path("data/v2"))
     parser.add_argument("--mode", choices=("schedule", "force"), default="schedule")
     parser.add_argument("--github-output", type=Path)
+    parser.add_argument("--pdf-snapshot", type=Path)
     args = parser.parse_args()
-    valid, reason = batch_is_current(args.out)
+    snapshot=json.loads(args.pdf_snapshot.read_text()) if args.pdf_snapshot else None
+    valid, reason = batch_is_current(args.out,pdf_snapshot=snapshot)
     refresh = args.mode == "force" or not valid
     message = "REFRESH" if refresh else "SKIP"
     print(f"DAILY GTFS {message}: {reason}")

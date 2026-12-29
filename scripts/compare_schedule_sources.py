@@ -20,6 +20,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 import official_r1, official_r2, official_r4, official_rl3, official_regional, official_supplement
 from reference_stations import resolve_reference_codes
+from pdf_validity import reference_state
 
 ROOT=Path(__file__).resolve().parents[1]
 TZ=ZoneInfo("Europe/Madrid")
@@ -73,7 +74,7 @@ def call_compare(pdf,gtfs,require_number=True):
             'exact_printed_calls':sum(d==0 for d in delta),
             'max_delta_seconds':max(delta),'cells':len(delta)}
 
-def official_rows(day, reference_code_aliases=None):
+def official_rows(day, reference_code_aliases=None, hashes=None):
     result=defaultdict(list); metadata={}
     # These materializers deliberately represent only previously reviewed
     # cells; most ordinary references have no asserted end-of-validity date.
@@ -88,7 +89,9 @@ def official_rows(day, reference_code_aliases=None):
             if module is official_regional:
                 ref=resolve_reference_codes(ref, reference_code_aliases or {})
             rows=module.materialize_day(day,ref)
-            for row in rows:result[row['l']].append(row)
+            for row in rows:
+                if hashes is None or reference_state(row['l'],day,hashes,row)['state']=='pdf_fingerprint_verified':
+                    result[row['l']].append(row)
             for line in lines:
                 meta=ref.get('sources',{}).get(line,{})
                 if isinstance(meta,str):meta={'source':meta}
@@ -105,6 +108,19 @@ def official_rows(day, reference_code_aliases=None):
                 metadata[line]={'status':'reviewed_dated_cells' if bounded and rows else
                     ('outside_validity' if bounded else 'reviewed_partial_template_not_date_reverified'),
                     'reference':meta}
+                if hashes is not None:
+                    # For a shared PDF, verify the scope of every row. Without
+                    # a current reviewed fingerprint its historical cells do
+                    # not count as present-day official corroboration.
+                    state=reference_state(line,day,hashes)
+                    count=sum(1 for row in rows if row['l']==line)
+                    active=len(result[line])
+                    metadata[line]['fingerprint_review']=state
+                    metadata[line]['historical_or_pending_rows']=count-active
+                    if count and active==0:
+                        metadata[line]['status']=state['state']
+                    elif active:
+                        metadata[line]['status']='reviewed_current_fingerprint_partial_cells' if active<count else 'reviewed_current_fingerprint_cells'
         except Exception as exc:
             for line in lines:metadata[line]={'status':'reference_error','error':type(exc).__name__}
     return result,metadata
@@ -272,7 +288,7 @@ def compare(data_dir,day,cache=None,fetch=False):
         p=read(previous)
         if p.get('batch_id')==catalog.get('batch_id'):
             od_gtfs.extend(t for t in p['trains'] if t.get('src') in GTFS_SOURCES)
-    rows,meta=official_rows(day,catalog.get('network_reference',{}).get('reference_code_aliases',{}))
+    rows,meta=official_rows(day,catalog.get('network_reference',{}).get('reference_code_aliases',{}),(catalog.get('pdf_validity') or {}).get('hashes') if 'pdf_validity' in catalog else None)
     registry=read(ROOT/'data/reference/generalitat_lines.json')
     line_registry={item['id']:item for item in registry.get('lines',[])}
     results=[]; query_cache={}; deadline=time.monotonic()+80

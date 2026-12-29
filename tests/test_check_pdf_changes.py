@@ -42,7 +42,7 @@ class PdfMonitor(unittest.TestCase):
         from datetime import date
         sources = load_sources(today=date(2026,12,25))
         observed = load_observations()
-        self.assertEqual(len(sources), 13)
+        self.assertEqual(len(sources), 15)
         self.assertEqual(len(load_sources(today=date(2027,1,7))),11)
         self.assertTrue(set(observed) <= set(sources))
         shared = next(v for k,v in sources.items() if k.endswith('RL3RL4.pdf'))

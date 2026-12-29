@@ -182,7 +182,7 @@ def coverage(path: Path, comparison: Path | None = None, now: datetime | None = 
         'source_states':{'gtfs':{'state':gtfs_state,'archive_sha256':sha,'audit_checked_at':raw['generated_at'],
             'source_url':raw.get('source'),'date_start':raw['date_start'],'date_end':raw['date_end'],
             'publisher_update_time':None,'note':'Archive audited at this time; publisher update time not established.'},
-            'official_documents':reference_states,'normalization':catalog.get('normalization',{}),'input_provenance':catalog.get('input_provenance',{}),
+            'official_documents':reference_states,'pdf_validity':catalog.get('pdf_validity',{}),'normalization':catalog.get('normalization',{}),'input_provenance':catalog.get('input_provenance',{}),
             'realtime_diagnostic':realtime_state,
             'catalog_state':'generated_current_madrid_day' if generated.astimezone(TZ).date()==checked.date() else 'older_than_current_madrid_day'},
         'comparison':{'status':'sampled_comparison_checked' if compare.get('external_fetch_attempted') else 'offline_comparison_checked','date':compare['date'],'checked_at':compare['checked_at'],
