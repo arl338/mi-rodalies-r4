@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-29",
-  "batch_id": "b877e9ab960511b2060c",
-  "checked_at": "2026-12-29T15:38:41.007226+00:00",
+  "batch_id": "b408418111b87df0636e",
+  "checked_at": "2026-12-29T16:05:03.831950+00:00",
   "external_fetch_attempted": true,
   "input_provenance": {
     "reference/additional_official_timetables.json": "c7ddf7d363a292e3b94e545f8e007f050c098969565ae0089c28246f31ea2188",
@@ -24,10 +24,10 @@
     "scripts/audit_official_pdfs.py": "deb943ca9c90db1bb2db16adf08f0952207b73bb2ccd5c721a496da0f60c8115",
     "scripts/audit_official_r2_pdf.py": "6050c97dbdc93bc0411ac18ae23dabaca21fd74eee18d4a283cff27e8a7c4427",
     "scripts/build_gtfs.py": "43f63a5d601ef69a99bd8020fd73f4eb8c81a86a9d2e1f03887be554dd20faf1",
-    "scripts/build_network.py": "50206eaa760a275eba40336bbe9c97ad5579039e0b846c300d24a5b60395d4c0",
+    "scripts/build_network.py": "fb354be0a31eca52062dd453f248728ba93e50127e65729bf2158d6e5b90edaa",
     "scripts/build_quality_report.py": "efcbd90a5f8e74bd34a215c280e40856e3f9d1137a3fcf26db082c04b339b12c",
-    "scripts/check_daily_refresh.py": "9e71b60b9fc213bff2f02b4a51509f2d28c5accfa10e221e0481ab928d8381db",
-    "scripts/check_pdf_changes.py": "77f10c8e7f2deb34685c854ddb9d9cc000c632cab099aacbc896fe627bc2c866",
+    "scripts/check_daily_refresh.py": "df5a2bcca82298858349f4c2924290ef39d3607ac87353b2e0271f7af17160f2",
+    "scripts/check_pdf_changes.py": "54614641a8e22b0099023ed92f97329739ab0fff688dd65cb974724e2a4c03e0",
     "scripts/compare_schedule_sources.py": "3299bf8ce9c534912137d88ed93041c1b2460f1a2fc2bae557b39d4846059dd1",
     "scripts/extract_official_r1.py": "937a42b9da694a59a9f1aacbc2924556b950a200d2215ea5baca994802f856f3",
     "scripts/extract_official_r2.py": "c3c613c7b7de1184de30347c88215ab40177535ac6fc494538436ca6e1628012",
@@ -41,11 +41,11 @@
     "scripts/official_regional.py": "6560e889043a99a8c913d3e83bc301f85fba4d7b598932d55e371fdd7cb2e21d",
     "scripts/official_rl3.py": "058d376a4f25e2b352861cafd871fd714af3dfc77905e5dded3d2520afaacbb1",
     "scripts/official_supplement.py": "5e130eb4470a9c71b7d86d5c0b7ae1b4215f841c32a8d7343255a8a4fc8a1e39",
-    "scripts/pdf_validity.py": "3bfe2460850d33bfccf0741c7d042702f1000cd29bd13808dc99e8af74656404",
+    "scripts/pdf_validity.py": "af5d79fd6678e6777bc40e336ff4dc8ac6e6b5c0c3c66e905d59ffbb14c67aa0",
     "scripts/reference_stations.py": "d3be9dda94c43c2ec8667abfff70787810885ed1e833af379f4cfb982a2a3f84",
     "scripts/service_calendar.py": "fb17ec63f2b06766597ac7de48b63cf4b7534d60cd87037295b7325c84ad8562",
     "scripts/snapshot_realtime.py": "14d6ea552979f884fa8b1bf87b7ec1bff274c3e6a0756c792965cf8da3793ec0",
-    "scripts/validate_generated.py": "325af96e6c7fafabf0ba5dea64fdd872976dfaade4266c74422e669a4cc58c2c"
+    "scripts/validate_generated.py": "fddfc8938f096d85a9d702e4de6ea76c61977ffbf985e39f5773d562b310ebde"
   },
   "source_lineage": {
     "renfe": "Published generated Renfe GTFS service-day records (cer/md); never changes schedules.",
