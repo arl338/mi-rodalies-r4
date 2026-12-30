@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "date": "2026-12-29",
-  "batch_id": "b408418111b87df0636e",
-  "checked_at": "2026-12-29T16:05:03.831950+00:00",
+  "date": "2026-12-30",
+  "batch_id": "f613d4a64778ad1c4555",
+  "checked_at": "2026-12-30T11:57:45.944633+00:00",
   "external_fetch_attempted": true,
   "input_provenance": {
     "reference/additional_official_timetables.json": "c7ddf7d363a292e3b94e545f8e007f050c098969565ae0089c28246f31ea2188",
@@ -1624,7 +1624,7 @@
         ],
         "unresolved": [
           {
-            "id": "pdf-r1-517679da60cd5175-2026-12-29",
+            "id": "pdf-r1-517679da60cd5175-2026-12-30",
             "train_number": "",
             "from": "72305",
             "to": "79606",
@@ -1634,7 +1634,7 @@
             "renumber_candidate": null
           },
           {
-            "id": "pdf-r1-ddd5097f18aac8f0-2026-12-29",
+            "id": "pdf-r1-ddd5097f18aac8f0-2026-12-30",
             "train_number": "",
             "from": "72305",
             "to": "79600",
@@ -1644,7 +1644,7 @@
             "renumber_candidate": null
           },
           {
-            "id": "pdf-r1-3a0fafb731fead39-2026-12-29",
+            "id": "pdf-r1-3a0fafb731fead39-2026-12-30",
             "train_number": "",
             "from": "72305",
             "to": "79600",
@@ -1654,7 +1654,7 @@
             "renumber_candidate": null
           },
           {
-            "id": "pdf-r1-6a699085cbc5fd0c-2026-12-29",
+            "id": "pdf-r1-6a699085cbc5fd0c-2026-12-30",
             "train_number": "",
             "from": "72305",
             "to": "79600",
