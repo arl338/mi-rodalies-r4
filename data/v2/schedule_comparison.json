@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "date": "2026-12-30",
-  "batch_id": "f613d4a64778ad1c4555",
-  "checked_at": "2026-12-30T11:57:45.944633+00:00",
+  "date": "2026-12-31",
+  "batch_id": "fa60dd1bf1450855cac0",
+  "checked_at": "2026-12-31T12:25:48.847664+00:00",
   "external_fetch_attempted": true,
   "input_provenance": {
     "reference/additional_official_timetables.json": "c7ddf7d363a292e3b94e545f8e007f050c098969565ae0089c28246f31ea2188",
@@ -54,8 +54,8 @@
   },
   "summary": {
     "lines": 19,
-    "gtfs_trips": 1242,
-    "gtfs_calls": 15316,
+    "gtfs_trips": 1244,
+    "gtfs_calls": 15332,
     "official_reference_rows": 364,
     "official_reference_matched": 360,
     "trenalia_queries": 38,
@@ -1624,7 +1624,7 @@
         ],
         "unresolved": [
           {
-            "id": "pdf-r1-517679da60cd5175-2026-12-30",
+            "id": "pdf-r1-517679da60cd5175-2026-12-31",
             "train_number": "",
             "from": "72305",
             "to": "79606",
@@ -1634,7 +1634,7 @@
             "renumber_candidate": null
           },
           {
-            "id": "pdf-r1-ddd5097f18aac8f0-2026-12-30",
+            "id": "pdf-r1-ddd5097f18aac8f0-2026-12-31",
             "train_number": "",
             "from": "72305",
             "to": "79600",
@@ -1644,7 +1644,7 @@
             "renumber_candidate": null
           },
           {
-            "id": "pdf-r1-3a0fafb731fead39-2026-12-30",
+            "id": "pdf-r1-3a0fafb731fead39-2026-12-31",
             "train_number": "",
             "from": "72305",
             "to": "79600",
@@ -1654,7 +1654,7 @@
             "renumber_candidate": null
           },
           {
-            "id": "pdf-r1-6a699085cbc5fd0c-2026-12-30",
+            "id": "pdf-r1-6a699085cbc5fd0c-2026-12-31",
             "train_number": "",
             "from": "72305",
             "to": "79600",
@@ -6372,10 +6372,10 @@
     {
       "line": "R11",
       "gtfs": {
-        "trips": 46,
-        "calls": 748,
+        "trips": 48,
+        "calls": 764,
         "trips_by_mode": {
-          "rail": 46
+          "rail": 48
         },
         "station_codes": [
           "71801",
@@ -6409,22 +6409,22 @@
         ],
         "station_calls": {
           "71801": {
-            "rail": 46
+            "rail": 48
           },
           "71802": {
-            "rail": 46
+            "rail": 48
           },
           "79004": {
             "rail": 16
           },
           "79009": {
-            "rail": 46
+            "rail": 48
           },
           "79100": {
             "rail": 16
           },
           "79104": {
-            "rail": 46
+            "rail": 48
           },
           "79105": {
             "rail": 16
@@ -6436,13 +6436,13 @@
             "rail": 16
           },
           "79200": {
-            "rail": 46
+            "rail": 48
           },
           "79202": {
-            "rail": 46
+            "rail": 48
           },
           "79203": {
-            "rail": 46
+            "rail": 48
           },
           "79204": {
             "rail": 16
@@ -6451,7 +6451,7 @@
             "rail": 16
           },
           "79300": {
-            "rail": 46
+            "rail": 48
           },
           "79301": {
             "rail": 16
@@ -6499,16 +6499,16 @@
             "from": "71801",
             "to": "79300",
             "mode": "rail",
-            "trips": 2,
+            "trips": 3,
             "station_calls": {
-              "71801": 2,
-              "71802": 2,
-              "79009": 2,
-              "79104": 2,
-              "79200": 2,
-              "79202": 2,
-              "79203": 2,
-              "79300": 2
+              "71801": 3,
+              "71802": 3,
+              "79009": 3,
+              "79104": 3,
+              "79200": 3,
+              "79202": 3,
+              "79203": 3,
+              "79300": 3
             }
           },
           {
@@ -6569,16 +6569,16 @@
             "from": "79300",
             "to": "71801",
             "mode": "rail",
-            "trips": 2,
+            "trips": 3,
             "station_calls": {
-              "79300": 2,
-              "79203": 2,
-              "79202": 2,
-              "79200": 2,
-              "79104": 2,
-              "79009": 2,
-              "71802": 2,
-              "71801": 2
+              "79300": 3,
+              "79203": 3,
+              "79202": 3,
+              "79200": 3,
+              "79104": 3,
+              "79009": 3,
+              "71802": 3,
+              "71801": 3
             }
           },
           {
@@ -6670,16 +6670,16 @@
             "from": "71801",
             "to": "79300",
             "status": "compared",
-            "gtfs_rail_od_trips": 23,
+            "gtfs_rail_od_trips": 24,
             "gtfs_nonrail_od_trips": 0,
             "provider_records": 68,
-            "provider_supported_records": 23,
+            "provider_supported_records": 24,
             "excluded": {
-              "unsupported_product_or_feed": 45
+              "unsupported_product_or_feed": 44
             },
             "counts": {
-              "exact_od_times": 23,
-              "intermediate_count_equal": 23
+              "exact_od_times": 24,
+              "intermediate_count_equal": 24
             },
             "gtfs_without_provider_match": 0,
             "gtfs_without_provider_numbers": [],
@@ -6691,16 +6691,16 @@
             "from": "79300",
             "to": "71801",
             "status": "compared",
-            "gtfs_rail_od_trips": 23,
+            "gtfs_rail_od_trips": 24,
             "gtfs_nonrail_od_trips": 0,
-            "provider_records": 70,
-            "provider_supported_records": 23,
+            "provider_records": 71,
+            "provider_supported_records": 24,
             "excluded": {
               "unsupported_product_or_feed": 47
             },
             "counts": {
-              "exact_od_times": 23,
-              "intermediate_count_equal": 23
+              "exact_od_times": 24,
+              "intermediate_count_equal": 24
             },
             "gtfs_without_provider_match": 0,
             "gtfs_without_provider_numbers": [],
