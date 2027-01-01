@@ -1,4 +1,4 @@
-# Mi Rodalies Catalunya · V2.3.9
+# Mi Rodalies Catalunya · V2.3.10
 
 PWA gratuita para consultar horarios **programados** Renfe GTFS y contrastar observaciones operativas a través de Valfiguer y RadarDeTrenes. No confirma que un tren esté circulando.
 
@@ -128,3 +128,9 @@ Durante la verificación de V2.3.5 se observó en un navegador que GitHub Raw de
 - Las descargas de PDFs se reintentan de forma limitada y paralela; los cambios reales no se silencian: revisión nueva, revisión pendiente conocida y fallo técnico continúan siendo estados distintos.
 - La validación estricta de producción exige auditoría original, fechas, ámbito y huella PDF coherentes y prueba R2 por fecha. Debe conservarse la evidencia, incluidos resultados no disponibles.
 - Una coincidencia con una plantilla histórica se identifica como tal; la unión estructural RL4 de fragmentos GTFS no constituye prueba de vigencia de un PDF. Se preservan horarios, estaciones, identidad y cronología.
+
+
+## V2.3.10 — Aviso temporal R3
+
+- Del 1 al 3 de enero de 2027, un aviso oficial limita los desplazamientos locales La Garriga–Vic–Ripoll–Puigcerdà a trenes de 06:00 a 21:00 (hora peninsular). GTFS aún clasifica como bus la salida del 2 de enero La Garriga 07:45–Vic 08:39, cuyas horas también aparecen en el planificador oficial.
+- Se muestra una advertencia en la consulta y en las tarjetas de autobús afectadas, sin eliminar horarios, atribuir cancelaciones ni extender la alerta a servicios fuera de esa franja, fecha o tramo. Fuente: https://rodalies.gencat.cat/ca/detalls/article/12_31_Reajust_R3.

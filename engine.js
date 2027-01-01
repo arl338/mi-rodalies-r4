@@ -805,6 +805,23 @@ function r7SuspensionNotice(line,from,to,end){
   (line==='ALL'&&(from==='72503'||to==='72503')));
 }
 
+// Official R3 notice (updated 30 Dec 2026): local journeys La Garriga–
+// Vic–Ripoll–Puigcerdà are rail-only 1–3 Jan 2027, 06:00–21:00 Madrid.
+// The official planner also lists some of the GTFS bus times (e.g. 2 Jan
+// La Garriga 07:45 -> Vic 08:39). Warn, never remove or mark cancelled.
+// https://rodalies.gencat.cat/ca/detalls/article/12_31_Reajust_R3
+// Scope by passenger leg endpoints, not entire route or service-day ID.
+const r3LocalStops=new Set(('77102 77103 77104 77105 77106 77107 77109 77110 77111 77112 77113 77114 77200 77301 77303 77304 77305 77306 77307 77309').split(' '));
+const r3NoticeWindows=['2027-01-01','2027-01-02','2027-01-03'].map(day=>[
+ Date.parse(day+'T06:00:00+01:00')/1000,Date.parse(day+'T21:00:00+01:00')/1000
+]);
+function r3TemporaryBusConflict(leg){
+ return leg?.t?.l==='R3'&&serviceMode(leg.t)==='bus'&&
+  r3LocalStops.has(leg.from)&&r3LocalStops.has(leg.to)&&leg.from!==leg.to&&
+  Number.isFinite(leg.depart)&&Number.isFinite(leg.arrive)&&leg.arrive>leg.depart&&
+  r3NoticeWindows.some(([start,end])=>leg.depart>=start&&leg.arrive<end);
+}
+
 // Generalitat: Castelldefels works, 15–21 December 2026 (Madrid time).
 // The boundary stations remain open on their respective sides.
 const closureStart=Date.parse('2026-12-15T00:00:00+01:00')/1000;
@@ -910,5 +927,5 @@ function cancelledChristmasLeg(leg){
    leg.to===id&&Math.abs(leg.arrive-arr)<=120));
 }
 
-return {LINES,serviceMode,journeyMode,eligibleLine,cancelledChristmasLeg,suspendedR7Leg,r7SuspensionNotice,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,normalizeRenfeRealtime,scopeOperationalEvidence,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
+return {LINES,serviceMode,journeyMode,eligibleLine,cancelledChristmasLeg,suspendedR7Leg,r7SuspensionNotice,r3TemporaryBusConflict,castelldefelsNotice,crossesCastelldefelsClosure,norm,line,scopedLine,catalanNucleus,n,ts,rows,normalizeBoard,normalizePositions,normalizeCancels,normalizeRenfeRealtime,scopeOperationalEvidence,direct,transfers,mergeSupplementalJourneys,normalizeTrenaliaTimetable,correlateTimetableBoards,matchExact,matchPosition,enrichLeg,enrichJourney,alertsForLines};
 });
