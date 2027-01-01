@@ -2,157 +2,13 @@
   "schema": 1,
   "source": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
   "gtfs_sha256": "d1a32bfe5cdab93bfee442c8c32c91341056a20d285f2a8b337f4e112831fcd3",
-  "generated_at": "2026-12-31T13:24:47.210839+01:00",
-  "date_start": "2026-12-30",
-  "date_end": "2027-01-13",
+  "generated_at": "2027-01-01T13:53:15.941316+01:00",
+  "date_start": "2026-12-31",
+  "date_end": "2027-01-14",
   "discarded_stop_times": {
-    "outside_catalonia": 300
+    "outside_catalonia": 303
   },
   "calendar_audit": {
-    "2026-12-30": {
-      "by_line": {
-        "R1": {
-          "within_date_range": 153,
-          "weekly_enabled": 153,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 153,
-          "generator_active": 153
-        },
-        "R2": {
-          "within_date_range": 219,
-          "weekly_enabled": 219,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 219,
-          "generator_active": 219
-        },
-        "R3": {
-          "within_date_range": 477,
-          "weekly_enabled": 477,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 477,
-          "generator_active": 477
-        },
-        "R4": {
-          "within_date_range": 143,
-          "weekly_enabled": 143,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 143,
-          "generator_active": 143
-        },
-        "R8": {
-          "within_date_range": 32,
-          "weekly_enabled": 32,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 32,
-          "generator_active": 32
-        },
-        "R7": {
-          "within_date_range": 0,
-          "weekly_enabled": 0,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 0,
-          "generator_active": 0
-        },
-        "RL4": {
-          "within_date_range": 10,
-          "weekly_enabled": 10,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 10,
-          "generator_active": 10
-        },
-        "R11": {
-          "within_date_range": 46,
-          "weekly_enabled": 46,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 46,
-          "generator_active": 46
-        },
-        "R15": {
-          "within_date_range": 39,
-          "weekly_enabled": 39,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 39,
-          "generator_active": 39
-        },
-        "RL3": {
-          "within_date_range": 12,
-          "weekly_enabled": 12,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 12,
-          "generator_active": 12
-        },
-        "R14": {
-          "within_date_range": 6,
-          "weekly_enabled": 6,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 6,
-          "generator_active": 6
-        },
-        "R16": {
-          "within_date_range": 26,
-          "weekly_enabled": 26,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 26,
-          "generator_active": 26
-        },
-        "R17": {
-          "within_date_range": 6,
-          "weekly_enabled": 6,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 6,
-          "generator_active": 6
-        },
-        "RT2": {
-          "within_date_range": 16,
-          "weekly_enabled": 16,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 16,
-          "generator_active": 16
-        },
-        "RG1": {
-          "within_date_range": 17,
-          "weekly_enabled": 17,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 17,
-          "generator_active": 17
-        },
-        "RT1": {
-          "within_date_range": 10,
-          "weekly_enabled": 10,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 10,
-          "generator_active": 10
-        },
-        "R13": {
-          "within_date_range": 42,
-          "weekly_enabled": 42,
-          "exception_added": 0,
-          "exception_removed": 0,
-          "independent_active": 42,
-          "generator_active": 42
-        }
-      },
-      "independent_only_service_ids": [],
-      "generator_only_service_ids": [],
-      "conflicting_exception_service_ids": [],
-      "invalid_exception_service_ids": []
-    },
     "2026-12-31": {
       "by_line": {
         "R1": {
@@ -2168,24 +2024,155 @@
       "generator_only_service_ids": [],
       "conflicting_exception_service_ids": [],
       "invalid_exception_service_ids": []
+    },
+    "2027-01-14": {
+      "by_line": {
+        "R1": {
+          "within_date_range": 190,
+          "weekly_enabled": 190,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 190,
+          "generator_active": 190
+        },
+        "R2": {
+          "within_date_range": 268,
+          "weekly_enabled": 268,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 268,
+          "generator_active": 268
+        },
+        "R3": {
+          "within_date_range": 477,
+          "weekly_enabled": 477,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 477,
+          "generator_active": 477
+        },
+        "R4": {
+          "within_date_range": 162,
+          "weekly_enabled": 162,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 162,
+          "generator_active": 162
+        },
+        "R8": {
+          "within_date_range": 33,
+          "weekly_enabled": 33,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 33,
+          "generator_active": 33
+        },
+        "R7": {
+          "within_date_range": 65,
+          "weekly_enabled": 65,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 65,
+          "generator_active": 65
+        },
+        "RL4": {
+          "within_date_range": 10,
+          "weekly_enabled": 10,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 10,
+          "generator_active": 10
+        },
+        "R11": {
+          "within_date_range": 46,
+          "weekly_enabled": 46,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 46,
+          "generator_active": 46
+        },
+        "R15": {
+          "within_date_range": 38,
+          "weekly_enabled": 38,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 38,
+          "generator_active": 38
+        },
+        "RL3": {
+          "within_date_range": 12,
+          "weekly_enabled": 12,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 12,
+          "generator_active": 12
+        },
+        "R14": {
+          "within_date_range": 6,
+          "weekly_enabled": 6,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 6,
+          "generator_active": 6
+        },
+        "R16": {
+          "within_date_range": 26,
+          "weekly_enabled": 26,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 26,
+          "generator_active": 26
+        },
+        "R17": {
+          "within_date_range": 6,
+          "weekly_enabled": 6,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 6,
+          "generator_active": 6
+        },
+        "RT2": {
+          "within_date_range": 16,
+          "weekly_enabled": 16,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 16,
+          "generator_active": 16
+        },
+        "RG1": {
+          "within_date_range": 17,
+          "weekly_enabled": 17,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 17,
+          "generator_active": 17
+        },
+        "RT1": {
+          "within_date_range": 10,
+          "weekly_enabled": 10,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 10,
+          "generator_active": 10
+        },
+        "R13": {
+          "within_date_range": 8,
+          "weekly_enabled": 8,
+          "exception_added": 0,
+          "exception_removed": 0,
+          "independent_active": 8,
+          "generator_active": 8
+        }
+      },
+      "independent_only_service_ids": [],
+      "generator_only_service_ids": [],
+      "conflicting_exception_service_ids": [],
+      "invalid_exception_service_ids": []
     }
   },
   "by_line": {
     "R1": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 153,
-          "active_by_mode": {
-            "rail": 153
-          },
-          "usable_by_mode": {
-            "rail": 153
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 153
-        },
         "2026-12-31": {
           "active_trip_ids": 153,
           "active_by_mode": {
@@ -2367,14 +2354,27 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 190
+        },
+        "2027-01-14": {
+          "active_trip_ids": 190,
+          "active_by_mode": {
+            "rail": 190
+          },
+          "usable_by_mode": {
+            "rail": 190
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 190
         }
       },
-      "active_trip_ids": 2342,
+      "active_trip_ids": 2379,
       "active_by_mode": {
-        "rail": 2342
+        "rail": 2379
       },
       "usable_by_mode": {
-        "rail": 2342
+        "rail": 2379
       },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
@@ -2382,29 +2382,16 @@
       "trips_without_raw_stops": 0,
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "27": 518,
-        "25": 496,
-        "15": 898,
-        "21": 177,
-        "18": 253
+        "27": 516,
+        "25": 501,
+        "15": 888,
+        "21": 201,
+        "18": 273
       },
       "samples": []
     },
     "R2": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 219,
-          "active_by_mode": {
-            "rail": 219
-          },
-          "usable_by_mode": {
-            "rail": 219
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 219
-        },
         "2026-12-31": {
           "active_trip_ids": 219,
           "active_by_mode": {
@@ -2586,14 +2573,27 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 268
+        },
+        "2027-01-14": {
+          "active_trip_ids": 268,
+          "active_by_mode": {
+            "rail": 268
+          },
+          "usable_by_mode": {
+            "rail": 268
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 268
         }
       },
-      "active_trip_ids": 3476,
+      "active_trip_ids": 3525,
       "active_by_mode": {
-        "rail": 3476
+        "rail": 3525
       },
       "usable_by_mode": {
-        "rail": 3476
+        "rail": 3525
       },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
@@ -2602,36 +2602,21 @@
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
         "27": 9,
-        "12": 1340,
-        "21": 85,
+        "12": 1317,
+        "21": 84,
         "13": 960,
-        "14": 213,
-        "17": 729,
-        "23": 53,
-        "19": 37,
-        "8": 15,
-        "9": 5,
+        "14": 252,
+        "17": 756,
+        "23": 54,
+        "19": 39,
+        "8": 18,
+        "9": 6,
         "6": 30
       },
       "samples": []
     },
     "R3": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 477,
-          "active_by_mode": {
-            "rail": 34,
-            "bus": 443
-          },
-          "usable_by_mode": {
-            "rail": 34,
-            "bus": 443
-          },
-          "raw_two_stop_trips": 216,
-          "usable_two_stop_trips": 216,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 477
-        },
         "2026-12-31": {
           "active_trip_ids": 477,
           "active_by_mode": {
@@ -2828,6 +2813,21 @@
           "at_least_two_usable_stops": 477
         },
         "2027-01-13": {
+          "active_trip_ids": 477,
+          "active_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "usable_by_mode": {
+            "rail": 34,
+            "bus": 443
+          },
+          "raw_two_stop_trips": 216,
+          "usable_two_stop_trips": 216,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 477
+        },
+        "2027-01-14": {
           "active_trip_ids": 477,
           "active_by_mode": {
             "rail": 34,
@@ -2874,7 +2874,7 @@
       },
       "samples": [
         {
-          "trip_id": "5163X87316R3",
+          "trip_id": "5164J87316R3",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -2891,7 +2891,7 @@
           ]
         },
         {
-          "trip_id": "5163X87317R3",
+          "trip_id": "5164J87317R3",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -2908,7 +2908,7 @@
           ]
         },
         {
-          "trip_id": "5163X87318R3",
+          "trip_id": "5164J87318R3",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -2928,21 +2928,6 @@
     },
     "R4": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 143,
-          "active_by_mode": {
-            "rail": 142,
-            "bus": 1
-          },
-          "usable_by_mode": {
-            "rail": 137,
-            "bus": 1
-          },
-          "raw_two_stop_trips": 5,
-          "usable_two_stop_trips": 5,
-          "fewer_than_two_usable_stops": 5,
-          "at_least_two_usable_stops": 138
-        },
         "2026-12-31": {
           "active_trip_ids": 143,
           "active_by_mode": {
@@ -3140,15 +3125,30 @@
           "usable_two_stop_trips": 5,
           "fewer_than_two_usable_stops": 5,
           "at_least_two_usable_stops": 157
+        },
+        "2027-01-14": {
+          "active_trip_ids": 162,
+          "active_by_mode": {
+            "rail": 161,
+            "bus": 1
+          },
+          "usable_by_mode": {
+            "rail": 156,
+            "bus": 1
+          },
+          "raw_two_stop_trips": 5,
+          "usable_two_stop_trips": 5,
+          "fewer_than_two_usable_stops": 5,
+          "at_least_two_usable_stops": 157
         }
       },
-      "active_trip_ids": 2144,
+      "active_trip_ids": 2163,
       "active_by_mode": {
-        "rail": 2135,
+        "rail": 2154,
         "bus": 9
       },
       "usable_by_mode": {
-        "rail": 2066,
+        "rail": 2085,
         "bus": 9
       },
       "raw_two_stop_trips": 69,
@@ -3159,21 +3159,21 @@
       "distribution": {
         "1": 69,
         "40": 459,
-        "35": 37,
-        "33": 98,
-        "31": 163,
-        "26": 19,
+        "35": 39,
+        "33": 96,
+        "31": 186,
+        "26": 21,
         "2": 69,
         "36": 24,
-        "24": 594,
-        "29": 263,
-        "17": 300,
-        "15": 40,
+        "24": 621,
+        "29": 240,
+        "17": 288,
+        "15": 42,
         "3": 9
       },
       "samples": [
         {
-          "trip_id": "5163X33521R4",
+          "trip_id": "5164J33521R4",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -3190,7 +3190,7 @@
           ]
         },
         {
-          "trip_id": "5163X33523R4",
+          "trip_id": "5164J33523R4",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -3207,7 +3207,7 @@
           ]
         },
         {
-          "trip_id": "5163X33525R4",
+          "trip_id": "5164J33525R4",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -3227,15 +3227,6 @@
     },
     "R7": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 0,
-          "active_by_mode": {},
-          "usable_by_mode": {},
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 0
-        },
         "2026-12-31": {
           "active_trip_ids": 0,
           "active_by_mode": {},
@@ -3389,14 +3380,27 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 65
+        },
+        "2027-01-14": {
+          "active_trip_ids": 65,
+          "active_by_mode": {
+            "rail": 65
+          },
+          "usable_by_mode": {
+            "rail": 65
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 65
         }
       },
-      "active_trip_ids": 391,
+      "active_trip_ids": 456,
       "active_by_mode": {
-        "rail": 391
+        "rail": 456
       },
       "usable_by_mode": {
-        "rail": 391
+        "rail": 456
       },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
@@ -3404,25 +3408,12 @@
       "trips_without_raw_stops": 0,
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "5": 391
+        "5": 456
       },
       "samples": []
     },
     "R8": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 32,
-          "active_by_mode": {
-            "rail": 32
-          },
-          "usable_by_mode": {
-            "rail": 32
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 32
-        },
         "2026-12-31": {
           "active_trip_ids": 32,
           "active_by_mode": {
@@ -3604,14 +3595,27 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 33
+        },
+        "2027-01-14": {
+          "active_trip_ids": 33,
+          "active_by_mode": {
+            "rail": 33
+          },
+          "usable_by_mode": {
+            "rail": 33
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 33
         }
       },
-      "active_trip_ids": 485,
+      "active_trip_ids": 486,
       "active_by_mode": {
-        "rail": 485
+        "rail": 486
       },
       "usable_by_mode": {
-        "rail": 485
+        "rail": 486
       },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
@@ -3620,25 +3624,12 @@
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
         "9": 480,
-        "5": 5
+        "5": 6
       },
       "samples": []
     },
     "RG1": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 17,
-          "active_by_mode": {
-            "rail": 17
-          },
-          "usable_by_mode": {
-            "rail": 17
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 17
-        },
         "2026-12-31": {
           "active_trip_ids": 17,
           "active_by_mode": {
@@ -3785,6 +3776,19 @@
           "at_least_two_usable_stops": 17
         },
         "2027-01-13": {
+          "active_trip_ids": 17,
+          "active_by_mode": {
+            "rail": 17
+          },
+          "usable_by_mode": {
+            "rail": 17
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 17
+        },
+        "2027-01-14": {
           "active_trip_ids": 17,
           "active_by_mode": {
             "rail": 17
@@ -3819,19 +3823,6 @@
     },
     "RT1": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 10,
-          "active_by_mode": {
-            "rail": 10
-          },
-          "usable_by_mode": {
-            "rail": 10
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 10
-        },
         "2026-12-31": {
           "active_trip_ids": 10,
           "active_by_mode": {
@@ -4002,6 +3993,19 @@
           "at_least_two_usable_stops": 10
         },
         "2027-01-13": {
+          "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
+        },
+        "2027-01-14": {
           "active_trip_ids": 10,
           "active_by_mode": {
             "rail": 10
@@ -4034,19 +4038,6 @@
     },
     "RT2": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 16,
-          "active_by_mode": {
-            "rail": 16
-          },
-          "usable_by_mode": {
-            "rail": 16
-          },
-          "raw_two_stop_trips": 16,
-          "usable_two_stop_trips": 16,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 16
-        },
         "2026-12-31": {
           "active_trip_ids": 16,
           "active_by_mode": {
@@ -4217,6 +4208,19 @@
           "at_least_two_usable_stops": 16
         },
         "2027-01-13": {
+          "active_trip_ids": 16,
+          "active_by_mode": {
+            "rail": 16
+          },
+          "usable_by_mode": {
+            "rail": 16
+          },
+          "raw_two_stop_trips": 16,
+          "usable_two_stop_trips": 16,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 16
+        },
+        "2027-01-14": {
           "active_trip_ids": 16,
           "active_by_mode": {
             "rail": 16
@@ -4247,7 +4251,7 @@
       },
       "samples": [
         {
-          "trip_id": "5163X15210RT2",
+          "trip_id": "5164J15210RT2",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -4264,7 +4268,7 @@
           ]
         },
         {
-          "trip_id": "5163X15212RT2",
+          "trip_id": "5164J15212RT2",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -4281,7 +4285,7 @@
           ]
         },
         {
-          "trip_id": "5163X15214RT2",
+          "trip_id": "5164J15214RT2",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
           "original_stops": [
@@ -4301,19 +4305,6 @@
     },
     "RL3": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 12,
-          "active_by_mode": {
-            "rail": 12
-          },
-          "usable_by_mode": {
-            "rail": 12
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 12
-        },
         "2026-12-31": {
           "active_trip_ids": 12,
           "active_by_mode": {
@@ -4484,6 +4475,19 @@
           "at_least_two_usable_stops": 12
         },
         "2027-01-13": {
+          "active_trip_ids": 12,
+          "active_by_mode": {
+            "rail": 12
+          },
+          "usable_by_mode": {
+            "rail": 12
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 12
+        },
+        "2027-01-14": {
           "active_trip_ids": 12,
           "active_by_mode": {
             "rail": 12
@@ -4516,19 +4520,6 @@
     },
     "RL4": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 10,
-          "active_by_mode": {
-            "rail": 10
-          },
-          "usable_by_mode": {
-            "rail": 10
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 10
-        },
         "2026-12-31": {
           "active_trip_ids": 10,
           "active_by_mode": {
@@ -4699,6 +4690,19 @@
           "at_least_two_usable_stops": 10
         },
         "2027-01-13": {
+          "active_trip_ids": 10,
+          "active_by_mode": {
+            "rail": 10
+          },
+          "usable_by_mode": {
+            "rail": 10
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 10
+        },
+        "2027-01-14": {
           "active_trip_ids": 10,
           "active_by_mode": {
             "rail": 10
@@ -4732,19 +4736,6 @@
     },
     "R11": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 46,
-          "active_by_mode": {
-            "rail": 46
-          },
-          "usable_by_mode": {
-            "rail": 46
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 46
-        },
         "2026-12-31": {
           "active_trip_ids": 48,
           "active_by_mode": {
@@ -4915,6 +4906,19 @@
           "at_least_two_usable_stops": 46
         },
         "2027-01-13": {
+          "active_trip_ids": 46,
+          "active_by_mode": {
+            "rail": 46
+          },
+          "usable_by_mode": {
+            "rail": 46
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 46
+        },
+        "2027-01-14": {
           "active_trip_ids": 46,
           "active_by_mode": {
             "rail": 46
@@ -4943,31 +4947,16 @@
       "distribution": {
         "8": 56,
         "10": 228,
-        "27": 142,
+        "27": 143,
         "12": 110,
         "22": 4,
         "17": 6,
-        "29": 78
+        "29": 77
       },
       "samples": []
     },
     "R13": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 42,
-          "active_by_mode": {
-            "rail": 18,
-            "bus": 24
-          },
-          "usable_by_mode": {
-            "rail": 18,
-            "bus": 24
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 42
-        },
         "2026-12-31": {
           "active_trip_ids": 42,
           "active_by_mode": {
@@ -5177,16 +5166,29 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 42
+        },
+        "2027-01-14": {
+          "active_trip_ids": 8,
+          "active_by_mode": {
+            "rail": 8
+          },
+          "usable_by_mode": {
+            "rail": 8
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 8
         }
       },
-      "active_trip_ids": 630,
+      "active_trip_ids": 596,
       "active_by_mode": {
-        "rail": 270,
-        "bus": 360
+        "rail": 260,
+        "bus": 336
       },
       "usable_by_mode": {
-        "rail": 270,
-        "bus": 360
+        "rail": 260,
+        "bus": 336
       },
       "raw_two_stop_trips": 0,
       "usable_two_stop_trips": 0,
@@ -5194,33 +5196,24 @@
       "trips_without_raw_stops": 0,
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "4": 75,
-        "3": 75,
-        "7": 30,
-        "9": 75,
-        "10": 30,
-        "6": 180,
-        "12": 75,
-        "8": 45,
-        "11": 45
+        "4": 70,
+        "3": 70,
+        "15": 1,
+        "16": 4,
+        "21": 2,
+        "14": 1,
+        "7": 28,
+        "9": 70,
+        "10": 28,
+        "6": 168,
+        "12": 70,
+        "8": 42,
+        "11": 42
       },
       "samples": []
     },
     "R14": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 6,
-          "active_by_mode": {
-            "rail": 6
-          },
-          "usable_by_mode": {
-            "rail": 6
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 6
-        },
         "2026-12-31": {
           "active_trip_ids": 6,
           "active_by_mode": {
@@ -5391,6 +5384,19 @@
           "at_least_two_usable_stops": 6
         },
         "2027-01-13": {
+          "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
+        },
+        "2027-01-14": {
           "active_trip_ids": 6,
           "active_by_mode": {
             "rail": 6
@@ -5417,26 +5423,15 @@
       "trips_without_raw_stops": 0,
       "trips_with_fewer_than_two_usable_stops": 0,
       "distribution": {
-        "12": 48,
-        "6": 30
+        "12": 46,
+        "6": 28,
+        "17": 2,
+        "23": 2
       },
       "samples": []
     },
     "R15": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 39,
-          "active_by_mode": {
-            "rail": 39
-          },
-          "usable_by_mode": {
-            "rail": 39
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 39
-        },
         "2026-12-31": {
           "active_trip_ids": 39,
           "active_by_mode": {
@@ -5618,26 +5613,39 @@
           "usable_two_stop_trips": 0,
           "fewer_than_two_usable_stops": 0,
           "at_least_two_usable_stops": 38
+        },
+        "2027-01-14": {
+          "active_trip_ids": 38,
+          "active_by_mode": {
+            "rail": 38
+          },
+          "usable_by_mode": {
+            "rail": 38
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 38
         }
       },
-      "active_trip_ids": 524,
+      "active_trip_ids": 523,
       "active_by_mode": {
-        "rail": 524
+        "rail": 523
       },
       "usable_by_mode": {
-        "rail": 521
+        "rail": 520
       },
       "raw_two_stop_trips": 3,
       "usable_two_stop_trips": 0,
-      "trips_with_removed_stops": 65,
+      "trips_with_removed_stops": 64,
       "trips_without_raw_stops": 0,
       "trips_with_fewer_than_two_usable_stops": 3,
       "distribution": {
-        "3": 2,
-        "5": 2,
+        "3": 1,
+        "5": 1,
         "18": 2,
-        "17": 86,
-        "16": 2,
+        "17": 88,
+        "16": 1,
         "10": 339,
         "19": 54,
         "20": 34,
@@ -5647,19 +5655,6 @@
     },
     "R16": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 26,
-          "active_by_mode": {
-            "rail": 26
-          },
-          "usable_by_mode": {
-            "rail": 24
-          },
-          "raw_two_stop_trips": 1,
-          "usable_two_stop_trips": 1,
-          "fewer_than_two_usable_stops": 2,
-          "at_least_two_usable_stops": 24
-        },
         "2026-12-31": {
           "active_trip_ids": 26,
           "active_by_mode": {
@@ -5830,6 +5825,19 @@
           "at_least_two_usable_stops": 24
         },
         "2027-01-13": {
+          "active_trip_ids": 26,
+          "active_by_mode": {
+            "rail": 26
+          },
+          "usable_by_mode": {
+            "rail": 24
+          },
+          "raw_two_stop_trips": 1,
+          "usable_two_stop_trips": 1,
+          "fewer_than_two_usable_stops": 2,
+          "at_least_two_usable_stops": 24
+        },
+        "2027-01-14": {
           "active_trip_ids": 26,
           "active_by_mode": {
             "rail": 26
@@ -5867,23 +5875,6 @@
       },
       "samples": [
         {
-          "trip_id": "5163X18094R16",
-          "raw_stop_times": 2,
-          "usable_stop_times": 2,
-          "original_stops": [
-            [
-              "65402",
-              "L'Aldea-Amposta-Tortosa",
-              "12:31:00"
-            ],
-            [
-              "65314",
-              "Ulldecona-Alcanar-La Sénia",
-              "12:54:00"
-            ]
-          ]
-        },
-        {
           "trip_id": "5164J18094R16",
           "raw_stop_times": 2,
           "usable_stop_times": 2,
@@ -5916,24 +5907,28 @@
               "12:54:00"
             ]
           ]
+        },
+        {
+          "trip_id": "5166S18094R16",
+          "raw_stop_times": 2,
+          "usable_stop_times": 2,
+          "original_stops": [
+            [
+              "65402",
+              "L'Aldea-Amposta-Tortosa",
+              "12:31:00"
+            ],
+            [
+              "65314",
+              "Ulldecona-Alcanar-La Sénia",
+              "12:54:00"
+            ]
+          ]
         }
       ]
     },
     "R17": {
       "by_date": {
-        "2026-12-30": {
-          "active_trip_ids": 6,
-          "active_by_mode": {
-            "rail": 6
-          },
-          "usable_by_mode": {
-            "rail": 6
-          },
-          "raw_two_stop_trips": 0,
-          "usable_two_stop_trips": 0,
-          "fewer_than_two_usable_stops": 0,
-          "at_least_two_usable_stops": 6
-        },
         "2026-12-31": {
           "active_trip_ids": 6,
           "active_by_mode": {
@@ -6104,6 +6099,19 @@
           "at_least_two_usable_stops": 6
         },
         "2027-01-13": {
+          "active_trip_ids": 6,
+          "active_by_mode": {
+            "rail": 6
+          },
+          "usable_by_mode": {
+            "rail": 6
+          },
+          "raw_two_stop_trips": 0,
+          "usable_two_stop_trips": 0,
+          "fewer_than_two_usable_stops": 0,
+          "at_least_two_usable_stops": 6
+        },
+        "2027-01-14": {
           "active_trip_ids": 6,
           "active_by_mode": {
             "rail": 6
